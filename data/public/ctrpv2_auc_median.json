@@ -1,0 +1,66 @@
+{
+  "aggregation": "median",
+  "auc_scale": "ctrpv2_native",
+  "grouping": "(master_cpd_id, ModelID)",
+  "ic50_included": false,
+  "metric": "AUC",
+  "normalization": "not_applied",
+  "panel": [
+    {
+      "cell_line_id": "MCF7",
+      "compound_id": "SIMVASTATIN",
+      "ctrpv2_cpd_name": "simvastatin",
+      "ctrpv2_master_cpd_id": "27894",
+      "depmap_model_id": "ACH-000019",
+      "median_auc_raw": 14.685,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MDA-MB-231",
+      "compound_id": "SIMVASTATIN",
+      "ctrpv2_cpd_name": "simvastatin",
+      "ctrpv2_master_cpd_id": "27894",
+      "depmap_model_id": "ACH-000768",
+      "median_auc_raw": 11.472,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MCF7",
+      "compound_id": "RSL3",
+      "ctrpv2_cpd_name": "1S,3R-RSL-3",
+      "ctrpv2_master_cpd_id": "609060",
+      "depmap_model_id": "ACH-000019",
+      "median_auc_raw": 11.061,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MDA-MB-231",
+      "compound_id": "RSL3",
+      "ctrpv2_cpd_name": "1S,3R-RSL-3",
+      "ctrpv2_master_cpd_id": "609060",
+      "depmap_model_id": "ACH-000768",
+      "median_auc_raw": 6.1813,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MCF7",
+      "compound_id": "ERASTIN",
+      "ctrpv2_cpd_name": "erastin",
+      "ctrpv2_master_cpd_id": "63578",
+      "depmap_model_id": "ACH-000019",
+      "median_auc_raw": 12.619,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MDA-MB-231",
+      "compound_id": "ERASTIN",
+      "ctrpv2_cpd_name": "erastin",
+      "ctrpv2_master_cpd_id": "63578",
+      "depmap_model_id": "ACH-000768",
+      "median_auc_raw": 11.277,
+      "n_auc_values": 1
+    }
+  ],
+  "schema_version": "1.0",
+  "total_pairs_aggregated": 317773
+}

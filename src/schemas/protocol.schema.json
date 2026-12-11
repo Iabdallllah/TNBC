@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/protocol.schema.json",
+  "title": "Study protocol",
+  "description": "One protocol in the canonical study registry.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_id",
+    "name",
+    "type",
+    "component_ids",
+    "statin_id",
+    "inducer_id",
+    "statin_pretreatment_hours",
+    "rescue_agent_ids",
+    "readout",
+    "status"
+  ],
+  "properties": {
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "type": {
+      "enum": [
+        "single_agent",
+        "simultaneous_combo",
+        "sequential_statin_pretreatment",
+        "rescue_control"
+      ]
+    },
+    "component_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "statin_id": { "type": ["string", "null"] },
+    "inducer_id": { "type": ["string", "null"] },
+    "statin_pretreatment_hours": { "type": ["number", "null"] },
+    "rescue_agent_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "readout": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["defined", "timing_tbd"] }
+  }
+}

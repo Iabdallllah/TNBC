@@ -1,0 +1,82 @@
+{
+  "compounds": [
+    {
+      "chembl_id": null,
+      "compound_id": "RSL3",
+      "ctrpv2_broad_cpd_id": "BRD-K23853216",
+      "ctrpv2_cpd_name": "1S,3R-RSL-3",
+      "ctrpv2_master_cpd_id": "609060",
+      "name": "RSL3",
+      "pubchem_cid": null,
+      "role": "ferroptosis_inducer",
+      "smiles": "COC(=O)[C@H]1Cc2c([nH]c3ccccc23)[C@@H](N1C(=O)CCl)c1ccc(cc1)C(=O)OC",
+      "source": "CTRPv2.1",
+      "status": "resolved"
+    },
+    {
+      "chembl_id": null,
+      "compound_id": "ERASTIN",
+      "ctrpv2_broad_cpd_id": "BRD-A25004090",
+      "ctrpv2_cpd_name": "erastin",
+      "ctrpv2_master_cpd_id": "63578",
+      "name": "Erastin",
+      "pubchem_cid": null,
+      "role": "ferroptosis_inducer",
+      "smiles": "CCOc1ccccc1-n1c(=O)c2ccccc2nc1C(C)N1CCN(CC1)C(=O)COc1ccc(Cl)cc1",
+      "source": "CTRPv2.1",
+      "status": "resolved"
+    },
+    {
+      "chembl_id": null,
+      "compound_id": "SULFASALAZINE",
+      "ctrpv2_broad_cpd_id": null,
+      "ctrpv2_cpd_name": null,
+      "ctrpv2_master_cpd_id": null,
+      "name": "Sulfasalazine",
+      "pubchem_cid": null,
+      "role": "ferroptosis_inducer",
+      "smiles": null,
+      "source": "study_defined",
+      "status": "not_in_ctrpv2"
+    },
+    {
+      "chembl_id": null,
+      "compound_id": "SIMVASTATIN",
+      "ctrpv2_broad_cpd_id": "BRD-K22134346",
+      "ctrpv2_cpd_name": "simvastatin",
+      "ctrpv2_master_cpd_id": "27894",
+      "name": "Simvastatin",
+      "pubchem_cid": null,
+      "role": "statin_sensitizer",
+      "smiles": "CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@@H]12",
+      "source": "CTRPv2.1",
+      "status": "resolved"
+    },
+    {
+      "chembl_id": null,
+      "compound_id": "DFO",
+      "ctrpv2_broad_cpd_id": null,
+      "ctrpv2_cpd_name": null,
+      "ctrpv2_master_cpd_id": null,
+      "name": "Deferoxamine",
+      "pubchem_cid": null,
+      "role": "rescue_control",
+      "smiles": null,
+      "source": "study_defined",
+      "status": "not_in_ctrpv2"
+    },
+    {
+      "chembl_id": null,
+      "compound_id": "NAC",
+      "ctrpv2_broad_cpd_id": null,
+      "ctrpv2_cpd_name": null,
+      "ctrpv2_master_cpd_id": null,
+      "name": "N-Acetylcysteine",
+      "pubchem_cid": null,
+      "role": "rescue_control",
+      "smiles": null,
+      "source": "study_defined",
+      "status": "not_in_ctrpv2"
+    }
+  ]
+}

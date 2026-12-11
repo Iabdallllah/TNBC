@@ -1,0 +1,18 @@
+{
+  "blind_mode": "ON",
+  "contact": "TBD",
+  "disclaimer": "Research Use Only — Computational hypothesis tool; not validated for clinical or diagnostic decisions.",
+  "generated_at_utc": "TBD",
+  "generated_by": "scripts/prepare_data.py",
+  "license": "CC-BY-4.0",
+  "links": {
+    "issues": "https://github.com/Iabdallllah/TNBC/issues",
+    "mirror": "https://iabdallllah.github.io/TNBC/",
+    "repository": "https://github.com/Iabdallllah/TNBC"
+  },
+  "paper_doi": "TBD",
+  "schema_version": "1.0",
+  "study_id": "TNBC-FERROPTOSIS-STATIN-v1",
+  "title": "TBD",
+  "version": "v1.0-paper"
+}

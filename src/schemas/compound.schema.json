@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/compound.schema.json",
+  "title": "Study compound",
+  "description": "One intervention in the study registry, resolved against CTRPv2 metadata where available.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "compound_id",
+    "name",
+    "role",
+    "smiles",
+    "chembl_id",
+    "pubchem_cid",
+    "ctrpv2_master_cpd_id",
+    "ctrpv2_cpd_name",
+    "ctrpv2_broad_cpd_id",
+    "source",
+    "status"
+  ],
+  "properties": {
+    "compound_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "role": {
+      "enum": ["ferroptosis_inducer", "statin_sensitizer", "rescue_control"]
+    },
+    "smiles": { "type": ["string", "null"] },
+    "chembl_id": { "type": ["string", "null"] },
+    "pubchem_cid": { "type": ["string", "null"] },
+    "ctrpv2_master_cpd_id": { "type": ["string", "null"] },
+    "ctrpv2_cpd_name": { "type": ["string", "null"] },
+    "ctrpv2_broad_cpd_id": { "type": ["string", "null"] },
+    "source": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["resolved", "not_in_ctrpv2"] }
+  }
+}

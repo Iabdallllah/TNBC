@@ -27,6 +27,10 @@ SCHEMA_NAMES = [
     "rest_protein_evidence",
     "inference_request",
     "inference_response",
+    "study_metadata",
+    "cell_line",
+    "compound",
+    "protocol",
 ]
 
 

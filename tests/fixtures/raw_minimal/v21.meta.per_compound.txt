@@ -1,0 +1,4 @@
+master_cpd_id	cpd_name	broad_cpd_id	top_test_conc_umol	cpd_status	gene_symbol_of_protein_target	target_or_activity_of_compound	cpd_smiles
+609060	1S,3R-RSL-3	BRD-K23853216	10	probe	GPX4	inhibitor of GPX4	COC(=O)[C@H]1Cc2c([nH]c3ccccc23)[C@@H](N1C(=O)CCl)c1ccc(cc1)C(=O)OC
+63578	erastin	BRD-A25004090	10	probe	SLC7A11	inhibitor of SLC7A11	CCOc1ccccc1-n1c(=O)c2ccccc2nc1C(C)N1CCN(CC1)C(=O)COc1ccc(Cl)cc1
+27894	simvastatin	BRD-K22134346	10	probe	HMGCR	inhibitor of HMG-CoA reductase	CCC(C)(C)C(=O)O[C@H]1C[C@@H](C)C=C2C=C[C@H](C)[C@H](CC[C@@H]3C[C@@H](O)CC(=O)O3)[C@@H]12

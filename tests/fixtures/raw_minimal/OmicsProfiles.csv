@@ -1,0 +1,3 @@
+ModelID,StrippedCellLineName,DepMapCode,ModelConditionID,SequencingID,ProfileID,DataType,IsDefaultEntryForModel,IsDefaultEntryForMC
+ACH-TEST1,MDAMB231,BRCA,MC-TEST1,CDS-TEST1,PR-TEST1,rna,Yes,Yes
+ACH-TEST2,MCF7,BRCA,MC-TEST2,CDS-TEST2,PR-TEST2,rna,Yes,Yes

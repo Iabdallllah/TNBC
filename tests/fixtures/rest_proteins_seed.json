@@ -1,0 +1,47 @@
+[
+  {
+    "intervention_id": "RSL3",
+    "protein_id": "TEST-PROT-1",
+    "protein_name": "Synthetic reference protein 1",
+    "relation_type": "downstream",
+    "source": "ChEMBL",
+    "source_version": "test-fixture",
+    "evidence_type": "reference_structure",
+    "evidence_score": 0.5,
+    "disease_id": null,
+    "disease_name": null,
+    "retrieved_at_utc": "2026-12-12T00:00:00Z",
+    "license_ref": "DATA_SOURCES.md#test-fixture",
+    "source_record_url": null
+  },
+  {
+    "intervention_id": "RSL3",
+    "protein_id": "TEST-PROT-1",
+    "protein_name": "Synthetic reference protein 1",
+    "relation_type": "upstream",
+    "source": "OpenTargets",
+    "source_version": "test-fixture",
+    "evidence_type": "reference_structure",
+    "evidence_score": 0.4,
+    "disease_id": null,
+    "disease_name": null,
+    "retrieved_at_utc": "2026-12-12T00:00:00Z",
+    "license_ref": "DATA_SOURCES.md#test-fixture",
+    "source_record_url": null
+  },
+  {
+    "intervention_id": "RSL3",
+    "protein_id": "TEST-PROT-2",
+    "protein_name": "Synthetic reference protein 2",
+    "relation_type": "downstream",
+    "source": "L1000",
+    "source_version": "test-fixture",
+    "evidence_type": "reference_structure",
+    "evidence_score": 0.3,
+    "disease_id": null,
+    "disease_name": null,
+    "retrieved_at_utc": "2026-12-12T00:00:00Z",
+    "license_ref": "DATA_SOURCES.md#test-fixture",
+    "source_record_url": null
+  }
+]

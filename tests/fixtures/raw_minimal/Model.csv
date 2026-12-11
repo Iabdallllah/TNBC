@@ -1,0 +1,3 @@
+ModelID,CellLineName,StrippedCellLineName,OncotreeCode,OncotreePrimaryDisease
+ACH-TEST1,MDA-MB-231,MDAMB231,BRCA,Invasive Breast Carcinoma
+ACH-TEST2,MCF7,MCF7,BRCA,Invasive Breast Carcinoma

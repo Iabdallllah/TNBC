@@ -1,0 +1,12 @@
+{
+  "conflicts": [],
+  "items": [],
+  "note": "No external rest-protein evidence has been fetched yet.",
+  "schema_version": "1.0",
+  "sources": [
+    "ChEMBL",
+    "OpenTargets",
+    "L1000"
+  ],
+  "status": "not_fetched"
+}

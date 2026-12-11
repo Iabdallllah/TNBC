@@ -1,0 +1,34 @@
+{
+  "blind_mode": "ON",
+  "counts": {
+    "cell_lines": 2,
+    "compounds": 6,
+    "ctrpv2_auc_panel_pairs": 6,
+    "protocols": 7,
+    "rest_protein_evidence": 0
+  },
+  "data_status": {
+    "ctrpv2": "received",
+    "depmap": "received",
+    "rest_proteins": "not_fetched",
+    "wetlab": "template_only"
+  },
+  "disclaimer": "Research Use Only — Computational hypothesis tool; not validated for clinical or diagnostic decisions.",
+  "hidden_cell": "[HIDDEN — BLIND_MODE=ON]",
+  "links": {
+    "issues": "https://github.com/Iabdallllah/TNBC/issues",
+    "mirror": "https://iabdallllah.github.io/TNBC/",
+    "repository": "https://github.com/Iabdallllah/TNBC"
+  },
+  "potency_rule": {
+    "censored_rows": "pinned_to_bottom",
+    "direction": "lower_is_stronger",
+    "rank_1": "lowest IC50 (µM) or lowest AUC"
+  },
+  "schema_version": "1.0",
+  "study": {
+    "study_id": "TNBC-FERROPTOSIS-STATIN-v1",
+    "title": "TBD",
+    "version": "v1.0-paper"
+  }
+}

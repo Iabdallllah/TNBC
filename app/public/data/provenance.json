@@ -1,0 +1,123 @@
+{
+  "blind_mode": "ON",
+  "config_files": [
+    {
+      "path": "config/site.yaml",
+      "sha256": "d38cf72fc4869b17ea33dcdf4dc0b8cbca02597865e6df1411f8b851a3d83439",
+      "size_bytes": 1039
+    },
+    {
+      "path": "config/model_rules.yaml",
+      "sha256": "11a4e7b24a358f75b962a343c25b75cb59e61cf68ca676c53eeac30077b6b817",
+      "size_bytes": 598
+    },
+    {
+      "path": "config/study.yaml",
+      "sha256": "3ea8fea12dfe7643b449c0bb7898c7b6c68c67e7598bf4794ab7f0100e9917bd",
+      "size_bytes": 3530
+    }
+  ],
+  "generated_at_utc": "TBD",
+  "git_commit": "TBD",
+  "git_tag": "TBD",
+  "input_files": [
+    {
+      "path": "data/raw/Model.csv",
+      "sha256": "9dbb9de8805696c1345816ab07edd23fb4fd95e117739f3c5c3b1cf062c1233b",
+      "size_bytes": 699474
+    },
+    {
+      "path": "data/raw/OmicsProfiles.csv",
+      "sha256": "f9bd7c2f12f859ccc61f1fef36261f5afc6da4fceac000422120bc06f7a2d511",
+      "size_bytes": 663971
+    },
+    {
+      "path": "data/raw/OmicsExpressionTPMLogp1HumanAllGenes.csv",
+      "sha256": "1a160d944c1d8659c35deb0f434b843bc7f317b7e633f157b6ce5023b7013696",
+      "size_bytes": 938549684
+    },
+    {
+      "path": "data/raw/v21.data.auc_sensitivities.txt",
+      "sha256": "387c4a5a827ced9216b01125a76110be4a371fe4b7a15f4d0f1e0c1263e70cf1",
+      "size_bytes": 7834618
+    },
+    {
+      "path": "data/raw/v21.meta.per_compound.txt",
+      "sha256": "182192a0bb389309be422393d5e27115e243fc12824f0190220eb35391400a96",
+      "size_bytes": 75868
+    },
+    {
+      "path": "data/raw/v21.meta.per_cell_line.txt",
+      "sha256": "9668c52e2b8d7c1c88881a6d8162891f0b0c5fd45da2a0b63af886e951dec0cb",
+      "size_bytes": 47353
+    }
+  ],
+  "outputs": [
+    {
+      "artifact": "public/study_metadata.json",
+      "sha256": "551f4a2e073c7399b215ef315c0a034debb7ffcc357e31f0583f5370e78be6da",
+      "size_bytes": 594
+    },
+    {
+      "artifact": "public/cell_lines.json",
+      "sha256": "eecf5b2a8c2528887d41e648d6ae20a595fb0a47843155ac8ad1ee4965e1cc28",
+      "size_bytes": 1268
+    },
+    {
+      "artifact": "public/compounds.json",
+      "sha256": "3bff056b8c4836f7f137253887b7eec77819e49350fda82b98312635cda4ee1f",
+      "size_bytes": 2368
+    },
+    {
+      "artifact": "public/protocols.json",
+      "sha256": "4fa3a78b9577b8cd0e3a85dc315e02dd99f0ddb372201b7d46df671f60d85135",
+      "size_bytes": 2829
+    },
+    {
+      "artifact": "public/ctrpv2_auc_median.json",
+      "sha256": "31a0d010c41c1e37b53e8fdb5b566c2b647d0ec6bc4ac4aa0da1cc5e7afef5bc",
+      "size_bytes": 1771
+    },
+    {
+      "artifact": "public/rest_proteins.parquet",
+      "sha256": "a845d58d8a85e1cdece0ad2903c1bd13b07156ee1bfd3ea9c4b609dafeb4ea57",
+      "size_bytes": 2294
+    },
+    {
+      "artifact": "app/overview.json",
+      "sha256": "299856d2497a8d43f7c100dd4628bb715ab651039a56e889003212bd1c53bc2a",
+      "size_bytes": 960
+    },
+    {
+      "artifact": "app/predictions_manifest_view.json",
+      "sha256": "ee04a280b9b27ac8991b56a241e78ec104cbbbeb570782acae3427178215ced1",
+      "size_bytes": 191
+    },
+    {
+      "artifact": "app/statin_protocols.json",
+      "sha256": "a7d5a3b8a14782bf7576430f3c4449c3280e3b6ea5a64ede0847918f0cba1af1",
+      "size_bytes": 2327
+    },
+    {
+      "artifact": "app/rest_proteins.json",
+      "sha256": "3de2847db714891e575dd2f7ba0d3deef81e3cc43954c46e0f9640f4d412cc69",
+      "size_bytes": 225
+    }
+  ],
+  "pipeline_version": "phase2-0.1.0",
+  "schema_version": "1.0",
+  "schemas": [
+    "cell_line.schema.json",
+    "compound.schema.json",
+    "inference_request.schema.json",
+    "inference_response.schema.json",
+    "prediction.schema.json",
+    "protocol.schema.json",
+    "rest_protein_evidence.schema.json",
+    "revision_note.schema.json",
+    "sealed_manifest.schema.json",
+    "study_metadata.schema.json",
+    "wetlab_measurement.schema.json",
+    "wetlab_summary.schema.json"
+  ]
+}

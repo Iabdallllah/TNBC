@@ -1,0 +1,96 @@
+{
+  "blind_mode": "ON",
+  "hidden_cell": "[HIDDEN — BLIND_MODE=ON]",
+  "metrics": {
+    "bliss": null,
+    "dri": null,
+    "ic50_shift": null,
+    "status": "pending_wetlab"
+  },
+  "protocols": [
+    {
+      "component_ids": [
+        "ERASTIN",
+        "SULFASALAZINE"
+      ],
+      "inducer_id": null,
+      "name": "Erastin + Sulfasalazine",
+      "protocol_id": "PROT-COMBO-ERASTIN-SULFASALAZINE",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "simultaneous_combo"
+    },
+    {
+      "component_ids": [
+        "RSL3",
+        "ERASTIN"
+      ],
+      "inducer_id": null,
+      "name": "RSL3 + Erastin",
+      "protocol_id": "PROT-COMBO-RSL3-ERASTIN",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "simultaneous_combo"
+    },
+    {
+      "component_ids": [
+        "RSL3",
+        "SULFASALAZINE"
+      ],
+      "inducer_id": null,
+      "name": "RSL3 + Sulfasalazine",
+      "protocol_id": "PROT-COMBO-RSL3-SULFASALAZINE",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "simultaneous_combo"
+    },
+    {
+      "component_ids": [
+        "SIMVASTATIN",
+        "RSL3"
+      ],
+      "inducer_id": "RSL3",
+      "name": "Statin pre-treatment followed by ferroptosis inducer +/- rescue",
+      "protocol_id": "PROT-STATIN-SEQ",
+      "readout": "IC50 shift / DRI / viability",
+      "rescue_agent_ids": [
+        "DFO",
+        "NAC"
+      ],
+      "statin_id": "SIMVASTATIN",
+      "statin_pretreatment_hours": null,
+      "status": "timing_tbd",
+      "type": "sequential_statin_pretreatment"
+    }
+  ],
+  "schema_version": "1.0",
+  "timeline_template": {
+    "steps": [
+      {
+        "hours": "TBD",
+        "label": "Statin sensitizer",
+        "step": 1,
+        "time": "-Xh"
+      },
+      {
+        "label": "Ferroptosis inducer ± rescue control",
+        "step": 2,
+        "time": "0h"
+      },
+      {
+        "label": "Viability / IC50 / SI",
+        "step": 3,
+        "time": "readout"
+      }
+    ]
+  }
+}

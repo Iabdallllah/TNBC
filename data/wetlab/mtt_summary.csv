@@ -1,0 +1,1 @@
+assay_id,compound_id,cell_line_id,protocol_id,ic50_uM,max_dose_uM,is_censored,censoring_direction,n_replicates,viability_mean,viability_sd,rescue_control_status,assay_date,operator,plate_id,instrument,cv_pct,high_variance_warning,unit

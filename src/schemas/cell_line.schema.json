@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/cell_line.schema.json",
+  "title": "Study cell line",
+  "description": "One cell line in the study panel, mapped explicitly through DepMap ModelID and OmicsProfiles.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cell_line_id",
+    "name",
+    "depmap_model_id",
+    "panel_role",
+    "subtype",
+    "expression_snapshot_hash",
+    "expression_profile",
+    "status"
+  ],
+  "properties": {
+    "cell_line_id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "depmap_model_id": { "type": ["string", "null"] },
+    "panel_role": { "enum": ["TNBC", "control"] },
+    "subtype": { "type": "string", "minLength": 1 },
+    "oncotree_code": { "type": ["string", "null"] },
+    "oncotree_primary_disease": { "type": ["string", "null"] },
+    "expression_snapshot_hash": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "expression_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_condition_id",
+        "sequencing_id",
+        "profile_id",
+        "found_in_expression"
+      ],
+      "properties": {
+        "model_condition_id": { "type": ["string", "null"] },
+        "sequencing_id": { "type": ["string", "null"] },
+        "profile_id": { "type": ["string", "null"] },
+        "found_in_expression": { "type": "boolean" }
+      }
+    },
+    "status": { "enum": ["resolved", "missing_model", "missing_profile", "missing_expression"] }
+  }
+}

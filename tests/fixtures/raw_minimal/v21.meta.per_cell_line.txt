@@ -1,0 +1,3 @@
+master_ccl_id	ccl_name	ccle_primary_site	ccle_primary_hist	ccle_hist_subtype_1
+1	MDAMB231	breast	carcinoma	
+2	MCF7	breast	carcinoma	

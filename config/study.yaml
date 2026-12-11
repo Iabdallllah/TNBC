@@ -1,0 +1,117 @@
+study:
+  study_id: "TNBC-FERROPTOSIS-STATIN-v1"
+  title: "TBD"
+  version: "v1.0-paper"
+  paper_doi: "TBD"
+  contact: "TBD"
+  license: "CC-BY-4.0"
+
+# Core panel only. Additional TNBC/control lines remain TBD until the paper
+# team freezes the experimental design.
+cell_lines:
+  - cell_line_id: "MDA-MB-231"
+    name: "MDA-MB-231"
+    panel_role: "TNBC"
+    subtype: "triple_negative_breast_cancer"
+  - cell_line_id: "MCF7"
+    name: "MCF7"
+    panel_role: "control"
+    subtype: "hormone_receptor_positive_breast_cancer"
+
+interventions:
+  - compound_id: "RSL3"
+    name: "RSL3"
+    role: "ferroptosis_inducer"
+    ctrpv2_name_candidates: ["1S,3R-RSL-3", "RSL3"]
+  - compound_id: "ERASTIN"
+    name: "Erastin"
+    role: "ferroptosis_inducer"
+    ctrpv2_name_candidates: ["erastin"]
+  - compound_id: "SULFASALAZINE"
+    name: "Sulfasalazine"
+    role: "ferroptosis_inducer"
+    ctrpv2_name_candidates: ["sulfasalazine"]
+  - compound_id: "SIMVASTATIN"
+    name: "Simvastatin"
+    role: "statin_sensitizer"
+    ctrpv2_name_candidates: ["simvastatin"]
+  - compound_id: "DFO"
+    name: "Deferoxamine"
+    role: "rescue_control"
+    ctrpv2_name_candidates: ["deferoxamine", "desferrioxamine"]
+  - compound_id: "NAC"
+    name: "N-Acetylcysteine"
+    role: "rescue_control"
+    ctrpv2_name_candidates: ["N-acetylcysteine", "acetylcysteine"]
+
+protocols:
+  - protocol_id: "PROT-SINGLE"
+    name: "Single agent"
+    type: "single_agent"
+    component_ids: []
+    statin_id: null
+    inducer_id: null
+    statin_pretreatment_hours: null
+    rescue_agent_ids: []
+    readout: "IC50 / viability / SI"
+    status: "defined"
+  - protocol_id: "PROT-COMBO-ERASTIN-SULFASALAZINE"
+    name: "Erastin + Sulfasalazine"
+    type: "simultaneous_combo"
+    component_ids: ["ERASTIN", "SULFASALAZINE"]
+    statin_id: null
+    inducer_id: null
+    statin_pretreatment_hours: null
+    rescue_agent_ids: []
+    readout: "IC50 / viability / SI"
+    status: "defined"
+  - protocol_id: "PROT-COMBO-RSL3-ERASTIN"
+    name: "RSL3 + Erastin"
+    type: "simultaneous_combo"
+    component_ids: ["RSL3", "ERASTIN"]
+    statin_id: null
+    inducer_id: null
+    statin_pretreatment_hours: null
+    rescue_agent_ids: []
+    readout: "IC50 / viability / SI"
+    status: "defined"
+  - protocol_id: "PROT-COMBO-RSL3-SULFASALAZINE"
+    name: "RSL3 + Sulfasalazine"
+    type: "simultaneous_combo"
+    component_ids: ["RSL3", "SULFASALAZINE"]
+    statin_id: null
+    inducer_id: null
+    statin_pretreatment_hours: null
+    rescue_agent_ids: []
+    readout: "IC50 / viability / SI"
+    status: "defined"
+  - protocol_id: "PROT-STATIN-SEQ"
+    name: "Statin pre-treatment followed by ferroptosis inducer +/- rescue"
+    type: "sequential_statin_pretreatment"
+    component_ids: ["SIMVASTATIN", "RSL3"]
+    statin_id: "SIMVASTATIN"
+    inducer_id: "RSL3"
+    statin_pretreatment_hours: null
+    rescue_agent_ids: ["DFO", "NAC"]
+    readout: "IC50 shift / DRI / viability"
+    status: "timing_tbd"
+  - protocol_id: "PROT-RESCUE-DFO"
+    name: "Deferoxamine rescue control"
+    type: "rescue_control"
+    component_ids: ["DFO"]
+    statin_id: null
+    inducer_id: null
+    statin_pretreatment_hours: null
+    rescue_agent_ids: ["DFO"]
+    readout: "viability rescue"
+    status: "defined"
+  - protocol_id: "PROT-RESCUE-NAC"
+    name: "N-Acetylcysteine rescue control"
+    type: "rescue_control"
+    component_ids: ["NAC"]
+    statin_id: null
+    inducer_id: null
+    statin_pretreatment_hours: null
+    rescue_agent_ids: ["NAC"]
+    readout: "viability rescue"
+    status: "defined"

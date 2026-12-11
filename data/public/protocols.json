@@ -1,0 +1,111 @@
+{
+  "protocols": [
+    {
+      "component_ids": [],
+      "inducer_id": null,
+      "name": "Single agent",
+      "protocol_id": "PROT-SINGLE",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "single_agent"
+    },
+    {
+      "component_ids": [
+        "ERASTIN",
+        "SULFASALAZINE"
+      ],
+      "inducer_id": null,
+      "name": "Erastin + Sulfasalazine",
+      "protocol_id": "PROT-COMBO-ERASTIN-SULFASALAZINE",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "simultaneous_combo"
+    },
+    {
+      "component_ids": [
+        "RSL3",
+        "ERASTIN"
+      ],
+      "inducer_id": null,
+      "name": "RSL3 + Erastin",
+      "protocol_id": "PROT-COMBO-RSL3-ERASTIN",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "simultaneous_combo"
+    },
+    {
+      "component_ids": [
+        "RSL3",
+        "SULFASALAZINE"
+      ],
+      "inducer_id": null,
+      "name": "RSL3 + Sulfasalazine",
+      "protocol_id": "PROT-COMBO-RSL3-SULFASALAZINE",
+      "readout": "IC50 / viability / SI",
+      "rescue_agent_ids": [],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "simultaneous_combo"
+    },
+    {
+      "component_ids": [
+        "SIMVASTATIN",
+        "RSL3"
+      ],
+      "inducer_id": "RSL3",
+      "name": "Statin pre-treatment followed by ferroptosis inducer +/- rescue",
+      "protocol_id": "PROT-STATIN-SEQ",
+      "readout": "IC50 shift / DRI / viability",
+      "rescue_agent_ids": [
+        "DFO",
+        "NAC"
+      ],
+      "statin_id": "SIMVASTATIN",
+      "statin_pretreatment_hours": null,
+      "status": "timing_tbd",
+      "type": "sequential_statin_pretreatment"
+    },
+    {
+      "component_ids": [
+        "DFO"
+      ],
+      "inducer_id": null,
+      "name": "Deferoxamine rescue control",
+      "protocol_id": "PROT-RESCUE-DFO",
+      "readout": "viability rescue",
+      "rescue_agent_ids": [
+        "DFO"
+      ],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "rescue_control"
+    },
+    {
+      "component_ids": [
+        "NAC"
+      ],
+      "inducer_id": null,
+      "name": "N-Acetylcysteine rescue control",
+      "protocol_id": "PROT-RESCUE-NAC",
+      "readout": "viability rescue",
+      "rescue_agent_ids": [
+        "NAC"
+      ],
+      "statin_id": null,
+      "statin_pretreatment_hours": null,
+      "status": "defined",
+      "type": "rescue_control"
+    }
+  ]
+}

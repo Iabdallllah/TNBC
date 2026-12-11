@@ -1,0 +1,4 @@
+geneA,ModelID,geneB,SequencingID,ModelConditionID,IsDefaultEntryForMC,IsDefaultEntryForModel
+1.0,ACH-TEST1,2.0,CDS-TEST1,MC-TEST1,Yes,Yes
+3.0,ACH-TEST2,4.0,CDS-TEST2,MC-TEST2,Yes,Yes
+9.0,ACH-OTHER,9.0,CDS-OTHER,MC-OTHER,Yes,Yes
