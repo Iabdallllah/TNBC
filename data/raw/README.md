@@ -20,6 +20,7 @@ Row counts exclude the header. Checksums were computed with `sha256sum`.
 | `ctrpv2_cell_lines` | `data/raw/v21.meta.per_cell_line.txt` | CTRPv2.1 | TSV | 835 | `master_ccl_id`, `ccl_name`, `ccle_primary_site`, `ccle_primary_hist`, `ccle_hist_subtype_1` | `9668c52e2b8d7c1c88881a6d8162891f0b0c5fd45da2a0b63af886e951dec0cb` |
 | `ctrpv2_compounds` | `data/raw/v21.meta.per_compound.txt` | CTRPv2.1 | TSV | 481 | 8 columns; includes `master_cpd_id`, `cpd_name`, `cpd_smiles`, `target_or_activity_of_compound` | `182192a0bb389309be422393d5e27115e243fc12824f0190220eb35391400a96` |
 | `ctrpv2_columns` | `data/raw/v21._COLUMNS.txt` | CTRPv2.1 | TSV | 85 | `DATA_FILENAME`, `COLUMN_HEADER`, `COLUMN_DESCRIPTION` (supporting metadata) | `f5d57c649e463abaed745413593f862114ec76bc4a7773025c7279f91406a6ba` |
+| `ctrpv2_informer_set` | `data/raw/CTRPv2.1._INFORMER_SET.xlsx` | CTRPv2.1 | XLSX | 481 | Derived CTRPv2.1 informer-set metadata; single worksheet | `8b1e4595b915537fed1c2e3b53963d2f013babf1e5d00085b32b70df723acf03` |
 
 ## Still required from the study team
 
