@@ -4,6 +4,11 @@ blind_mode: "ON"
 
 disclaimer: "Research Use Only — Computational hypothesis tool; not validated for clinical or diagnostic decisions."
 
+links:
+  repository: "https://github.com/Iabdallllah/TNBC"
+  issues: "https://github.com/Iabdallllah/TNBC/issues"
+  mirror: "https://iabdallllah.github.io/TNBC/"
+
 tabs:
   predictions: "Sealed Predictions & Validation"
   statin: "Statin Pre-treatment & Combinations"
