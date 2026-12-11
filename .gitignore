@@ -1,0 +1,37 @@
+# Sealed material and secrets
+private_sealed/
+*.cbm
+.env
+.env.*
+!.env.example
+mapping_keys/
+
+# Raw, staged, and unblinded data
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+data/_incoming/
+data/unblinded/
+
+# Node / TypeScript build output
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
