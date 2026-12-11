@@ -1,0 +1,109 @@
+{
+  "potency_ic50": {
+    "records": [
+      { "record_id": "A", "metric": "IC50", "value": 10.0, "is_censored": false, "max_dose_uM": null },
+      { "record_id": "B", "metric": "IC50", "value": 0.1, "is_censored": false, "max_dose_uM": null },
+      { "record_id": "C", "metric": "IC50", "value": null, "is_censored": true, "max_dose_uM": 50.0 },
+      { "record_id": "D", "metric": "IC50", "value": 1.0, "is_censored": false, "max_dose_uM": null }
+    ],
+    "expected_order": ["B", "D", "A", "C"],
+    "expected_display_ranks": { "A": 3, "B": 1, "C": null, "D": 2 },
+    "expected_metric_ranks": { "A": 3, "B": 1, "C": 4, "D": 2 },
+    "expected_relevance": { "A": 1.0, "B": 3.0, "C": 0.0, "D": 2.0 }
+  },
+  "potency_auc": {
+    "records": [
+      { "record_id": "A", "metric": "AUC", "value": 0.8, "is_censored": false },
+      { "record_id": "B", "metric": "AUC", "value": 0.2, "is_censored": false },
+      { "record_id": "C", "metric": "AUC", "value": 0.5, "is_censored": false }
+    ],
+    "expected_order": ["B", "C", "A"],
+    "expected_display_ranks": { "A": 3, "B": 1, "C": 2 },
+    "expected_relevance": { "A": 1.0, "B": 1.6, "C": 1.3 }
+  },
+  "ndcg_cases": [
+    { "name": "perfect", "relevances": [3, 2, 1], "k": 3, "expected": 1.0 },
+    { "name": "reversed", "relevances": [1, 2, 3], "k": 3, "expected": 0.7899980042460358 }
+  ],
+  "si_cases": [
+    {
+      "name": "both_observed",
+      "input": { "control_ic50": 10.0, "tnbc_ic50": 5.0 },
+      "expected": { "kind": "point", "value": 2.0, "low": null, "high": null, "display": "SI 2" }
+    },
+    {
+      "name": "control_censored",
+      "input": {
+        "control_ic50": null,
+        "tnbc_ic50": 5.0,
+        "control_censored": true,
+        "control_max_dose_uM": 20.0
+      },
+      "expected": { "kind": "lower_bound", "value": 4.0, "low": 4.0, "high": null, "display": "SI ≥ 4" }
+    },
+    {
+      "name": "tnbc_censored",
+      "input": {
+        "control_ic50": 10.0,
+        "tnbc_ic50": null,
+        "tnbc_censored": true,
+        "tnbc_max_dose_uM": 20.0
+      },
+      "expected": { "kind": "upper_bound", "value": 0.5, "low": null, "high": 0.5, "display": "SI ≤ 0.5" }
+    },
+    {
+      "name": "both_censored",
+      "input": {
+        "control_ic50": null,
+        "tnbc_ic50": null,
+        "control_censored": true,
+        "tnbc_censored": true,
+        "control_max_dose_uM": 20.0,
+        "tnbc_max_dose_uM": 20.0
+      },
+      "expected": {
+        "kind": "indeterminate",
+        "value": null,
+        "low": null,
+        "high": null,
+        "display": "SI Indeterminate"
+      }
+    },
+    {
+      "name": "ci_crosses_one",
+      "input": {
+        "control_ic50": 10.0,
+        "tnbc_ic50": 5.0,
+        "control_ci": [4.0, 12.0],
+        "tnbc_ci": [2.0, 6.0]
+      },
+      "expected": {
+        "kind": "indeterminate",
+        "value": 2.0,
+        "low": 0.6666666666666666,
+        "high": 6.0,
+        "display": "SI Indeterminate"
+      }
+    }
+  ],
+  "dri": {
+    "alone": 10.0,
+    "with_statin": 5.0,
+    "expected_value": 2.0,
+    "expected_display": "DRI 2 (sensitization)"
+  },
+  "cv": {
+    "mean": 50.0,
+    "sd": 11.0,
+    "expected_cv_pct": 22.0,
+    "expected_warning": true
+  },
+  "blind": [
+    { "blind_mode": true, "value": 0.42, "expected": "[HIDDEN — BLIND_MODE=ON]" },
+    { "blind_mode": false, "value": 0.42, "expected": 0.42 }
+  ],
+  "canonical": {
+    "payload": { "b": 2, "a": 1.5, "nested": { "z": 0.1 } },
+    "expected_json": "{\"a\":\"1.500000\",\"b\":\"2.000000\",\"nested\":{\"z\":\"0.100000\"}}"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/inference_request.schema.json",
+  "title": "Inference request",
+  "description": "Request body for POST /api/v1/infer. Server-side limits are enforced independently of this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["smiles", "cell_line_id", "model_version"],
+  "properties": {
+    "smiles": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "cell_line_id": { "type": "string", "minLength": 1 },
+    "model_version": { "type": "string", "minLength": 1 },
+    "drug_id": { "type": "string", "minLength": 1 }
+  }
+}

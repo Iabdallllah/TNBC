@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/wetlab_summary.schema.json",
+  "title": "MTT summary row",
+  "description": "One assay-level row from mtt_summary.csv. assay_id is immutable and unique. ic50_uM is in µM; a right-censored value means IC50 > max_dose_uM.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assay_id",
+    "compound_id",
+    "cell_line_id",
+    "protocol_id",
+    "max_dose_uM",
+    "is_censored",
+    "n_replicates",
+    "viability_mean",
+    "viability_sd",
+    "rescue_control_status",
+    "assay_date",
+    "cv_pct"
+  ],
+  "properties": {
+    "assay_id": { "type": "string", "minLength": 1 },
+    "compound_id": { "type": "string", "minLength": 1 },
+    "cell_line_id": { "type": "string", "minLength": 1 },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "ic50_uM": { "type": ["number", "null"] },
+    "max_dose_uM": { "type": "number", "exclusiveMinimum": 0 },
+    "is_censored": { "type": "boolean" },
+    "censoring_direction": { "enum": ["right", "left", null] },
+    "n_replicates": { "type": "integer", "minimum": 1 },
+    "viability_mean": { "type": "number" },
+    "viability_sd": { "type": "number", "minimum": 0 },
+    "rescue_control_status": {
+      "enum": ["pass", "fail", "not_applicable", "pending"]
+    },
+    "assay_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(?:T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z)?$"
+    },
+    "operator": { "type": "string" },
+    "plate_id": { "type": "string" },
+    "instrument": { "type": "string" },
+    "cv_pct": { "type": "number", "minimum": 0 },
+    "high_variance_warning": { "type": "boolean" },
+    "unit": { "const": "µM" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["is_censored"],
+        "properties": { "is_censored": { "const": false } }
+      },
+      "then": {
+        "required": ["ic50_uM"],
+        "properties": {
+          "ic50_uM": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["is_censored"],
+        "properties": { "is_censored": { "const": true } }
+      },
+      "then": {
+        "required": ["censoring_direction"],
+        "properties": {
+          "censoring_direction": { "enum": ["right", "left"] }
+        }
+      }
+    }
+  ]
+}

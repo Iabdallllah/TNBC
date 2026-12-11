@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/inference_response.schema.json",
+  "title": "Inference response",
+  "description": "Successful response from POST /api/v1/infer. It never contains sealed predictions, wet-lab values, weights, or training data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prediction",
+    "prediction_metric",
+    "uncertainty_interval",
+    "baseline_value",
+    "ood_flag",
+    "split_status",
+    "model_version",
+    "feature_hash",
+    "disclaimer"
+  ],
+  "properties": {
+    "prediction": { "type": "number" },
+    "prediction_metric": { "enum": ["AUC", "IC50"] },
+    "uncertainty_interval": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "baseline_value": { "type": "number" },
+    "ood_flag": { "type": "boolean" },
+    "split_status": { "enum": ["seen", "held_out", "prospective", "ood"] },
+    "model_version": { "type": "string", "minLength": 1 },
+    "feature_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "disclaimer": {
+      "const": "Research Use Only — Computational hypothesis tool; not validated for clinical or diagnostic decisions."
+    }
+  }
+}

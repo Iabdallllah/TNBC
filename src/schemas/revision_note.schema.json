@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/revision_note.schema.json",
+  "title": "Revision note",
+  "description": "Append-only correction record from revision_notes.csv. It never deletes the original assay value.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "revision_id",
+    "assay_id",
+    "field",
+    "old_value",
+    "new_value",
+    "reason",
+    "author",
+    "timestamp_utc",
+    "git_commit"
+  ],
+  "properties": {
+    "revision_id": { "type": "string", "minLength": 1 },
+    "assay_id": { "type": "string", "minLength": 1 },
+    "field": { "type": "string", "minLength": 1 },
+    "old_value": { "type": "string" },
+    "new_value": { "type": "string" },
+    "reason": { "type": "string", "minLength": 1 },
+    "author": { "type": "string", "minLength": 1 },
+    "timestamp_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "git_commit": { "type": "string", "pattern": "^[a-f0-9]{7,40}$" }
+  }
+}

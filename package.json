@@ -1,0 +1,14 @@
+{
+  "name": "tnbc-research-companion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:ts": "node --test tests/unit/ts_parity.test.ts",
+    "test": "npm run typecheck && npm run test:ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  }
+}

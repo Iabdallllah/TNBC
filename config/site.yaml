@@ -1,0 +1,35 @@
+# Site-wide presentation and provenance flags.
+# BLIND_MODE defaults to ON (fail closed). Do not flip it without the approved workflow.
+blind_mode: "ON"
+
+disclaimer: "Research Use Only — Computational hypothesis tool; not validated for clinical or diagnostic decisions."
+
+tabs:
+  predictions: "Sealed Predictions & Validation"
+  statin: "Statin Pre-treatment & Combinations"
+  proteins: "Rest Proteins & Repurposing"
+  explorer: "Live Explorer (SMILES / OOD)"
+
+tab_order:
+  - predictions
+  - statin
+  - proteins
+  - explorer
+
+hidden_cell_text: "[HIDDEN — BLIND_MODE=ON]"
+
+okabe_ito:
+  orange: "#E69F00"
+  sky_blue: "#56B4E9"
+  bluish_green: "#009E73"
+  yellow: "#F0E442"
+  blue: "#0072B2"
+  vermillion: "#D55E00"
+  reddish_purple: "#CC79A7"
+  gray: "#999999"
+
+provenance:
+  git_commit: "TBD"
+  git_tag: "TBD"
+  build_timestamp_utc: "TBD"
+  leakage_audit_status: "PENDING"

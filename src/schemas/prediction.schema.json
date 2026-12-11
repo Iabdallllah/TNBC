@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/prediction.schema.json",
+  "title": "Sealed prediction",
+  "description": "One sealed prediction. The canonical key is (entity_id, cell_line_id, protocol_id, model_version, feature_snapshot_hash); uniqueness is enforced by the domain validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prediction_id",
+    "entity_id",
+    "cell_line_id",
+    "protocol_id",
+    "model_version",
+    "feature_snapshot_hash",
+    "metric",
+    "prediction_value",
+    "uncertainty_low",
+    "uncertainty_high",
+    "baseline_value",
+    "split_status",
+    "sealed_at_utc",
+    "commitment_sha256",
+    "status"
+  ],
+  "properties": {
+    "prediction_id": { "type": "string", "minLength": 1 },
+    "entity_id": { "type": "string", "minLength": 1 },
+    "cell_line_id": { "type": "string", "minLength": 1 },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "model_version": { "type": "string", "minLength": 1 },
+    "feature_snapshot_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "metric": { "enum": ["AUC", "IC50"] },
+    "prediction_value": {
+      "oneOf": [
+        { "type": "number" },
+        { "const": "[HIDDEN — BLIND_MODE=ON]" }
+      ]
+    },
+    "uncertainty_low": { "type": ["number", "null"] },
+    "uncertainty_high": { "type": ["number", "null"] },
+    "baseline_value": { "type": ["number", "null"] },
+    "split_status": {
+      "enum": ["seen", "held_out", "prospective", "ood"]
+    },
+    "sealed_at_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "commitment_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": { "enum": ["sealed", "revealed", "superseded"] },
+    "wetlab_assay_id": { "type": ["string", "null"] },
+    "revision_note_ids": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["prediction_value"],
+        "properties": {
+          "prediction_value": { "const": "[HIDDEN — BLIND_MODE=ON]" }
+        }
+      },
+      "then": {
+        "properties": {
+          "uncertainty_low": { "type": "null" },
+          "uncertainty_high": { "type": "null" }
+        }
+      }
+    }
+  ]
+}

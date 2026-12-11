@@ -1,0 +1,26 @@
+# Centralized scientific and input rules.
+# Do not hardcode these values in TypeScript or Python.
+
+# Chemistry / OOD
+ood_tanimoto_threshold: 0.4
+max_smiles_length: 500
+max_heavy_atoms: 100
+max_molecular_weight: 1500
+
+# Inference resource limits
+rdkit_timeout_seconds: 3
+request_timeout_seconds: 5
+rate_limit_per_minute: 20
+
+# Wet-lab quality flags
+cv_warning_threshold_pct: 20.0
+
+# Statistical / numerical contracts
+n_permutations: 50
+numeric_atol: 1e-5
+canonical_decimal_places: 6
+
+# Ranking invariants
+potency_direction: "lower_is_stronger"
+censored_relevance: 0.0
+si_indeterminate_boundary: 1.0

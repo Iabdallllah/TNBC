@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/wetlab_measurement.schema.json",
+  "title": "MTT measurement row",
+  "description": "One replicate-level row from mtt_measurements.csv. Units are micromolar (µM); DMSO control is 100% viability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "assay_id",
+    "replicate_id",
+    "dose_uM",
+    "raw_od",
+    "normalized_viability_pct",
+    "measurement_date_utc"
+  ],
+  "properties": {
+    "assay_id": { "type": "string", "minLength": 1 },
+    "replicate_id": { "type": "integer", "minimum": 1 },
+    "dose_uM": { "type": "number", "exclusiveMinimum": 0 },
+    "raw_od": { "type": "number", "minimum": 0 },
+    "normalized_viability_pct": { "type": "number" },
+    "plate_id": { "type": "string" },
+    "well_id": { "type": "string" },
+    "operator": { "type": "string" },
+    "instrument": { "type": "string" },
+    "measurement_date_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "notes": { "type": "string" },
+    "unit": { "const": "µM" }
+  }
+}

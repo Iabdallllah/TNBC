@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/rest_protein_evidence.schema.json",
+  "title": "Rest-protein evidence item",
+  "description": "One source-specific evidence row. Sources are never merged silently; the UI shows them side by side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "intervention_id",
+    "protein_id",
+    "protein_name",
+    "relation_type",
+    "source",
+    "source_version",
+    "evidence_type",
+    "retrieved_at_utc",
+    "license_ref"
+  ],
+  "properties": {
+    "intervention_id": { "type": "string", "minLength": 1 },
+    "protein_id": { "type": "string", "minLength": 1 },
+    "protein_name": { "type": "string", "minLength": 1 },
+    "relation_type": { "type": "string", "minLength": 1 },
+    "source": { "enum": ["ChEMBL", "OpenTargets", "L1000"] },
+    "source_version": { "type": "string", "minLength": 1 },
+    "evidence_type": { "type": "string", "minLength": 1 },
+    "evidence_score": { "type": ["number", "null"] },
+    "disease_id": { "type": ["string", "null"] },
+    "disease_name": { "type": ["string", "null"] },
+    "retrieved_at_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "license_ref": { "type": "string", "minLength": 1 },
+    "source_record_url": { "type": ["string", "null"] }
+  }
+}
