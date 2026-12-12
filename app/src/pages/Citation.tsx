@@ -38,23 +38,29 @@ function BibtexBlock({ id, title, bibtex }: { id: string; title: string; bibtex:
 
 const PAPER = `@article{tnbc_ferroptosis_statin_companion,
   title   = {TBD},
-  author  = {TBD},
+  author  = {Khalifa, Abdallah Ahmed and {TNBC Ferroptosis--Statin Research Team}},
   journal = {TBD},
-  year    = {TBD},
+  year    = {2026},
   doi     = {TBD}
 }`;
 
 const SOFTWARE = `@software{tnbc_research_companion,
-  title   = {TNBC Ferroptosis-Statin Research Companion},
+  title   = {TNBC Ferroptosis--Statin Research Companion},
+  author  = {Khalifa, Abdallah Ahmed},
   version = {v1.0-paper},
+  year    = {2026},
   url     = {https://github.com/Iabdallllah/TNBC},
+  license = {MIT},
   note    = {Research Use Only}
 }`;
 
 const DATASET = `@dataset{tnbc_companion_dataset,
-  title     = {TNBC Ferroptosis-Statin Companion Data},
+  title     = {TNBC Ferroptosis--Statin Companion Data},
+  author    = {Khalifa, Abdallah Ahmed},
   publisher = {Zenodo},
-  doi       = {TBD}
+  year      = {2026},
+  doi       = {TBD},
+  license   = {CC-BY-4.0}
 }`;
 
 export function Citation() {

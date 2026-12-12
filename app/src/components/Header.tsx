@@ -37,9 +37,48 @@ export function Header({
     <header className="app-header">
       <div className="header-inner">
         <div className="brand">
-          <div className="brand-mark" aria-hidden="true">
-            TN
-          </div>
+          <svg
+            className="brand-mark"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+            data-testid="brand-mark"
+          >
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="25"
+              ry="10.5"
+              transform="rotate(-35 32 32)"
+              stroke="#56B4E9"
+              strokeWidth="2"
+              strokeOpacity="0.55"
+            />
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="25"
+              ry="10.5"
+              transform="rotate(35 32 32)"
+              stroke="#E69F00"
+              strokeWidth="2.2"
+              strokeOpacity="0.85"
+            />
+            <polygon
+              points="32,18 44.1,25 44.1,39 32,46 19.9,39 19.9,25"
+              stroke="#56B4E9"
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            <line x1="32" y1="22" x2="40.6" y2="27" stroke="#56B4E9" strokeWidth="1.8" strokeLinecap="round" />
+            <line x1="40.6" y1="37" x2="32" y2="42" stroke="#56B4E9" strokeWidth="1.8" strokeLinecap="round" />
+            <line x1="23.4" y1="37" x2="23.4" y2="27" stroke="#56B4E9" strokeWidth="1.8" strokeLinecap="round" />
+            <circle cx="32" cy="18" r="2.6" fill="#56B4E9" />
+            <circle cx="44.1" cy="39" r="2.6" fill="#E69F00" />
+            <circle cx="19.9" cy="39" r="2.6" fill="#56B4E9" />
+            <circle cx="32" cy="32" r="4.4" fill="#0B111E" stroke="#E69F00" strokeWidth="2" />
+            <circle cx="32" cy="32" r="2" fill="#E69F00" />
+          </svg>
           <div>
             <p className="brand-title">TNBC Ferroptosis–Statin Companion</p>
             <p className="brand-subtitle">Read-only scientific companion</p>

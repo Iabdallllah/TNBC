@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this software or data, cite the paper and the archived DOI."
+title: "TNBC Ferroptosis–Statin Research Companion"
+version: "v1.0-paper"
+date-released: "2026-12-12"
+authors:
+  - family-names: "Khalifa"
+    given-names: "Abdallah Ahmed"
+    affiliation: "Alexandria University"
+  - name: "TNBC Ferroptosis–Statin Research Team"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+url: "https://github.com/Iabdallllah/TNBC"
+repository-code: "https://github.com/Iabdallllah/TNBC"
+keywords:
+  - TNBC
+  - Ferroptosis
+  - Statin
+  - Drug Repurposing
+  - Commit-Reveal
+  - Reproducibility
+references:
+  - type: article
+    title: "TBD"
+    authors:
+      - family-names: "Khalifa"
+        given-names: "Abdallah Ahmed"
+    journal: "TBD"
+    year: 2026
+  - type: software
+    title: "TNBC Ferroptosis–Statin Research Companion"
+    authors:
+      - family-names: "Khalifa"
+        given-names: "Abdallah Ahmed"
+    version: "v1.0-paper"
+    url: "https://github.com/Iabdallllah/TNBC"
+  - type: data
+    title: "TNBC Ferroptosis–Statin Companion Data"
+    authors:
+      - family-names: "Khalifa"
+        given-names: "Abdallah Ahmed"
+    publisher: "Zenodo"
+    year: 2026

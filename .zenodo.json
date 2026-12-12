@@ -1,0 +1,33 @@
+{
+  "title": "TNBC Ferroptosis–Statin Research Companion",
+  "upload_type": "software",
+  "publication_date": "2026-12-12",
+  "description": "Read-only scientific companion for TNBC ferroptosis and statin research. The archive contains the sealed public manifest, verifier runtime, public data extracts, static UI source, and documentation for the pre-unblinding stage. Source code is MIT-licensed; curated public data extracts and figures are CC-BY-4.0. Research Use Only: computational hypothesis tool, not validated for clinical or diagnostic decisions.",
+  "creators": [
+    {
+      "name": "Khalifa, Abdallah Ahmed",
+      "affiliation": "Alexandria University"
+    },
+    {
+      "name": "TNBC Ferroptosis–Statin Research Team"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "TNBC",
+    "Ferroptosis",
+    "Statin",
+    "Drug Repurposing",
+    "Commit-Reveal",
+    "Reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Iabdallllah/TNBC",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Code: MIT (LICENSE). Curated data and figures: CC-BY-4.0 (DATA_LICENSE). Research Use Only."
+}

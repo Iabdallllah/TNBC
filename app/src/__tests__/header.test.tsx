@@ -57,5 +57,6 @@ describe("Header", () => {
     expect(screen.getByText(DISCLAIMER)).toBeInTheDocument();
     expect(screen.getByTestId("git-provenance")).toHaveTextContent("v1.0-paper · abc1234");
     expect(screen.queryByText(/TBD/)).not.toBeInTheDocument();
+    expect(screen.getByTestId("brand-mark")).toHaveAttribute("aria-hidden", "true");
   });
 });

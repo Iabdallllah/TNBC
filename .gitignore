@@ -6,6 +6,9 @@ private_sealed/
 !.env.example
 mapping_keys/
 
+# Locally staged Zenodo bundles
+dist_archive/
+
 # Raw, staged, and unblinded data
 data/raw/*
 !data/raw/.gitkeep
