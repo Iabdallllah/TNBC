@@ -106,6 +106,20 @@ Use system fonts only (zero external font requests).
 - Motion: `150ms ease` for disclosure/expand; respect `prefers-reduced-motion`.
 - Z-index: header `100`, dropdown `200`, dialog `300`, toast `400`.
 
+#### Bio-Workbench visual craft and motion system
+
+- **Asymmetric workbench grid:** on `lg+`, a `300px` sticky provenance rail beside a wide data workspace (`grid-template-columns: 300px minmax(0, 1fr)`). On smaller screens it collapses to one column in reading order.
+- **Hairline structure:** prefer `1px` dividers in `--border-subtle` and open whitespace over nested rounded cards. A card is used only for a true grouping boundary, never card-inside-card.
+- **Numeric alignment:** all values, ranks, units, hashes, and timestamps use `font-variant-numeric: tabular-nums` (plus the mono stack for hashes/units where appropriate).
+- **Motion language:** purposeful, short, and interruptible.
+  - Duration: `160ms–220ms`.
+  - Curve: `cubic-bezier(0.22, 1, 0.36, 1)`.
+  - Uses: sliding tab indicator, row-accordion reveal, SVG pipeline pulse, copy-confirmation morph, and short staggered table rows (total stagger ≤ `240ms`).
+  - Hardware-friendly properties only (`transform`, `opacity`, `grid-template-rows` where supported).
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` sets all animations/transitions to none and removes stagger delays.
+- **Print:** `@media print` disables all motion, exposes all accordion/table content, and keeps the static high-contrast light layout.
+- **Scrollbars:** thin dark scrollbars on data regions, with a visible fallback for keyboard focus.
+
 ### 3.5 Breakpoints
 
 | Name | Width | Behaviour |
@@ -582,10 +596,12 @@ Avoid clinical language such as "responds to treatment", "effective in patients"
 
 ## 15. Open items (TBD)
 
-- Final product name and Vercel project URL.
-- Exact print-footer behaviour in Safari.
-- Final column priority per table after content review.
-- Whether OOD is always a warning or can become a hard refusal per model rule.
-- NDCG treatment of censored rows (current rule: worst relevance) remains to be confirmed.
-- Whether generated `app/public/data/` is committed or built in CI.
-- Third offline backup for `private_sealed/` remains to be decided.
+Synced with `plan.md` Section 18 (remaining items only):
+
+- Exact Vercel project name and primary URL.
+- Per-source licence outcomes once the actual data files are supplied.
+- Third offline backup for `private_sealed/`.
+- Hugging Face private-Space availability on the free tier; fallback is no HF deployment until unblinding.
+- Final Safari print-footer behaviour.
+
+Resolved elsewhere and no longer open here: frontend stack, query-param routing, NDCG censored relevance (`rel = 0`), `app/public/data/` commit policy, threat model, and the `v1.2.6` greenfield baseline.

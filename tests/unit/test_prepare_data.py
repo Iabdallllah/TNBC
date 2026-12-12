@@ -25,8 +25,11 @@ def run(tmp_path: Path, *, with_prediction: bool = False):
     public_dir.mkdir(parents=True)
     if with_prediction:
         documents = read_json(VALID_DOCUMENTS)
+        manifest = dict(documents["sealed_manifest"])
+        # The minimal fixture has 4 compounds with SMILES x 2 resolved lines.
+        manifest["prediction_count"] = 8
         (public_dir / "sealed_manifest.json").write_text(
-            json.dumps(documents["sealed_manifest"]), encoding="utf-8"
+            json.dumps(manifest), encoding="utf-8"
         )
     summary = run_pipeline(
         root=ROOT,
@@ -96,22 +99,36 @@ def test_rest_proteins_preserve_sources_and_detect_conflicts(tmp_path: Path) -> 
     assert set(table.column_names) >= {"source", "source_version", "license_ref"}
 
 
-def test_blind_mode_hides_every_sealed_numeric_cell(tmp_path: Path) -> None:
+def test_blind_mode_exposes_protocol_metadata_but_no_sealed_numbers(tmp_path: Path) -> None:
     _, app_dir, _ = run(tmp_path, with_prediction=True)
     payload = read_json(app_dir / "predictions_manifest_view.json")
     assert payload["blind_mode"] == "ON"
     assert payload["hidden_cell"] == HIDDEN_CELL
-    assert payload["sealed_prediction_count"] == 1
+    assert payload["sealed_prediction_count"] == 8
     assert payload["seal_timestamp_utc"] == "2026-12-11T00:00:00Z"
-    assert len(payload["predictions"]) == 1
-    view = payload["predictions"][0]
-    assert view["prediction_value"] == HIDDEN_CELL
-    assert view["uncertainty_display"] == HIDDEN_CELL
-    assert view["wetlab_result_display"] == HIDDEN_CELL
+    assert len(payload["predictions"]) == 8
+    for view in payload["predictions"]:
+        assert view["compound_name"] in {
+            "RSL3",
+            "Erastin",
+            "Sulfasalazine",
+            "Simvastatin",
+        }
+        assert view["cell_line_name"] in {"MDA-MB-231", "MCF7"}
+        assert view["protocol_id"] == "PROT-SINGLE"
+        assert view["metric"] == "AUC"
+        assert view["split_status"] == "prospective"
+        assert view["prediction_value"] == HIDDEN_CELL
+        assert view["uncertainty_low"] == HIDDEN_CELL
+        assert view["uncertainty_high"] == HIDDEN_CELL
+        assert view["baseline_value"] == HIDDEN_CELL
+        assert view["wetlab_result"] == HIDDEN_CELL
     assert_no_sealed_numeric_values(payload)
     provenance = read_json(app_dir / "provenance.json")
-    assert provenance["sealed_manifest"]["prediction_count"] == 1
+    assert provenance["sealed_manifest"]["prediction_count"] == 8
     assert provenance["sealed_manifest"]["created_at_utc"] == "2026-12-11T00:00:00Z"
+    assert provenance["git_commit"] != "TBD"
+    assert provenance["git_tag"] == "v1.0-paper"
 
 
 def test_public_metadata_and_provenance_are_blind_safe(tmp_path: Path) -> None:

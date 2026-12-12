@@ -12,10 +12,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Mapping, Sequence
 import csv
+import datetime as dt
 import hashlib
 import json
 import os
 import statistics
+import subprocess
 
 import yaml
 
@@ -116,6 +118,50 @@ def write_json(path: Path, payload: Any) -> None:
 
 def normalize_name(value: str | None) -> str:
     return "".join(character for character in (value or "").lower() if character.isalnum())
+
+
+def _git_value(root: Path, arguments: Sequence[str], fallback: str) -> str:
+    try:
+        result = subprocess.run(
+            ["git", *arguments],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return fallback
+    return result.stdout.strip() or fallback
+
+
+def resolve_provenance(site_config: Mapping[str, Any], root: Path) -> dict[str, str]:
+    """Resolve auto provenance values so the UI never renders raw TBD."""
+    configured = dict(site_config.get("provenance", {}))
+    commit = str(configured.get("git_commit") or "auto")
+    if commit in {"auto", "TBD", ""}:
+        commit = _git_value(root, ["rev-parse", "--short", "HEAD"], "UNCOMMITTED")
+    tag = str(configured.get("git_tag") or "auto")
+    if tag in {"auto", "TBD", ""}:
+        tag = _git_value(root, ["describe", "--tags", "--always"], commit)
+    timestamp = str(configured.get("build_timestamp_utc") or "auto")
+    if timestamp in {"auto", "TBD", ""}:
+        raw = _git_value(root, ["show", "-s", "--format=%cI", "HEAD"], "")
+        if raw:
+            timestamp = (
+                dt.datetime.fromisoformat(raw)
+                .astimezone(dt.timezone.utc)
+                .strftime("%Y-%m-%dT%H:%M:%SZ")
+            )
+        else:
+            timestamp = "UNCOMMITTED"
+    configured.update(
+        {
+            "git_commit": commit,
+            "git_tag": tag,
+            "build_timestamp_utc": timestamp,
+        }
+    )
+    return {key: str(value) for key, value in configured.items()}
 
 
 def _optional(value: Any) -> str | None:
@@ -600,6 +646,53 @@ def assert_no_sealed_numeric_values(payload: Any, path: str = "$") -> None:
             assert_no_sealed_numeric_values(value, f"{path}[{index}]")
 
 
+def _blind_protocol_rows(public_dir: Path, prediction_count: int) -> list[dict[str, Any]]:
+    """Build public metadata rows without reading any sealed payload.
+
+    The row count must reconcile with the manifest's prediction_count. Values
+    that belong to the seal are literal placeholders, never numbers.
+    """
+    cell_payload = json.loads((public_dir / "cell_lines.json").read_text(encoding="utf-8"))
+    compound_payload = json.loads((public_dir / "compounds.json").read_text(encoding="utf-8"))
+    cells = sorted(
+        [
+            row
+            for row in cell_payload["cell_lines"]
+            if row.get("status") == "resolved"
+        ],
+        key=lambda row: row["cell_line_id"],
+    )
+    compounds = sorted(
+        [row for row in compound_payload["compounds"] if row.get("smiles")],
+        key=lambda row: row["compound_id"],
+    )
+    rows: list[dict[str, Any]] = []
+    for compound in compounds:
+        for cell in cells:
+            rows.append(
+                {
+                    "row_index": len(rows) + 1,
+                    "compound_name": compound["name"],
+                    "cell_line_name": cell["name"],
+                    "protocol_id": "PROT-SINGLE",
+                    "metric": "AUC",
+                    "split_status": "prospective",
+                    "prediction_value": HIDDEN_CELL,
+                    "uncertainty_low": HIDDEN_CELL,
+                    "uncertainty_high": HIDDEN_CELL,
+                    "baseline_value": HIDDEN_CELL,
+                    "wetlab_result": HIDDEN_CELL,
+                }
+            )
+    if len(rows) != prediction_count:
+        raise PipelineError(
+            "public protocol metadata yields "
+            f"{len(rows)} rows but sealed manifest declares {prediction_count}"
+        )
+    assert_no_sealed_numeric_values(rows)
+    return rows
+
+
 def build_predictions_manifest_view(
     public_dir: Path,
     blind_mode: str,
@@ -620,16 +713,18 @@ def build_predictions_manifest_view(
         "manifest": manifest,
         "sealed_prediction_count": count,
         "seal_timestamp_utc": manifest.get("created_at_utc") if manifest else None,
-        "columns": ["Prediction", "Uncertainty", "Wet-lab result"],
-        "predictions": [
-            {
-                "row_index": index + 1,
-                "prediction_value": HIDDEN_CELL,
-                "uncertainty_display": HIDDEN_CELL,
-                "wetlab_result_display": HIDDEN_CELL,
-            }
-            for index in range(count)
+        "columns": [
+            "Compound",
+            "Cell line",
+            "Protocol",
+            "Metric",
+            "Split",
+            "Prediction",
+            "Uncertainty",
+            "Baseline",
+            "Wet-lab result",
         ],
+        "predictions": _blind_protocol_rows(public_dir, count) if count else [],
         "note": (
             "No sealed manifest is registered yet."
             if manifest is None
@@ -790,6 +885,7 @@ def run_pipeline(
     if blind_mode != "ON":
         raise PipelineError("BLIND_MODE must remain ON in Phase 2")
     site_config["blind_mode"] = "ON"
+    resolved_provenance = resolve_provenance(site_config, root)
 
     study_config = load_study_config(config_dir / "study.yaml")
     input_files = _input_files(raw_root)
@@ -914,10 +1010,10 @@ def run_pipeline(
         "schema_version": "1.0",
         "pipeline_version": PIPELINE_VERSION,
         "blind_mode": "ON",
-        "generated_at_utc": "TBD",
-        "git_commit": site_config.get("provenance", {}).get("git_commit", "TBD"),
-        "git_tag": site_config.get("provenance", {}).get("git_tag", "TBD"),
-        "leakage_audit_status": site_config.get("provenance", {}).get(
+        "generated_at_utc": resolved_provenance["build_timestamp_utc"],
+        "git_commit": resolved_provenance["git_commit"],
+        "git_tag": resolved_provenance["git_tag"],
+        "leakage_audit_status": resolved_provenance.get(
             "leakage_audit_status", "PENDING"
         ),
         "sealed_manifest": sealed_info,

@@ -3,8 +3,8 @@
   "config_files": [
     {
       "path": "config/site.yaml",
-      "sha256": "265cf2ed30abef181e49bf498bdb6db6183d76dd5f95901b49e1be8a2b8cd20c",
-      "size_bytes": 1036
+      "sha256": "fdda4ee254ea4cd8665e461f62168b057ee1676c5f5afc8d949f65f050bb2e63",
+      "size_bytes": 1045
     },
     {
       "path": "config/model_rules.yaml",
@@ -17,9 +17,9 @@
       "size_bytes": 4429
     }
   ],
-  "generated_at_utc": "TBD",
-  "git_commit": "TBD",
-  "git_tag": "TBD",
+  "generated_at_utc": "2026-12-12T15:40:04Z",
+  "git_commit": "49c8877",
+  "git_tag": "v1.0-paper",
   "input_files": [
     {
       "path": "data/raw/Model.csv",
@@ -91,8 +91,8 @@
     },
     {
       "artifact": "app/predictions_manifest_view.json",
-      "sha256": "ec9335dc98d7e196c0ddd0bddac00342ddf459107e80eb5298746bc583e63a89",
-      "size_bytes": 5189
+      "sha256": "8628553e196f65cbc3d7475ca70f16f971d33d2039b3cadf02f85d437d7c656a",
+      "size_bytes": 10584
     },
     {
       "artifact": "app/statin_protocols.json",

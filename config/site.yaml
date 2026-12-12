@@ -34,7 +34,7 @@ okabe_ito:
   gray: "#999999"
 
 provenance:
-  git_commit: "TBD"
-  git_tag: "TBD"
-  build_timestamp_utc: "TBD"
+  git_commit: "auto"
+  git_tag: "v1.0-paper"
+  build_timestamp_utc: "auto"
   leakage_audit_status: "PASS"

@@ -1,8 +1,14 @@
 {
   "blind_mode": "ON",
   "columns": [
+    "Compound",
+    "Cell line",
+    "Protocol",
+    "Metric",
+    "Split",
     "Prediction",
     "Uncertainty",
+    "Baseline",
     "Wet-lab result"
   ],
   "hidden_cell": "[HIDDEN — BLIND_MODE=ON]",
@@ -21,124 +27,264 @@
   "note": "Sealed values are hidden during BLIND_MODE=ON.",
   "predictions": [
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "BT-549",
+      "compound_name": "Erastin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 1,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "Hs 578T",
+      "compound_name": "Erastin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 2,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MCF7",
+      "compound_name": "Erastin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 3,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-231",
+      "compound_name": "Erastin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 4,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-468",
+      "compound_name": "Erastin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 5,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "BT-549",
+      "compound_name": "RSL3",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 6,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "Hs 578T",
+      "compound_name": "RSL3",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 7,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MCF7",
+      "compound_name": "RSL3",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 8,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-231",
+      "compound_name": "RSL3",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 9,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-468",
+      "compound_name": "RSL3",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 10,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "BT-549",
+      "compound_name": "Simvastatin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 11,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "Hs 578T",
+      "compound_name": "Simvastatin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 12,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MCF7",
+      "compound_name": "Simvastatin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 13,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-231",
+      "compound_name": "Simvastatin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 14,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-468",
+      "compound_name": "Simvastatin",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 15,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "BT-549",
+      "compound_name": "Sulfasalazine",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 16,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "Hs 578T",
+      "compound_name": "Sulfasalazine",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 17,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MCF7",
+      "compound_name": "Sulfasalazine",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 18,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-231",
+      "compound_name": "Sulfasalazine",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 19,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     },
     {
+      "baseline_value": "[HIDDEN — BLIND_MODE=ON]",
+      "cell_line_name": "MDA-MB-468",
+      "compound_name": "Sulfasalazine",
+      "metric": "AUC",
       "prediction_value": "[HIDDEN — BLIND_MODE=ON]",
+      "protocol_id": "PROT-SINGLE",
       "row_index": 20,
-      "uncertainty_display": "[HIDDEN — BLIND_MODE=ON]",
-      "wetlab_result_display": "[HIDDEN — BLIND_MODE=ON]"
+      "split_status": "prospective",
+      "uncertainty_high": "[HIDDEN — BLIND_MODE=ON]",
+      "uncertainty_low": "[HIDDEN — BLIND_MODE=ON]",
+      "wetlab_result": "[HIDDEN — BLIND_MODE=ON]"
     }
   ],
   "schema_version": "1.0",
