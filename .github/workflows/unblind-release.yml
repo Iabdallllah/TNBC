@@ -1,0 +1,60 @@
+name: Unblind release
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type UNBLIND to confirm the reveal
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  BLIND_MODE: "ON"
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  unblind:
+    runs-on: ubuntu-latest
+    environment: production-unblind
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm unblinding intent
+        if: ${{ inputs.confirmation != 'UNBLIND' }}
+        run: |
+          echo "Confirmation input must be exactly UNBLIND."
+          exit 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install Python dependencies
+        run: >-
+          pip install numpy PyYAML jsonschema pyarrow catboost scikit-learn rdkit
+          scipy pandas fastapi uvicorn httpx pytest
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Validate wet-lab intake
+        run: python scripts/validate_wetlab.py
+      - name: Verify sealed commitment against the reveal
+        run: >-
+          python scripts/verify_commitment.py
+          --manifest data/public/sealed_manifest.json
+          --unblinded-dir data/unblinded
+          --weights-path private_sealed/model.cbm
+      - name: Audit post-reveal public tree
+        run: python scripts/audit_blind.py --allow-unblinded
+      - name: Full test suite before build
+        run: python -m pytest
+      - name: Build unblinded static site
+        env:
+          BLIND_MODE: "OFF"
+        run: |
+          npm --prefix app ci
+          npm --prefix app run build

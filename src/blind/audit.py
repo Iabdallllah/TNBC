@@ -74,12 +74,17 @@ def audit_public_tree(
     private_dir: Path,
     tracked_files: Sequence[str] = (),
     extra_files: Sequence[Path] = (),
+    allow_unblinded: bool = False,
 ) -> list[str]:
     findings: list[str] = []
 
     files: list[Path] = []
     for name in tracked_files:
         path = Path(name)
+        is_unblinded = name.startswith("data/unblinded/")
+        if is_unblinded and allow_unblinded:
+            # The reveal directory is expected to hold predictions and the nonce.
+            continue
         if (
             name.startswith(FORBIDDEN_PATH_PREFIXES)
             or path.suffix.lower() in FORBIDDEN_SUFFIXES

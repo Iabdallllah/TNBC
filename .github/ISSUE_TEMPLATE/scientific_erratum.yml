@@ -1,0 +1,56 @@
+name: Scientific erratum
+description: Report a suspected scientific error in a claim, table, or metric.
+title: "[erratum]: "
+labels:
+  - scientific-integrity
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste private SMILES, unpublished wet-lab results, sealed predictions,
+        nonces, model weights, credentials, or patient data.**
+  - type: input
+    id: commit
+    attributes:
+      label: Commit tag / short commit
+      description: Shown in the header or footer.
+    validations:
+      required: true
+  - type: input
+    id: affected
+    attributes:
+      label: Affected claim, table, or metric
+      description: Name the page and section.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected scientific value or interpretation
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual value or interpretation
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and suggested correction
+      description: Cite a public source, assay ID, or reproducible calculation.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Contact for follow-up
+      description: Optional academic email.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: I have not included private SMILES, unpublished wet-lab results, sealed values, credentials, or patient data.
+          required: true

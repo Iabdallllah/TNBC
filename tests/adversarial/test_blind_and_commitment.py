@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from src.blind.audit import audit_public_tree
 from src.blind.sealing import write_sealed_artefacts
 from src.model.ood import fingerprint_map, is_ood, max_tanimoto
 
@@ -145,6 +146,27 @@ def test_audit_blind_detects_simulated_leaks(tmp_path: Path) -> None:
     assert "forbidden_public_suffix" in result.stdout
     assert "canary:prediction_value" in result.stdout
     assert nonce not in result.stdout
+
+
+def test_allow_unblinded_still_rejects_private_sealed_paths(tmp_path: Path) -> None:
+    tracked = ["data/unblinded/predictions.json", "private_sealed/model.cbm"]
+    blocked = audit_public_tree(
+        public_dirs=[],
+        private_dir=tmp_path / "private",
+        tracked_files=tracked,
+        allow_unblinded=False,
+    )
+    assert any("data/unblinded" in finding for finding in blocked)
+    assert any("private_sealed" in finding for finding in blocked)
+
+    allowed = audit_public_tree(
+        public_dirs=[],
+        private_dir=tmp_path / "private",
+        tracked_files=tracked,
+        allow_unblinded=True,
+    )
+    assert not any("data/unblinded" in finding for finding in allowed)
+    assert any("private_sealed" in finding for finding in allowed)
 
 
 def test_fast_chemistry_held_out_ood() -> None:

@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  BLIND_MODE: "ON"
+  PYTHON_VERSION: "3.11"
+  NODE_VERSION: "22"
+
+jobs:
+  validate-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install validation dependencies
+        run: pip install numpy PyYAML jsonschema pytest
+      - name: Validate schemas and public JSON artefacts
+        run: python -m pytest tests/unit/test_schema_validation.py
+
+  validate-wetlab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Validate wet-lab CSV intake
+        run: python scripts/validate_wetlab.py
+
+  scientific-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - name: Install Python dependencies
+        run: >-
+          pip install numpy PyYAML jsonschema pyarrow catboost scikit-learn rdkit
+          scipy pandas fastapi uvicorn httpx pytest
+      - name: Install Node dependencies
+        run: npm ci
+      - name: Full scientific and contract test suite
+        run: python -m pytest
+      - name: TypeScript contract check
+        run: npm run typecheck
+      - name: TypeScript parity tests
+        run: npm run test:ts
+
+  audit-blind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Adversarial public-tree audit
+        run: python scripts/audit_blind.py
+
+  build-static:
+    needs:
+      - validate-schema
+      - validate-wetlab
+      - scientific-tests
+      - audit-blind
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install frontend dependencies
+        run: npm --prefix app ci
+      - name: Build static frontend
+        run: npm --prefix app run build
+      - name: Frontend component tests
+        run: npm --prefix app test
+      - name: Re-audit built assets
+        run: python scripts/audit_blind.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-dist
+          path: app/dist
+          if-no-files-found: error
+
+  accessibility:
+    needs:
+      - build-static
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-dist
+          path: app/dist
+      - name: Lighthouse accessibility gate
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory app/dist &
+          sleep 2
+          npx --yes lighthouse@12 http://127.0.0.1:4173/ \
+            --only-categories=accessibility \
+            --output=json \
+            --output-path=./lighthouse.json \
+            --chrome-flags="--headless --no-sandbox"
+          node -e "const r=require('./lighthouse.json'); const score=r.categories.accessibility.score*100; console.log('Accessibility', score); if (score < 95) process.exit(1);"

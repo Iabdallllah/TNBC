@@ -1,0 +1,35 @@
+name: Uptime monitor
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BLIND_MODE: "ON"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe primary static site
+        env:
+          PRIMARY_SITE_URL: ${{ vars.PRIMARY_SITE_URL }}
+        run: |
+          test -n "$PRIMARY_SITE_URL"
+          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "$PRIMARY_SITE_URL")
+          echo "primary_site_http_status=$status"
+          test "$status" -ge 200 -a "$status" -lt 400
+
+      - name: Probe inference health after unblinding only
+        if: ${{ vars.BLIND_MODE == 'OFF' }}
+        env:
+          INFERENCE_HEALTH_URL: ${{ vars.INFERENCE_HEALTH_URL }}
+        run: |
+          test -n "$INFERENCE_HEALTH_URL"
+          status=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 20 "$INFERENCE_HEALTH_URL/health")
+          echo "inference_health_http_status=$status"
+          test "$status" -eq 200

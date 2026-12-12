@@ -49,6 +49,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="ignore git ls-files (used by temporary-tree tests)",
     )
+    parser.add_argument(
+        "--allow-unblinded",
+        action="store_true",
+        help="allow data/unblinded/ in the reveal workflow while still scanning public artefacts",
+    )
     return parser
 
 
@@ -63,6 +68,7 @@ def main(argv: list[str] | None = None) -> int:
         public_dirs=public_dirs,
         private_dir=args.private_dir,
         tracked_files=[] if args.skip_tracked else tracked_files(),
+        allow_unblinded=args.allow_unblinded,
     )
     if findings:
         print("audit_blind: FAIL")
