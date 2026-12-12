@@ -106,10 +106,17 @@ export function DataDownloads({ overview }: { overview: OverviewData }) {
         </p>
       </section>
 
-      <CalloutBanner tone="sealed" title="BLIND_MODE=ON download restriction">
-        Sealed predictions, uncertainty values, wet-lab results, nonces, and model weights are
-        not downloadable. Public files contain metadata, aggregates, and commitments only.
-      </CalloutBanner>
+      {overview.blind_mode === "ON" ? (
+        <CalloutBanner tone="sealed" title="BLIND_MODE=ON download restriction">
+          Sealed predictions, uncertainty values, wet-lab results, nonces, and model weights are
+          not downloadable. Public files contain metadata, aggregates, and commitments only.
+        </CalloutBanner>
+      ) : (
+        <CalloutBanner tone="warning" title="Isolated QA preview">
+          Values are revealed only in the local /tmp preview. The tracked repository remains
+          BLIND_MODE=ON; sealed downloads are still restricted.
+        </CalloutBanner>
+      )}
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {DOWNLOADS.map((item) => (

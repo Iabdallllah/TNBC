@@ -2,7 +2,7 @@
 
 > **Status:** Approved implementation baseline for `v1.0-paper`
 > **Sources of truth:** Product Brief v0.1, MVP Scope v1.0-paper, and the 100-question decision log including final resolutions 1–15.
-> **Implementation status:** **Phase 9 — Documentation and archive is authorised; Phases 10–11 remain gated.** **`BLIND_MODE=ON` remains strictly enforced.** Deployment and any `BLIND_MODE=OFF` action remain unauthorised until the approved unblinding workflow.
+> **Implementation status:** **Phase 10 — Pre-unblinding release readiness is authorised; Phase 11 (Post-unblinding reveal) remains gated until wet-lab MTT delivery and Pre-unblinding Zenodo DOI minting.** **`BLIND_MODE=ON` remains strictly enforced.** Deployment and any `BLIND_MODE=OFF` action remain unauthorised until the approved unblinding workflow.
 
 ---
 
@@ -1120,4 +1120,4 @@ Tolerance: `atol = 1e-5` for numeric comparisons. Bit-exact reproducibility is p
 
 ## 20. Approval
 
-This plan is approved for `v1.0-paper`. **Phase 9 — Documentation and archive is authorised; Phases 10–11 remain gated.** **`BLIND_MODE=ON` remains strictly enforced**; deployment and any `BLIND_MODE=OFF` action are unauthorised until the approved unblinding workflow. Later phases start only when the preceding phase's exit criteria are met. Any change to the approved scope, data model, blind protocol, potency direction, SI rule, or release gates requires a written decision record.
+This plan is approved for `v1.0-paper`. **Phase 10 — Pre-unblinding release readiness is authorised; Phase 11 (Post-unblinding reveal) remains gated until wet-lab MTT delivery and Pre-unblinding Zenodo DOI minting.** **`BLIND_MODE=ON` remains strictly enforced**; deployment and any `BLIND_MODE=OFF` action are unauthorised until the approved unblinding workflow. Later phases start only when the preceding phase's exit criteria are met. Any change to the approved scope, data model, blind protocol, potency direction, SI rule, or release gates requires a written decision record.

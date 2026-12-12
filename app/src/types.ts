@@ -47,11 +47,11 @@ export interface HiddenPredictionRow {
   protocol_id: string;
   metric: "AUC" | "IC50";
   split_status: string;
-  prediction_value: string;
-  uncertainty_low: string;
-  uncertainty_high: string;
-  baseline_value: string;
-  wetlab_result: string;
+  prediction_value: number | string | null;
+  uncertainty_low: number | string | null;
+  uncertainty_high: number | string | null;
+  baseline_value: number | string | null;
+  wetlab_result: number | string | null;
 }
 
 export interface CompoundRecord {

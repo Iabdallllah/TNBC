@@ -8,6 +8,17 @@ import { SealedVault } from "../components/SealedVault";
 import { StatusBadge } from "../components/StatusBadge";
 import { WetlabPanel } from "../components/WetlabPanel";
 
+function asNumber(value: number | string | null | undefined): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+function asSiKind(kind: string): PotencyRow["siKind"] {
+  if (kind === "point" || kind === "lower_bound" || kind === "upper_bound" || kind === "indeterminate") {
+    return kind;
+  }
+  return null;
+}
+
 export function SealedPredictions({
   view,
   provenance,
@@ -17,21 +28,68 @@ export function SealedPredictions({
   provenance: ProvenanceData;
   wetlab: WetlabValidation;
 }) {
-  const hiddenRows: PotencyRow[] = view.predictions.map((row) => ({
-    id: `sealed-${row.row_index}`,
+  const blind = view.blind_mode === "ON";
+
+  const aucRows: PotencyRow[] = view.predictions.map((row) => ({
+    id: `prediction-${row.row_index}`,
     compound: row.compound_name,
     cellLine: row.cell_line_name,
     protocol: row.protocol_id,
     metric: row.metric,
-    value: null,
-    uncertaintyLow: null,
-    uncertaintyHigh: null,
-    baseline: null,
+    value: blind ? null : asNumber(row.prediction_value),
+    uncertaintyLow: blind ? null : asNumber(row.uncertainty_low),
+    uncertaintyHigh: blind ? null : asNumber(row.uncertainty_high),
+    baseline: blind ? null : asNumber(row.baseline_value),
     isCensored: false,
     maxDose: null,
-    hidden: true,
-    provenance: `Split: ${row.split_status}. Sealed values are absent from the public bundle.`,
+    hidden: blind,
+    wetLabResult: blind ? null : row.wetlab_result == null ? "Pending" : String(row.wetlab_result),
+    provenance: blind
+      ? `Split: ${row.split_status}. Sealed values are absent from the public bundle.`
+      : `Split: ${row.split_status}. Revealed in isolated /tmp QA preview only.`,
   }));
+
+  const ic50Rows: PotencyRow[] = wetlab.assays.map((assay) => {
+    const pairedSi = wetlab.si.find(
+      (row) => row.tnbc_assay_id === assay.assay_id || row.control_assay_id === assay.assay_id,
+    );
+    return {
+      id: assay.assay_id,
+      compound: assay.compound_id,
+      cellLine: assay.cell_line_id,
+      protocol: assay.protocol_id,
+      metric: "IC50",
+      value: blind ? null : asNumber(assay.ic50_uM),
+      uncertaintyLow: null,
+      uncertaintyHigh: null,
+      baseline: null,
+      isCensored: assay.is_censored,
+      maxDose: blind ? null : asNumber(assay.max_dose_uM),
+      siDisplay: pairedSi?.si_display ?? "Not available",
+      siKind: pairedSi ? asSiKind(pairedSi.si_kind) : null,
+      hidden: blind,
+      wetLabResult: blind ? null : "Delivered",
+      provenance: `Rescue: ${assay.rescue_control_status}.`,
+    };
+  });
+
+  const plotRows = blind
+    ? []
+    : view.predictions.flatMap((row, index) => {
+        const prediction = asNumber(row.prediction_value);
+        if (prediction == null) return [];
+        return [
+          {
+            id: `plot-${index}`,
+            label: `${row.compound_name} · ${row.cell_line_name}`,
+            prediction,
+            low: asNumber(row.uncertainty_low),
+            high: asNumber(row.uncertainty_high),
+            baseline: asNumber(row.baseline_value),
+            wetLab: asNumber(row.wetlab_result),
+          },
+        ];
+      });
 
   return (
     <div className="space-y-5">
@@ -39,8 +97,9 @@ export function SealedPredictions({
         <p className="section-kicker">Tab 1</p>
         <h1 className="m-0 text-2xl font-semibold">Sealed Predictions &amp; Validation</h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--text-secondary)]">
-          Public protocol metadata with sealed values. Every prediction, uncertainty, baseline,
-          and wet-lab result is a literal placeholder.
+          {blind
+            ? "Public protocol metadata with sealed values. Every prediction, uncertainty, baseline, and wet-lab result is a literal placeholder."
+            : "Isolated local QA preview. Values are revealed only in /tmp; the tracked repository remains BLIND_MODE=ON."}
         </p>
       </section>
 
@@ -50,12 +109,27 @@ export function SealedPredictions({
             manifest={view.manifest}
             predictionCount={view.sealed_prediction_count}
             sealTimestamp={view.seal_timestamp_utc}
+            blindMode={blind}
           />
           <CommitRevealDiagram />
-          <CalloutBanner tone="info" title="Integrity status">
-            Manifest loaded from <span className="mono">public/sealed_manifest.json</span>. The
-            commitment is verified only at reveal. Provenance commit:{" "}
-            <span className="mono">{provenance.git_commit}</span>.
+          <CalloutBanner
+            tone={blind ? "info" : "warning"}
+            title={blind ? "Integrity status" : "Isolated QA preview"}
+          >
+            {blind ? (
+              <>
+                Manifest loaded from <span className="mono">public/sealed_manifest.json</span>.
+                The commitment is verified only at reveal. Provenance commit:{" "}
+                <span className="mono">{provenance.git_commit}</span>.
+              </>
+            ) : (
+              <>
+                Values come from <span className="mono">private_sealed/predictions.json</span>{" "}
+                and the wet-lab fixture, written only under{" "}
+                <span className="mono">/tmp/tnbc_unblinded_preview/</span>. This is not a
+                release.
+              </>
+            )}
           </CalloutBanner>
         </aside>
 
@@ -63,21 +137,44 @@ export function SealedPredictions({
           <section className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="section-title text-lg">AUC (CTRPv2 native scale)</h2>
-              <StatusBadge status="sealed" detail="values hidden" />
+              <StatusBadge
+                status={blind ? "sealed" : "info"}
+                detail={blind ? "values hidden" : "QA preview"}
+              />
             </div>
-            <PotencyTable rows={hiddenRows} caption="Sealed AUC predictions" />
+            <PotencyTable
+              rows={aucRows}
+              caption={blind ? "Sealed AUC predictions" : "Revealed AUC predictions (QA preview)"}
+            />
           </section>
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="section-title text-lg">IC50 (µM, wet-lab)</h2>
-              <StatusBadge status="pending" detail="no assay batches" />
+              <StatusBadge
+                status={wetlab.counts.assays > 0 ? "info" : "pending"}
+                detail={wetlab.counts.assays > 0 ? `${wetlab.counts.assays} assay(s)` : "no assay batches"}
+              />
             </div>
-            <PotencyTable rows={[]} caption="Wet-lab IC50 validation" />
-            <CalloutBanner tone="pending" title="Wet-lab result pending">
-              No MTT summary rows are available. The two-file schema is ready in{" "}
-              <span className="mono">data/wetlab/</span>.
-            </CalloutBanner>
+            <PotencyTable
+              rows={ic50Rows}
+              caption={blind ? "Wet-lab IC50 validation" : "Wet-lab IC50 (QA preview)"}
+            />
+            {wetlab.counts.assays === 0 ? (
+              <CalloutBanner tone="pending" title="Wet-lab result pending">
+                No MTT summary rows are available. The two-file schema is ready in{" "}
+                <span className="mono">data/wetlab/</span>.
+              </CalloutBanner>
+            ) : (
+              <CalloutBanner
+                tone={blind ? "sealed" : "info"}
+                title={blind ? "Wet-lab values hidden" : "Wet-lab fixture loaded"}
+              >
+                {blind
+                  ? "IC50, viability, CV, DRI, and SI values are hidden during BLIND_MODE=ON."
+                  : "Numeric IC50, DRI, and SI values come from the test fixture in this isolated preview."}
+              </CalloutBanner>
+            )}
           </section>
 
           <section className="border-t border-[var(--border-subtle)] pt-4">
@@ -86,15 +183,15 @@ export function SealedPredictions({
 
           <section className="border-t border-[var(--border-subtle)] pt-4">
             <h2 className="section-title text-lg">Range comparison</h2>
-            <RangeComparisonPlot rows={[]} metric="AUC" />
+            <RangeComparisonPlot rows={plotRows} metric="AUC" />
           </section>
 
           <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              ["SI", "Indeterminate until IC50 values exist"],
-              ["Rescue control", "Pending"],
-              ["High variance", "No assay rows"],
-              ["Revision notes", "None"],
+              ["SI", wetlab.si.length ? `${wetlab.si.length} pair(s)` : "Indeterminate until IC50 values exist"],
+              ["Rescue control", wetlab.counts.rescue_failed ? `${wetlab.counts.rescue_failed} failed` : "Pending"],
+              ["High variance", wetlab.counts.high_variance ? `${wetlab.counts.high_variance} flagged` : "No assay rows"],
+              ["Revision notes", wetlab.counts.revisions ? `${wetlab.counts.revisions} note(s)` : "None"],
             ].map(([label, value]) => (
               <article key={label} className="border-t border-[var(--border-subtle)] pt-2">
                 <p className="section-kicker">{label}</p>
@@ -104,7 +201,13 @@ export function SealedPredictions({
           </section>
 
           <p className="text-xs text-[var(--text-muted)]">
-            Hidden cell literal: <span className="mono">{HIDDEN_CELL}</span>
+            {blind ? (
+              <>
+                Hidden cell literal: <span className="mono">{HIDDEN_CELL}</span>
+              </>
+            ) : (
+              "Isolated QA preview only. The tracked repository remains BLIND_MODE=ON."
+            )}
           </p>
         </div>
       </div>

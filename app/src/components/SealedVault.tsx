@@ -8,10 +8,12 @@ export function SealedVault({
   manifest,
   predictionCount,
   sealTimestamp,
+  blindMode = true,
 }: {
   manifest: SealedManifest | null;
   predictionCount: number;
   sealTimestamp: string | null;
+  blindMode?: boolean;
 }) {
   if (!manifest) {
     return (
@@ -45,11 +47,15 @@ export function SealedVault({
           <Icon name="lock" />
           <h2 className="m-0 text-base font-semibold">Sealed Vault</h2>
         </div>
-        <StatusBadge status="sealed" detail="manifest loaded" />
+        <StatusBadge
+          status={blindMode ? "sealed" : "info"}
+          detail={blindMode ? "manifest loaded" : "isolated QA preview"}
+        />
       </div>
       <p className="mt-2 mb-0 text-xs text-[var(--text-secondary)]">
-        Prediction, uncertainty, and wet-lab cells are {HIDDEN_CELL}. Protocol
-        metadata and the public commitment remain visible.
+        {blindMode
+          ? `Prediction, uncertainty, and wet-lab cells are ${HIDDEN_CELL}. Protocol metadata and the public commitment remain visible.`
+          : "Isolated /tmp QA preview: values are revealed locally only. The tracked repository remains BLIND_MODE=ON and this preview is not a release."}
       </p>
       <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 text-xs sm:grid-cols-2">
         {rows.map(([label, value]) => (

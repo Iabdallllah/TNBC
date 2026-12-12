@@ -37,6 +37,10 @@ const CELL_LINES = [
   "MCF10A",
 ];
 
+function inferenceBaseUrl(): string {
+  return typeof window !== "undefined" ? window.__TNBC_INFERENCE_URL__ ?? "" : "";
+}
+
 function errorMessage(status: number): string {
   if (status === 404) return "Unknown model version (404). No fallback model was used.";
   if (status === 422) return "This cell line has no expression profile; prediction refused (422).";
@@ -69,7 +73,7 @@ export function LiveExplorer({
     setResult(null);
     setError(null);
     try {
-      const response = await fetch("/api/v1/infer", {
+      const response = await fetch(`${inferenceBaseUrl()}/api/v1/infer`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
