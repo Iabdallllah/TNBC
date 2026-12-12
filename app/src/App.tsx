@@ -35,7 +35,12 @@ function AppShell({ data, location }: { data: StaticData; location: Location }) 
   } else if (tab === "proteins") {
     content = <RestProteins payload={data.restProteins} />;
   } else if (tab === "explorer") {
-    content = <LiveExplorerPage blindMode={data.overview.blind_mode === "ON"} />;
+    content = (
+      <LiveExplorerPage
+        blindMode={data.overview.blind_mode === "ON"}
+        compounds={data.compounds.compounds}
+      />
+    );
   } else if (page === "methods") {
     content = (
       <MethodsProvenance evaluation={data.modelEvaluation} provenance={data.provenance} />

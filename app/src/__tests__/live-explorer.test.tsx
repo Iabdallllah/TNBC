@@ -1,6 +1,23 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveExplorer, validateSmilesInput } from "../components/LiveExplorer";
+import type { CompoundRecord } from "../types";
+
+const COMPOUNDS: CompoundRecord[] = [
+  {
+    compound_id: "RSL3",
+    name: "RSL3",
+    role: "ferroptosis_inducer",
+    smiles: "COC(=O)[C@H]1Cc2c([nH]c3ccccc23)[C@@H](N1C(=O)CCl)c1ccc(cc1)C(=O)OC",
+    chembl_id: null,
+    pubchem_cid: null,
+    ctrpv2_master_cpd_id: "609060",
+    ctrpv2_cpd_name: "1S,3R-RSL-3",
+    ctrpv2_broad_cpd_id: "BRD-K23853216",
+    source: "CTRPv2.1",
+    status: "resolved",
+  },
+];
 
 describe("LiveExplorer", () => {
   beforeEach(() => {
@@ -14,11 +31,17 @@ describe("LiveExplorer", () => {
     expect(validateSmilesInput("C".repeat(501))).toMatch(/500/);
   });
 
-  it("is locked and makes zero network requests during blind mode", () => {
-    render(<LiveExplorer blindMode />);
+  it("keeps execution locked during blind mode but allows local preview input", () => {
+    render(<LiveExplorer blindMode compounds={COMPOUNDS} />);
     expect(screen.getByText(/Live Explorer is locked/)).toBeInTheDocument();
-    expect(screen.getByLabelText("SMILES")).toBeDisabled();
+    expect(screen.getByLabelText("SMILES")).toBeEnabled();
     expect(screen.getByRole("button", { name: "Run inference" })).toBeDisabled();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("populates SMILES from a sample compound chip", () => {
+    render(<LiveExplorer blindMode compounds={COMPOUNDS} />);
+    fireEvent.click(screen.getByRole("button", { name: "RSL3" }));
+    expect(screen.getByLabelText("SMILES")).toHaveValue(COMPOUNDS[0].smiles);
   });
 });

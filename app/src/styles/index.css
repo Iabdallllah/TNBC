@@ -192,12 +192,25 @@ a {
 }
 
 .tab-inner {
+  position: relative;
   max-width: 1440px;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
   gap: 4px;
   overflow-x: auto;
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background: var(--oi-sky);
+  pointer-events: none;
+  transition:
+    left var(--motion-base) var(--ease-workbench),
+    width var(--motion-base) var(--ease-workbench),
+    opacity var(--motion-fast) linear;
 }
 
 .tab {
@@ -218,7 +231,8 @@ a {
 
 .tab[aria-current="page"] {
   color: var(--text-primary);
-  border-bottom-color: var(--oi-sky);
+  border-bottom-color: transparent;
+  font-weight: 600;
 }
 
 .card {
@@ -470,5 +484,271 @@ a {
 
   .chip--disclaimer {
     max-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Bio-Workbench craft layer                                           */
+/* ------------------------------------------------------------------ */
+
+.workbench-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.workbench-main {
+  min-width: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline {
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 1024px) {
+  .workbench-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  .workbench-rail {
+    position: sticky;
+    top: 124px;
+    align-self: start;
+  }
+}
+
+.table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.table-wrap::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.copy-button {
+  min-width: 46px;
+  transition:
+    color var(--motion-fast) var(--ease-workbench),
+    transform var(--motion-fast) var(--ease-workbench);
+}
+
+.copy-button:active {
+  transform: scale(0.96);
+}
+
+.commit-diagram {
+  outline: none;
+}
+
+.commit-diagram:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.commit-diagram .diagram-node rect {
+  fill: var(--bg-canvas);
+  stroke: var(--border-subtle);
+  transition: stroke var(--motion-base) var(--ease-workbench);
+}
+
+.commit-diagram .diagram-node text {
+  fill: var(--text-secondary);
+  font-size: 10px;
+}
+
+.commit-diagram .diagram-node .diagram-sub {
+  fill: var(--text-muted);
+  font-size: 8px;
+}
+
+.commit-diagram .diagram-node--accent rect {
+  stroke: var(--oi-sky);
+}
+
+.commit-diagram .signal {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.commit-diagram:hover .signal,
+.commit-diagram:focus .signal,
+.commit-diagram:focus-within .signal {
+  stroke: var(--oi-sky);
+  animation: signalFlow 900ms linear infinite;
+}
+
+@keyframes signalFlow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.assay-stage {
+  cursor: pointer;
+  outline: none;
+}
+
+.assay-stage rect {
+  fill: var(--bg-surface);
+  stroke: var(--border-subtle);
+  transition:
+    stroke var(--motion-base) var(--ease-workbench),
+    fill var(--motion-base) var(--ease-workbench);
+}
+
+.assay-stage text {
+  pointer-events: none;
+}
+
+.assay-stage .stage-index {
+  fill: var(--text-muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.assay-stage .stage-time {
+  fill: var(--oi-sky);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.assay-stage .stage-title {
+  fill: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.assay-stage .stage-sub {
+  fill: var(--text-muted);
+  font-size: 9px;
+}
+
+.assay-stage:hover rect,
+.assay-stage:focus-visible rect,
+.assay-stage.is-active rect {
+  stroke: var(--oi-sky);
+  fill: color-mix(in srgb, var(--oi-sky) 8%, var(--bg-surface));
+}
+
+.assay-stage:focus-visible rect {
+  stroke-width: 2px;
+}
+
+.assay-schematic:hover .assay-connector,
+.assay-schematic:focus-within .assay-connector {
+  animation: dashFlow 900ms linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.row-reveal {
+  animation: rowReveal var(--motion-slow) var(--ease-workbench) both;
+}
+
+@keyframes rowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.row-details > summary {
+  list-style: none;
+}
+
+.row-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height var(--motion-base) var(--ease-workbench),
+    opacity var(--motion-fast) var(--ease-workbench);
+}
+
+.row-details[open] .accordion-body {
+  max-height: 500px;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .row-reveal {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .tab-indicator {
+    display: none !important;
+  }
+
+  .workbench-grid {
+    display: block !important;
+  }
+
+  .workbench-rail {
+    position: static !important;
+  }
+
+  .row-reveal {
+    animation: none !important;
+  }
+
+  .accordion-body {
+    max-height: none !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+  }
+
+  details > summary {
+    display: none !important;
+  }
+
+  details:not([open]) > *:not(summary) {
+    display: block !important;
+  }
+
+  .commit-diagram,
+  .assay-schematic {
+    break-inside: avoid;
   }
 }

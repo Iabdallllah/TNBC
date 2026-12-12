@@ -17,8 +17,8 @@
       "size_bytes": 4429
     }
   ],
-  "generated_at_utc": "2026-12-12T15:40:04Z",
-  "git_commit": "49c8877",
+  "generated_at_utc": "2026-12-12T16:10:54Z",
+  "git_commit": "379b0e3",
   "git_tag": "v1.0-paper",
   "input_files": [
     {
@@ -103,6 +103,11 @@
       "artifact": "app/rest_proteins.json",
       "sha256": "3de2847db714891e575dd2f7ba0d3deef81e3cc43954c46e0f9640f4d412cc69",
       "size_bytes": 225
+    },
+    {
+      "artifact": "app/compounds.json",
+      "sha256": "308363b943d1035e4cfcbe02983a6b0a54838afd4756d5245a7f4d6e6b64c0a8",
+      "size_bytes": 2423
     }
   ],
   "pipeline_version": "phase2-0.1.0",

@@ -50,11 +50,12 @@ const provenance: ProvenanceData = {
 };
 
 describe("Header", () => {
-  it("shows provenance chips and the mandatory disclaimer", () => {
+  it("shows compact provenance chips and the mandatory disclaimer", () => {
     render(<Header overview={overview} provenance={provenance} />);
     expect(screen.getByText(/Leakage Audit: PASS/)).toBeInTheDocument();
-    expect(screen.getByText(/BLIND_MODE ON/)).toBeInTheDocument();
+    expect(screen.getByText(/BLIND_MODE: ON/)).toBeInTheDocument();
     expect(screen.getByText(DISCLAIMER)).toBeInTheDocument();
-    expect(screen.getByText(/Git /)).toBeInTheDocument();
+    expect(screen.getByTestId("git-provenance")).toHaveTextContent("v1.0-paper · abc1234");
+    expect(screen.queryByText(/TBD/)).not.toBeInTheDocument();
   });
 });

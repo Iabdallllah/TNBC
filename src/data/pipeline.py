@@ -963,6 +963,7 @@ def run_pipeline(
     write_json(app_data_dir / "predictions_manifest_view.json", predictions_view)
     write_json(app_data_dir / "statin_protocols.json", statin_protocols)
     write_json(app_data_dir / "rest_proteins.json", rest_view)
+    write_json(app_data_dir / "compounds.json", {"compounds": compounds})
 
     public_outputs = [
         "study_metadata.json",
@@ -977,6 +978,7 @@ def run_pipeline(
         "predictions_manifest_view.json",
         "statin_protocols.json",
         "rest_proteins.json",
+        "compounds.json",
     ]
     outputs: list[dict[str, Any]] = []
     for prefix, directory, names in (

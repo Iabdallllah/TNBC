@@ -7,6 +7,7 @@ export interface PotencyRow {
   id: string;
   compound: string;
   cellLine: string;
+  protocol: string;
   metric: "AUC" | "IC50";
   value: number | null;
   uncertaintyLow: number | null;
@@ -79,6 +80,7 @@ export function rowsForExport(rows: PotencyRow[]): Array<Record<string, unknown>
     id: row.id,
     compound: row.compound,
     cell_line: row.cellLine,
+    protocol: row.protocol,
     metric: row.metric,
     value: potencyValue(row),
     uncertainty: uncertaintyValue(row),
@@ -147,6 +149,7 @@ export function PotencyTable({
               <th scope="col">Rank</th>
               <th scope="col">Compound</th>
               <th scope="col">Cell line</th>
+              <th scope="col">Protocol</th>
               <th scope="col">Metric</th>
               <th scope="col">Value</th>
               <th scope="col">Uncertainty</th>
@@ -159,18 +162,23 @@ export function PotencyTable({
           <tbody>
             {sorted.length === 0 ? (
               <tr>
-                <td colSpan={10} className="text-[var(--text-muted)]">
+                <td colSpan={11} className="text-[var(--text-muted)]">
                   No rows available.
                 </td>
               </tr>
             ) : (
-              sorted.map((row) => (
-                <tr key={row.id} className={row.isCensored ? "censored" : undefined}>
-                  <td className="numeric">{ranks[row.id]}</td>
+              sorted.map((row, index) => (
+                <tr
+                  key={row.id}
+                  className={`row-reveal ${row.isCensored ? "censored" : ""}`}
+                  style={{ animationDelay: `${Math.min(index * 12, 240)}ms` }}
+                >
+                  <td className="numeric tabular">{ranks[row.id]}</td>
                   <td>{row.compound}</td>
                   <td>{row.cellLine}</td>
+                  <td className="mono text-xs">{row.protocol}</td>
                   <td>{row.metric}</td>
-                  <td className="numeric">
+                  <td className="numeric tabular">
                     {row.hidden ? (
                       <span className="hidden-cell">{HIDDEN_CELL}</span>
                     ) : (
@@ -182,22 +190,22 @@ export function PotencyTable({
                       </span>
                     ) : null}
                   </td>
-                  <td className="numeric">{uncertaintyValue(row)}</td>
-                  <td className="numeric">
+                  <td className="numeric tabular">{uncertaintyValue(row)}</td>
+                  <td className="numeric tabular">
                     {row.hidden ? HIDDEN_CELL : formatNumber(row.baseline)}
                   </td>
-                  <td className={`numeric ${siTone(row.siKind)}`}>{siValue(row)}</td>
+                  <td className={`numeric tabular ${siTone(row.siKind)}`}>{siValue(row)}</td>
                   <td>
                     {row.hidden
                       ? HIDDEN_CELL
                       : row.wetLabResult ?? <StatusBadge status="pending" />}
                   </td>
                   <td>
-                    <details>
+                    <details className="row-details">
                       <summary className="cursor-pointer text-xs text-[var(--oi-sky)]">
                         Expand
                       </summary>
-                      <div className="mt-2 max-w-xs text-xs text-[var(--text-secondary)]">
+                      <div className="accordion-body mt-2 max-w-xs text-xs text-[var(--text-secondary)]">
                         <p className="m-0">{row.provenance ?? "No provenance note."}</p>
                         {row.revisionNotes?.length ? (
                           <ul className="mt-1 list-disc pl-4">
@@ -223,7 +231,7 @@ export function PotencyTable({
               <div>
                 <p className="m-0 font-semibold">{row.compound}</p>
                 <p className="m-0 text-xs text-[var(--text-muted)]">
-                  {row.cellLine} · {row.metric}
+                  {row.cellLine} · {row.protocol} · {row.metric}
                 </p>
               </div>
               <span className="mono text-xs text-[var(--text-muted)]">{ranks[row.id]}</span>

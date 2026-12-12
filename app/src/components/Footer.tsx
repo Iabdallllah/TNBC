@@ -9,6 +9,17 @@ export function Footer({
   provenance: ProvenanceData;
   disclaimer: string;
 }) {
+  const commit =
+    provenance.git_commit && provenance.git_commit !== "TBD"
+      ? provenance.git_commit
+      : __GIT_COMMIT__;
+  const tag =
+    provenance.git_tag && provenance.git_tag !== "TBD" ? provenance.git_tag : __GIT_TAG__;
+  const timestamp =
+    provenance.generated_at_utc && provenance.generated_at_utc !== "TBD"
+      ? provenance.generated_at_utc
+      : __BUILD_TIMESTAMP_UTC__;
+
   return (
     <footer className="footer">
       <div className="footer-inner">
@@ -40,14 +51,13 @@ export function Footer({
           </a>
         </div>
         <div className="mono">
-          Git {__GIT_TAG__} / {shortHash(__GIT_COMMIT__, 7)} · UTC {__BUILD_TIMESTAMP_UTC__} ·
-          BLIND_MODE {provenance.blind_mode}
+          Git {tag} / {shortHash(commit, 7)} · UTC {timestamp} · BLIND_MODE{" "}
+          {provenance.blind_mode}
         </div>
         <div>{disclaimer}</div>
       </div>
       <div className="print-footer">
-        Git {__GIT_TAG__} / {shortHash(__GIT_COMMIT__, 7)} · UTC {__BUILD_TIMESTAMP_UTC__} ·
-        Research Use Only
+        Git {tag} / {shortHash(commit, 7)} · UTC {timestamp} · Research Use Only
       </div>
     </footer>
   );

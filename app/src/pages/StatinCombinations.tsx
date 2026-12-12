@@ -1,5 +1,6 @@
 import type { StatinPayload } from "../types";
 import { CalloutBanner } from "../components/CalloutBanner";
+import { FormulaSandbox } from "../components/FormulaSandbox";
 import { MetricCard } from "../components/MetricCard";
 import { StatinTimeline } from "../components/StatinTimeline";
 import { StatusBadge } from "../components/StatusBadge";
@@ -26,26 +27,24 @@ export function StatinCombinations({ payload }: { payload: StatinPayload }) {
         </p>
       </section>
 
-      <section className="card card-pad space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="section-title text-lg">Sequential pre-treatment timeline</h2>
+      <section className="border-t border-[var(--border-subtle)] pt-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="section-title m-0 text-lg">Sequential pre-treatment schematic</h2>
           <StatusBadge status="pending" detail="statin timing TBD" />
         </div>
         <StatinTimeline steps={payload.timeline_template.steps} />
         {statinProtocol ? (
-          <p className="m-0 text-xs text-[var(--text-muted)]">
+          <p className="m-0 mt-3 text-xs text-[var(--text-muted)]">
             Protocol <span className="mono">{statinProtocol.protocol_id}</span> ·{" "}
             {statinProtocol.name} · statin{" "}
             <span className="mono">{statinProtocol.statin_id ?? "TBD"}</span> · pre-treatment
             hours{" "}
-            <span className="mono">
-              {statinProtocol.statin_pretreatment_hours ?? "TBD"}
-            </span>
+            <span className="mono">{statinProtocol.statin_pretreatment_hours ?? "TBD"}</span>
           </p>
         ) : null}
       </section>
 
-      <section>
+      <section className="border-t border-[var(--border-subtle)] pt-4">
         <h2 className="section-title text-lg">Effect metrics</h2>
         <div className="metric-grid">
           <MetricCard
@@ -71,21 +70,23 @@ export function StatinCombinations({ payload }: { payload: StatinPayload }) {
         </div>
       </section>
 
-      <section className="card card-pad">
+      <FormulaSandbox />
+
+      <section className="border-t border-[var(--border-subtle)] pt-4">
         <h2 className="section-title text-lg">Rescue control panel</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {rescueProtocols.length === 0 ? (
             <p className="m-0 text-sm text-[var(--text-muted)]">No rescue protocols registered.</p>
           ) : (
             rescueProtocols.map((protocol) => (
-              <article key={protocol.protocol_id} className="metric-card">
+              <article key={protocol.protocol_id} className="border-t border-[var(--border-subtle)] pt-2">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="m-0 text-sm font-semibold">
                     {protocol.rescue_agent_ids.join(", ")}
                   </h3>
                   <StatusBadge status="pending" />
                 </div>
-                <p className="m-0 mt-2 text-xs text-[var(--text-muted)]">
+                <p className="m-0 mt-1 text-xs text-[var(--text-muted)]">
                   {protocol.name} · {protocol.readout}
                 </p>
               </article>
@@ -94,7 +95,7 @@ export function StatinCombinations({ payload }: { payload: StatinPayload }) {
         </div>
       </section>
 
-      <section>
+      <section className="border-t border-[var(--border-subtle)] pt-4">
         <h2 className="section-title text-lg">Combination matrix</h2>
         <div className="table-wrap">
           <table className="data-table">

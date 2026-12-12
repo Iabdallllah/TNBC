@@ -42,9 +42,30 @@ export interface SealedManifest {
 
 export interface HiddenPredictionRow {
   row_index: number;
+  compound_name: string;
+  cell_line_name: string;
+  protocol_id: string;
+  metric: "AUC" | "IC50";
+  split_status: string;
   prediction_value: string;
-  uncertainty_display: string;
-  wetlab_result_display: string;
+  uncertainty_low: string;
+  uncertainty_high: string;
+  baseline_value: string;
+  wetlab_result: string;
+}
+
+export interface CompoundRecord {
+  compound_id: string;
+  name: string;
+  role: string;
+  smiles: string | null;
+  chembl_id: string | null;
+  pubchem_cid: string | null;
+  ctrpv2_master_cpd_id: string | null;
+  ctrpv2_cpd_name: string | null;
+  ctrpv2_broad_cpd_id: string | null;
+  source: string;
+  status: string;
 }
 
 export interface PredictionsManifestView {
@@ -221,4 +242,5 @@ export interface StaticData {
   restProteins: RestProteinsPayload;
   modelEvaluation: ModelEvaluation;
   provenance: ProvenanceData;
+  compounds: { compounds: CompoundRecord[] };
 }

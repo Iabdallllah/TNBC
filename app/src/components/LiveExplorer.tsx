@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
+import type { CompoundRecord } from "../types";
 import { CalloutBanner } from "./CalloutBanner";
+import { MoleculePreview } from "./MoleculePreview";
 import { StatusBadge } from "./StatusBadge";
 
 export function validateSmilesInput(value: string): string | null {
@@ -43,7 +45,13 @@ function errorMessage(status: number): string {
   return `Inference request failed (HTTP ${status}).`;
 }
 
-export function LiveExplorer({ blindMode }: { blindMode: boolean }) {
+export function LiveExplorer({
+  blindMode,
+  compounds,
+}: {
+  blindMode: boolean;
+  compounds: CompoundRecord[];
+}) {
   const [smiles, setSmiles] = useState("");
   const [cellLine, setCellLine] = useState(CELL_LINES[0]);
   const [modelVersion, setModelVersion] = useState("v1.0-paper");
@@ -107,7 +115,6 @@ export function LiveExplorer({ blindMode }: { blindMode: boolean }) {
               className="mt-1 min-h-24 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5 font-mono text-sm"
               value={smiles}
               maxLength={500}
-              disabled={blindMode}
               onChange={(event) => setSmiles(event.target.value)}
               aria-describedby="smiles-help smiles-error"
               placeholder="e.g. CC(=O)OC1=CC=CC=C1C(=O)O"
@@ -127,13 +134,29 @@ export function LiveExplorer({ blindMode }: { blindMode: boolean }) {
             </p>
           )}
 
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs text-[var(--text-muted)]">Sample compounds:</span>
+            {compounds
+              .filter((compound) => compound.smiles)
+              .slice(0, 8)
+              .map((compound) => (
+                <button
+                  key={compound.compound_id}
+                  type="button"
+                  className="chip"
+                  onClick={() => setSmiles(compound.smiles as string)}
+                >
+                  {compound.name}
+                </button>
+              ))}
+          </div>
+
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm">
               <span className="font-medium">Cell line</span>
               <select
                 className="mt-1 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5"
                 value={cellLine}
-                disabled={blindMode}
                 onChange={(event) => setCellLine(event.target.value)}
               >
                 {CELL_LINES.map((line) => (
@@ -148,7 +171,6 @@ export function LiveExplorer({ blindMode }: { blindMode: boolean }) {
               <select
                 className="mt-1 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5"
                 value={modelVersion}
-                disabled={blindMode}
                 onChange={(event) => setModelVersion(event.target.value)}
               >
                 <option value="v1.0-paper">v1.0-paper</option>
@@ -165,32 +187,25 @@ export function LiveExplorer({ blindMode }: { blindMode: boolean }) {
           </button>
         </form>
 
-        <div className="card card-pad">
-          <h3 className="m-0 text-sm font-semibold">Local 2D structure preview</h3>
-          <svg
-            viewBox="0 0 240 110"
-            className="mt-2 w-full"
-            role="img"
-            aria-label="Local 2D structure preview placeholder"
-          >
-            <rect x="1" y="1" width="238" height="108" rx="8" fill="var(--bg-canvas)" stroke="var(--border-subtle)" />
-            <polygon
-              points="120,24 145,38 145,66 120,80 95,66 95,38"
-              fill="none"
-              stroke="var(--oi-sky)"
-              strokeWidth="2"
-            />
-            <circle cx="120" cy="52" r="4" fill="var(--oi-orange)" />
-            <text x="120" y="99" textAnchor="middle" fill="var(--text-muted)" fontSize="10">
-              Local preview placeholder
-            </text>
-          </svg>
-          <p className="m-0 mt-1 text-xs text-[var(--text-muted)]">
-            Rendered locally. No external CDN or third-party renderer is called.
-          </p>
-          <p className="mono mt-2 mb-0 break-all text-xs text-[var(--text-secondary)]">
-            {smiles || "No SMILES entered."}
-          </p>
+        <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+          <h3 className="m-0 text-sm font-semibold">2D Structure &amp; Physicochemical Inspector</h3>
+          <MoleculePreview smiles={smiles} />
+          <dl className="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <dt className="text-[var(--text-muted)]">SMILES length</dt>
+              <dd className="mono m-0 tabular">{smiles.length}</dd>
+            </div>
+            <div>
+              <dt className="text-[var(--text-muted)]">Renderer</dt>
+              <dd className="m-0">bundled smiles-drawer</dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="text-[var(--text-muted)]">Full physicochemical descriptors</dt>
+              <dd className="m-0 text-[var(--text-secondary)]">
+                Computed server-side by RDKit when inference is available.
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
 

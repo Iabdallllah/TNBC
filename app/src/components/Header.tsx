@@ -3,6 +3,11 @@ import type { OverviewData, ProvenanceData } from "../types";
 import { shortHash } from "../format";
 import { Icon } from "./Icons";
 
+function provenanceValue(value: string | null | undefined, fallback: string): string {
+  if (!value || value === "TBD") return fallback;
+  return value;
+}
+
 export function Header({
   overview,
   provenance,
@@ -16,10 +21,12 @@ export function Header({
   const leakage = provenance.leakage_audit_status ?? "PENDING";
   const leakageClass =
     leakage === "PASS" ? "chip--pass" : leakage === "FAIL" ? "chip--fail" : "chip--pending";
+  const commit = provenanceValue(provenance.git_commit, __GIT_COMMIT__);
+  const tag = provenanceValue(provenance.git_tag, __GIT_TAG__);
 
   const copyCommit = async () => {
     try {
-      await navigator.clipboard.writeText(__GIT_COMMIT__);
+      await navigator.clipboard.writeText(commit);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -35,9 +42,7 @@ export function Header({
           </div>
           <div>
             <p className="brand-title">TNBC Ferroptosis–Statin Companion</p>
-            <p className="brand-subtitle">
-              {overview.study.study_id} · {overview.study.version}
-            </p>
+            <p className="brand-subtitle">Read-only scientific companion</p>
           </div>
         </div>
 
@@ -47,21 +52,21 @@ export function Header({
             Leakage Audit: {leakage}
           </span>
 
-          <span className="chip chip--mono">
-            Git {__GIT_TAG__} / {shortHash(__GIT_COMMIT__, 7)}
+          <span className="chip chip--mono" data-testid="git-provenance">
+            {tag} · {shortHash(commit, 7)}
             <button
               type="button"
-              className="ml-1 underline decoration-dotted"
+              className="copy-button ml-1 underline decoration-dotted"
               onClick={copyCommit}
               aria-label="Copy Git commit"
             >
-              {copied ? "Copied" : "Copy"}
+              {copied ? "Copied ✓" : "Copy"}
             </button>
           </span>
 
           <span className="chip">
             <Icon name={overview.blind_mode === "ON" ? "lock" : "unlock"} />
-            BLIND_MODE {overview.blind_mode}
+            BLIND_MODE: {overview.blind_mode}
           </span>
 
           <span className="chip chip--disclaimer">{overview.disclaimer}</span>
