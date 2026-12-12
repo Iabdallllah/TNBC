@@ -33,6 +33,15 @@ cell_lines:
     panel_role: "control"
     subtype: "non_tumorigenic_breast_epithelial"
 
+# Cell lines excluded from CTRPv2 ground-truth CV. They remain available for
+# exploratory prospective inference and wet-lab selectivity-index controls.
+ctrpv2_cv_exclusions:
+  - cell_line_id: "MCF10A"
+    reason: "out_of_panel_non_tumorigenic_control"
+    allowed_uses:
+      - "exploratory_prospective_inference"
+      - "wetlab_si_control"
+
 interventions:
   - compound_id: "RSL3"
     name: "RSL3"

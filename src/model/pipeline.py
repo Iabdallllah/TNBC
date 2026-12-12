@@ -149,7 +149,11 @@ def run_model_evaluation(
 
     _, model_index = load_model_index(raw_root / "Model.csv")
     panel = _panel_mapping(study, model_index)
-    profiles = load_default_rna_profiles(raw_root / "OmicsProfiles.csv", set(panel))
+    auc_frame_all = load_auc_frame(raw_root=raw_root, panel_model_to_cell_line=None)
+    training_model_ids = sorted(set(auc_frame_all["ModelID"].tolist()))
+    profiles = load_default_rna_profiles(
+        raw_root / "OmicsProfiles.csv", set(training_model_ids)
+    )
     selected_conditions = {
         model_id: ({profile["ModelConditionID"]} if profile.get("ModelConditionID") else set())
         for model_id, profile in profiles.items()
@@ -157,19 +161,25 @@ def run_model_evaluation(
 
     expression = extract_expression_panel(
         raw_root / "OmicsExpressionTPMLogp1HumanAllGenes.csv",
-        model_order=list(panel.keys()),
+        model_order=training_model_ids,
         selected_conditions=selected_conditions,
     )
-    auc_frame = load_auc_frame(raw_root=raw_root, panel_model_to_cell_line=panel)
     frame = build_training_frame(
         expression,
-        auc_frame,
+        auc_frame_all,
         morgan_radius=morgan_radius,
         morgan_n_bits=morgan_n_bits,
     )
     assert_no_label_derived_features(frame.feature_names, allowed_names=frame.expression.gene_names)
 
     n_groups = len(set(frame.groups.tolist()))
+    panel_model_ids = set(panel.keys())
+    panel_mask = np.isin(frame.groups, list(panel_model_ids))
+    if not panel_mask.any():
+        raise ModelPipelineError("no study-panel rows remain in the CTRPv2 training frame")
+    panel_cell_lines_present = sorted(set(frame.cell_line_ids[panel_mask].tolist()))
+    excluded_cell_lines = study.get("ctrpv2_cv_exclusions", [])
+
     n_splits = min(int(rules["group_kfold_splits"]), n_groups)
     splits = group_kfold_indices(frame.groups, n_splits)
 
@@ -220,21 +230,28 @@ def run_model_evaluation(
             estimator.fit(X_train, y_train)
             oof[name][test_idx] = estimator.predict(X_test)
 
-        flags, similarities = _fold_ood(
-            frame,
-            train_idx,
-            test_idx,
-            fingerprints,
-            ood_threshold,
-        )
-        ood_flags[test_idx] = flags
-        max_similarities[test_idx] = similarities
+        panel_test_idx = test_idx[
+            np.isin(frame.groups[test_idx], list(panel_model_ids))
+        ]
+        if len(panel_test_idx):
+            flags, similarities = _fold_ood(
+                frame,
+                train_idx,
+                panel_test_idx,
+                fingerprints,
+                ood_threshold,
+            )
+            ood_flags[panel_test_idx] = flags
+            max_similarities[panel_test_idx] = similarities
         folds.append(
             {
                 "fold": fold_number,
                 "train_rows": int(len(train_idx)),
                 "test_rows": int(len(test_idx)),
-                "test_cell_lines": sorted(set(frame.cell_line_ids[test_idx].tolist())),
+                "test_groups": int(len(set(frame.groups[test_idx].tolist()))),
+                "test_study_panel_cell_lines": sorted(
+                    set(frame.cell_line_ids[panel_test_idx].tolist())
+                ),
                 "pca_components": int(cell_pipeline.named_steps["pca"].n_components_),
             }
         )
@@ -243,8 +260,12 @@ def run_model_evaluation(
         if np.isnan(values).any():
             raise ModelPipelineError(f"fold predictions incomplete for {name}")
 
-    metrics = {
+    metrics_overall = {
         name: evaluate_predictions(frame.y, oof[name]) for name in model_names
+    }
+    metrics_study_panel = {
+        name: evaluate_predictions(frame.y[panel_mask], oof[name][panel_mask])
+        for name in model_names
     }
     residuals = np.abs(frame.y - oof["catboost"])
     low, high, half_width = conformal_intervals(
@@ -252,10 +273,21 @@ def run_model_evaluation(
         residuals,
         alpha=alpha,
     )
-    coverage = empirical_coverage(frame.y, low, high)
-    permutation = permutation_test(
+    coverage_overall = empirical_coverage(frame.y, low, high)
+    coverage_study_panel = empirical_coverage(
+        frame.y[panel_mask],
+        low[panel_mask],
+        high[panel_mask],
+    )
+    permutation_overall = permutation_test(
         frame.y,
         oof["catboost"],
+        n_permutations=int(rules["n_permutations"]),
+        seed=seed,
+    )
+    permutation_study_panel = permutation_test(
+        frame.y[panel_mask],
+        oof["catboost"][panel_mask],
         n_permutations=int(rules["n_permutations"]),
         seed=seed,
     )
@@ -317,14 +349,18 @@ def run_model_evaluation(
         "git_tag": site.get("provenance", {}).get("git_tag", "TBD"),
         "dataset": {
             "n_rows": frame.n_rows,
-            "n_groups": n_groups,
-            "n_cell_lines_configured": len(panel),
-            "n_cell_lines_in_auc": n_groups,
+            "n_ctrpv2_groups": n_groups,
+            "n_expression_cell_lines": len(expression.model_ids),
+            "n_study_panel_cell_lines_configured": len(panel),
+            "n_study_panel_cell_lines_in_auc": int(
+                len(set(frame.groups[panel_mask].tolist()))
+            ),
             "n_compounds": int(len(set(frame.master_cpd_ids.tolist()))),
             "metric": "AUC",
             "auc_scale": "ctrpv2_native",
             "auc_normalized": False,
             "ic50_merged": False,
+            "excluded_cell_lines": excluded_cell_lines,
         },
         "cv": {
             "strategy": "GroupKFold",
@@ -338,26 +374,51 @@ def run_model_evaluation(
             "fit_scope": "training_fold_unique_cell_lines_only",
             "pca_components_per_fold": pca_components_used,
         },
-        "models": metrics,
-        "baseline_comparison": [
-            {"model": name, **metrics[name]}
-            for name in ["catboost", "ridge", "random_forest", "dummy_median"]
-        ],
-        "conformal": {
-            "method": "out_of_fold_split_conformal",
-            "alpha": alpha,
-            "n": frame.n_rows,
-            "half_width": half_width,
-            "empirical_coverage": coverage,
-            "mean_interval_width": float(2 * half_width),
+        "pan_ctrpv2": {
+            "scope": "all_ctrpv2_model_ids_with_expression",
+            "metrics": metrics_overall,
+            "conformal": {
+                "method": "out_of_fold_split_conformal",
+                "alpha": alpha,
+                "n": frame.n_rows,
+                "half_width": half_width,
+                "empirical_coverage": coverage_overall,
+                "mean_interval_width": float(2 * half_width),
+            },
+            "permutation": permutation_overall,
+        },
+        "study_panel": {
+            "scope": "study_panel_cancer_cell_lines_with_ctrpv2_auc",
+            "cell_line_ids": panel_cell_lines_present,
+            "n_rows": int(panel_mask.sum()),
+            "metrics": metrics_study_panel,
+            "conformal": {
+                "method": "out_of_fold_split_conformal",
+                "alpha": alpha,
+                "n": int(panel_mask.sum()),
+                "half_width": half_width,
+                "empirical_coverage": coverage_study_panel,
+                "mean_interval_width": float(2 * half_width),
+            },
+            "permutation": permutation_study_panel,
+        },
+        "baseline_comparison": {
+            "pan_ctrpv2": [
+                {"model": name, **metrics_overall[name]}
+                for name in ["catboost", "ridge", "random_forest", "dummy_median"]
+            ],
+            "study_panel": [
+                {"model": name, **metrics_study_panel[name]}
+                for name in ["catboost", "ridge", "random_forest", "dummy_median"]
+            ],
         },
         "ood": {
+            "scope": "study_panel_only",
             "threshold": ood_threshold,
-            "flagged": int(ood_flags.sum()),
-            "total": frame.n_rows,
-            "fraction": float(ood_flags.mean()),
+            "flagged": int(ood_flags[panel_mask].sum()),
+            "total": int(panel_mask.sum()),
+            "fraction": float(ood_flags[panel_mask].mean()),
         },
-        "permutation": permutation,
         "model_card": {
             "target": "AUC",
             "auc_scale": "ctrpv2_native",
@@ -370,6 +431,11 @@ def run_model_evaluation(
                 "thread_count": 1,
             },
             "cell_genes_used": int(expression.matrix.shape[1]),
+            "n_ctrpv2_model_ids": n_groups,
+            "n_study_panel_cell_lines": len(panel_cell_lines_present),
+            "pca_components_final": int(
+                final_pipeline.named_steps["pca"].n_components_
+            ),
             "drug_feature_bits": morgan_n_bits,
             "morgan_radius": morgan_radius,
             "libraries": {
@@ -384,6 +450,8 @@ def run_model_evaluation(
         "notes": [
             "AUC is kept on CTRPv2's native continuous scale; it is not normalized to [0, 1].",
             "IC50 is not merged into this evaluation; it is a separate wet-lab calibration path.",
+            "Training uses all CTRPv2 ModelIDs with valid DepMap expression; study-panel metrics are a stratified subset of the same out-of-fold predictions.",
+            "MCF10A is out-of-panel and non-tumorigenic; it is excluded from CTRPv2 ground-truth CV and retained for exploratory inference and wet-lab SI control.",
             "The permutation test shuffles labels against fixed out-of-fold predictions without retraining.",
             "Only aggregate metrics are public; model weights and row-level predictions stay private.",
         ],
@@ -395,12 +463,19 @@ def run_model_evaluation(
     return {
         "n_rows": frame.n_rows,
         "n_groups": n_groups,
+        "n_study_panel_rows": int(panel_mask.sum()),
         "n_compounds": payload["dataset"]["n_compounds"],
-        "catboost_spearman": metrics["catboost"]["spearman"],
-        "catboost_ndcg": metrics["catboost"]["ndcg"],
-        "catboost_r2": metrics["catboost"]["r2"],
-        "conformal_coverage": coverage,
-        "ood_flagged": int(ood_flags.sum()),
-        "permutation_p_value": permutation["p_value"],
-        "permutation_passes": permutation["passes"],
+        "pan_catboost_spearman": metrics_overall["catboost"]["spearman"],
+        "pan_catboost_ndcg": metrics_overall["catboost"]["ndcg"],
+        "pan_catboost_r2": metrics_overall["catboost"]["r2"],
+        "panel_catboost_spearman": metrics_study_panel["catboost"]["spearman"],
+        "panel_catboost_ndcg": metrics_study_panel["catboost"]["ndcg"],
+        "panel_catboost_r2": metrics_study_panel["catboost"]["r2"],
+        "pan_conformal_coverage": coverage_overall,
+        "panel_conformal_coverage": coverage_study_panel,
+        "ood_flagged": int(ood_flags[panel_mask].sum()),
+        "pan_permutation_p_value": permutation_overall["p_value"],
+        "pan_permutation_passes": permutation_overall["passes"],
+        "panel_permutation_p_value": permutation_study_panel["p_value"],
+        "panel_permutation_passes": permutation_study_panel["passes"],
     }

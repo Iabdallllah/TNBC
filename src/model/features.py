@@ -66,7 +66,7 @@ def extract_expression_panel(
     """
     wanted = list(model_order)
     wanted_set = set(wanted)
-    collected: dict[str, list[float]] = {}
+    collected: dict[str, np.ndarray] = {}
     gene_names: list[str] = []
 
     with expression_csv.open("r", encoding="utf-8", errors="replace", newline="") as handle:
@@ -107,7 +107,7 @@ def extract_expression_panel(
                     values.append(float(text))
                 except (TypeError, ValueError):
                     values.append(float("nan"))
-            collected[model_id] = values
+            collected[model_id] = np.asarray(values, dtype=np.float32)
             if len(collected) == len(wanted):
                 break
 
@@ -116,7 +116,7 @@ def extract_expression_panel(
     if not model_ids:
         raise FeatureError("no study cell line was found in the expression matrix")
 
-    matrix = np.asarray([collected[model_id] for model_id in model_ids], dtype=np.float32)
+    matrix = np.vstack([collected[model_id] for model_id in model_ids]).astype(np.float32)
     valid_genes = ~np.isnan(matrix).any(axis=0)
     matrix = matrix[:, valid_genes]
     gene_names = [name for name, keep in zip(gene_names, valid_genes) if keep]
@@ -131,11 +131,13 @@ def extract_expression_panel(
 def load_auc_frame(
     *,
     raw_root: Path,
-    panel_model_to_cell_line: Mapping[str, str],
+    panel_model_to_cell_line: Mapping[str, str] | None = None,
 ) -> pd.DataFrame:
-    """Median AUC per (compound, ModelID) for the study panel.
+    """Median AUC per (compound, ModelID).
 
-    AUC stays on CTRPv2's native scale. IC50 is never joined into this frame.
+    With a panel mapping, only those ModelIDs are kept. Without it, every
+    CTRPv2 cell line that resolves to a DepMap ModelID is kept. AUC stays on
+    CTRPv2's native scale; IC50 is never joined into this frame.
     """
     _, model_index = load_model_index(raw_root / "Model.csv")
 
@@ -183,9 +185,13 @@ def load_auc_frame(
         on="master_cpd_id",
         how="inner",
     )
-    merged = merged[merged["ModelID"].isin(panel_model_to_cell_line.keys())]
+    if panel_model_to_cell_line is not None:
+        merged = merged[merged["ModelID"].isin(panel_model_to_cell_line.keys())]
     merged = merged.dropna(subset=["cpd_smiles"])
-    merged["cell_line_id"] = merged["ModelID"].map(panel_model_to_cell_line)
+    if panel_model_to_cell_line is None:
+        merged["cell_line_id"] = merged["ModelID"]
+    else:
+        merged["cell_line_id"] = merged["ModelID"].map(panel_model_to_cell_line)
 
     grouped = (
         merged.groupby(

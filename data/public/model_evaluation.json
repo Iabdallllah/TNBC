@@ -1,89 +1,117 @@
 {
-  "baseline_comparison": [
-    {
-      "mae": 1.4967407782946374,
-      "model": "catboost",
-      "ndcg": 0.9848489753675553,
-      "r2": 0.3369099157372685,
-      "spearman": 0.5484785158428883
-    },
-    {
-      "mae": 11.65105543368496,
-      "model": "ridge",
-      "ndcg": 0.9794548062268935,
-      "r2": -83.79158590219424,
-      "spearman": 0.3765690967884445
-    },
-    {
-      "mae": 1.213228492797222,
-      "model": "random_forest",
-      "ndcg": 0.9882854990344875,
-      "r2": 0.5279663716525935,
-      "spearman": 0.6844695772162109
-    },
-    {
-      "mae": 1.7710463276836157,
-      "model": "dummy_median",
-      "ndcg": 0.943209053415087,
-      "r2": -0.06887170408880205,
-      "spearman": -0.2033327288619467
-    }
-  ],
-  "blind_mode": "ON",
-  "conformal": {
-    "alpha": 0.1,
-    "empirical_coverage": 0.901386748844376,
-    "half_width": 3.213401008548736,
-    "mean_interval_width": 6.426802017097472,
-    "method": "out_of_fold_split_conformal",
-    "n": 1947
+  "baseline_comparison": {
+    "pan_ctrpv2": [
+      {
+        "mae": 1.4856761986126674,
+        "model": "catboost",
+        "ndcg": 0.9957676898716692,
+        "r2": 0.40500014433180975,
+        "spearman": 0.6067701404480428
+      },
+      {
+        "mae": 1.5016054554098908,
+        "model": "ridge",
+        "ndcg": 0.9951446794607254,
+        "r2": 0.061747169674040814,
+        "spearman": 0.5490886186792515
+      },
+      {
+        "mae": 1.0467344505229434,
+        "model": "random_forest",
+        "ndcg": 0.9971977447459742,
+        "r2": 0.6526052921008813,
+        "spearman": 0.7686669130836414
+      },
+      {
+        "mae": 1.8427516002194588,
+        "model": "dummy_median",
+        "ndcg": 0.9845765467855521,
+        "r2": -0.07030062126857906,
+        "spearman": -0.0223078431574661
+      }
+    ],
+    "study_panel": [
+      {
+        "mae": 1.3986451239930577,
+        "model": "catboost",
+        "ndcg": 0.9888922069502973,
+        "r2": 0.4125184372795888,
+        "spearman": 0.6262032230264137
+      },
+      {
+        "mae": 1.4154236893037189,
+        "model": "ridge",
+        "ndcg": 0.9863858843299614,
+        "r2": 0.41014014695689216,
+        "spearman": 0.5337547610469434
+      },
+      {
+        "mae": 1.0603333576014382,
+        "model": "random_forest",
+        "ndcg": 0.9907100242931508,
+        "r2": 0.614969598831708,
+        "spearman": 0.7523690490812979
+      },
+      {
+        "mae": 1.7580322033898306,
+        "model": "dummy_median",
+        "ndcg": 0.9556382750168569,
+        "r2": -0.0344847995933637,
+        "spearman": 0.13409751752372095
+      }
+    ]
   },
+  "blind_mode": "ON",
   "cv": {
     "folds": [
       {
         "fold": 1,
-        "pca_components": 3,
-        "test_cell_lines": [
-          "MDA-MB-468"
+        "pca_components": 5,
+        "test_groups": 163,
+        "test_rows": 62326,
+        "test_study_panel_cell_lines": [
+          "ACH-000148",
+          "ACH-000849"
         ],
-        "test_rows": 410,
-        "train_rows": 1537
+        "train_rows": 249350
       },
       {
         "fold": 2,
-        "pca_components": 3,
-        "test_cell_lines": [
-          "BT-549"
-        ],
-        "test_rows": 403,
-        "train_rows": 1544
+        "pca_components": 5,
+        "test_groups": 163,
+        "test_rows": 62351,
+        "test_study_panel_cell_lines": [],
+        "train_rows": 249325
       },
       {
         "fold": 3,
-        "pca_components": 3,
-        "test_cell_lines": [
-          "MCF7"
+        "pca_components": 5,
+        "test_groups": 163,
+        "test_rows": 62340,
+        "test_study_panel_cell_lines": [
+          "ACH-000768"
         ],
-        "test_rows": 395,
-        "train_rows": 1552
+        "train_rows": 249336
       },
       {
         "fold": 4,
-        "pca_components": 3,
-        "test_cell_lines": [
-          "MDA-MB-231"
+        "pca_components": 5,
+        "test_groups": 163,
+        "test_rows": 62329,
+        "test_study_panel_cell_lines": [
+          "ACH-000019"
         ],
-        "test_rows": 393,
-        "train_rows": 1554
+        "train_rows": 249347
       },
       {
         "fold": 5,
-        "pca_components": 3,
-        "test_cell_lines": [
-          "Hs 578T"
+        "pca_components": 5,
+        "test_groups": 163,
+        "test_rows": 62330,
+        "test_study_panel_cell_lines": [
+          "ACH-000288"
         ],
-        "test_rows": 346,
-        "train_rows": 1601
+        "train_rows": 249346
       }
     ],
     "group_key": "ModelID",
@@ -93,13 +121,24 @@
   "dataset": {
     "auc_normalized": false,
     "auc_scale": "ctrpv2_native",
+    "excluded_cell_lines": [
+      {
+        "allowed_uses": [
+          "exploratory_prospective_inference",
+          "wetlab_si_control"
+        ],
+        "cell_line_id": "MCF10A",
+        "reason": "out_of_panel_non_tumorigenic_control"
+      }
+    ],
     "ic50_merged": false,
     "metric": "AUC",
-    "n_cell_lines_configured": 6,
-    "n_cell_lines_in_auc": 5,
-    "n_compounds": 474,
-    "n_groups": 5,
-    "n_rows": 1947
+    "n_compounds": 481,
+    "n_ctrpv2_groups": 815,
+    "n_expression_cell_lines": 815,
+    "n_rows": 311676,
+    "n_study_panel_cell_lines_configured": 6,
+    "n_study_panel_cell_lines_in_auc": 5
   },
   "generated_at_utc": "TBD",
   "git_commit": "TBD",
@@ -125,69 +164,141 @@
       "scipy": "1.17.1"
     },
     "morgan_radius": 2,
+    "n_ctrpv2_model_ids": 815,
+    "n_study_panel_cell_lines": 5,
+    "pca_components_final": 5,
     "seed": 42,
     "target": "AUC"
   },
   "model_version": "v1.0-paper",
-  "models": {
-    "catboost": {
-      "mae": 1.4967407782946374,
-      "ndcg": 0.9848489753675553,
-      "r2": 0.3369099157372685,
-      "spearman": 0.5484785158428883
-    },
-    "dummy_median": {
-      "mae": 1.7710463276836157,
-      "ndcg": 0.943209053415087,
-      "r2": -0.06887170408880205,
-      "spearman": -0.2033327288619467
-    },
-    "random_forest": {
-      "mae": 1.213228492797222,
-      "ndcg": 0.9882854990344875,
-      "r2": 0.5279663716525935,
-      "spearman": 0.6844695772162109
-    },
-    "ridge": {
-      "mae": 11.65105543368496,
-      "ndcg": 0.9794548062268935,
-      "r2": -83.79158590219424,
-      "spearman": 0.3765690967884445
-    }
-  },
   "notes": [
     "AUC is kept on CTRPv2's native continuous scale; it is not normalized to [0, 1].",
     "IC50 is not merged into this evaluation; it is a separate wet-lab calibration path.",
+    "Training uses all CTRPv2 ModelIDs with valid DepMap expression; study-panel metrics are a stratified subset of the same out-of-fold predictions.",
+    "MCF10A is out-of-panel and non-tumorigenic; it is excluded from CTRPv2 ground-truth CV and retained for exploratory inference and wet-lab SI control.",
     "The permutation test shuffles labels against fixed out-of-fold predictions without retraining.",
     "Only aggregate metrics are public; model weights and row-level predictions stay private."
   ],
   "ood": {
-    "flagged": 16,
-    "fraction": 0.008217770929635337,
+    "flagged": 0,
+    "fraction": 0.0,
+    "scope": "study_panel_only",
     "threshold": 0.4,
     "total": 1947
   },
-  "permutation": {
-    "mean_permuted_r2": -0.12284476593801603,
-    "mean_permuted_spearman": -0.00018534575758613736,
-    "n_permutations": 50,
-    "observed_r2": 0.3369099157372685,
-    "observed_spearman": 0.5484785158428883,
-    "p_value": 0.0196078431372549,
-    "passes": true,
-    "percentile_95_spearman": 0.027808000239279974
+  "pan_ctrpv2": {
+    "conformal": {
+      "alpha": 0.1,
+      "empirical_coverage": 0.9000083419961755,
+      "half_width": 3.102576058202274,
+      "mean_interval_width": 6.205152116404548,
+      "method": "out_of_fold_split_conformal",
+      "n": 311676
+    },
+    "metrics": {
+      "catboost": {
+        "mae": 1.4856761986126674,
+        "ndcg": 0.9957676898716692,
+        "r2": 0.40500014433180975,
+        "spearman": 0.6067701404480428
+      },
+      "dummy_median": {
+        "mae": 1.8427516002194588,
+        "ndcg": 0.9845765467855521,
+        "r2": -0.07030062126857906,
+        "spearman": -0.0223078431574661
+      },
+      "random_forest": {
+        "mae": 1.0467344505229434,
+        "ndcg": 0.9971977447459742,
+        "r2": 0.6526052921008813,
+        "spearman": 0.7686669130836414
+      },
+      "ridge": {
+        "mae": 1.5016054554098908,
+        "ndcg": 0.9951446794607254,
+        "r2": 0.061747169674040814,
+        "spearman": 0.5490886186792515
+      }
+    },
+    "permutation": {
+      "mean_permuted_r2": -0.16068595404127295,
+      "mean_permuted_spearman": -0.0003798614028606439,
+      "n_permutations": 50,
+      "observed_r2": 0.40500014433180975,
+      "observed_spearman": 0.6067701404480428,
+      "p_value": 0.0196078431372549,
+      "passes": true,
+      "percentile_95_spearman": 0.002227312555746956
+    },
+    "scope": "all_ctrpv2_model_ids_with_expression"
   },
   "preprocessing": {
     "cell": "StandardScaler->PCA",
     "drug": "Morgan fingerprint passthrough",
     "fit_scope": "training_fold_unique_cell_lines_only",
     "pca_components_per_fold": [
-      3,
-      3,
-      3,
-      3,
-      3
+      5,
+      5,
+      5,
+      5,
+      5
     ]
   },
-  "schema_version": "1.0"
+  "schema_version": "1.0",
+  "study_panel": {
+    "cell_line_ids": [
+      "ACH-000019",
+      "ACH-000148",
+      "ACH-000288",
+      "ACH-000768",
+      "ACH-000849"
+    ],
+    "conformal": {
+      "alpha": 0.1,
+      "empirical_coverage": 0.9034411915767848,
+      "half_width": 3.102576058202274,
+      "mean_interval_width": 6.205152116404548,
+      "method": "out_of_fold_split_conformal",
+      "n": 1947
+    },
+    "metrics": {
+      "catboost": {
+        "mae": 1.3986451239930577,
+        "ndcg": 0.9888922069502973,
+        "r2": 0.4125184372795888,
+        "spearman": 0.6262032230264137
+      },
+      "dummy_median": {
+        "mae": 1.7580322033898306,
+        "ndcg": 0.9556382750168569,
+        "r2": -0.0344847995933637,
+        "spearman": 0.13409751752372095
+      },
+      "random_forest": {
+        "mae": 1.0603333576014382,
+        "ndcg": 0.9907100242931508,
+        "r2": 0.614969598831708,
+        "spearman": 0.7523690490812979
+      },
+      "ridge": {
+        "mae": 1.4154236893037189,
+        "ndcg": 0.9863858843299614,
+        "r2": 0.41014014695689216,
+        "spearman": 0.5337547610469434
+      }
+    },
+    "n_rows": 1947,
+    "permutation": {
+      "mean_permuted_r2": -0.15150808374527097,
+      "mean_permuted_spearman": 0.0012188673098849762,
+      "n_permutations": 50,
+      "observed_r2": 0.4125184372795888,
+      "observed_spearman": 0.6262032230264137,
+      "p_value": 0.0196078431372549,
+      "passes": true,
+      "percentile_95_spearman": 0.03828743742891567
+    },
+    "scope": "study_panel_cancer_cell_lines_with_ctrpv2_auc"
+  }
 }
