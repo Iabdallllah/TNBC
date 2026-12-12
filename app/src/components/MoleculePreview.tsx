@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import SmilesDrawer from "smiles-drawer";
 
 export function MoleculePreview({ smiles }: { smiles: string }) {
   const targetRef = useRef<SVGSVGElement | null>(null);
@@ -21,29 +20,36 @@ export function MoleculePreview({ smiles }: { smiles: string }) {
       setFailed(true);
       return;
     }
-    try {
-      SmilesDrawer.parse(
-        smiles,
-        (tree) => {
-          if (cancelled || !targetRef.current) return;
-          try {
-            const drawer = new SmilesDrawer.SvgDrawer(
-              { width: 320, height: 220, padding: 12 },
-              true,
-            );
-            drawer.draw(tree, targetRef.current, "dark");
-            setFormula(drawer.getMolecularFormula?.() ?? null);
-          } catch {
-            setFailed(true);
-          }
-        },
-        () => {
-          if (!cancelled) setFailed(true);
-        },
-      );
-    } catch {
-      setFailed(true);
-    }
+
+    const render = async () => {
+      try {
+        const module = await import("smiles-drawer");
+        if (cancelled) return;
+        const SmilesDrawer = module.default;
+        SmilesDrawer.parse(
+          smiles,
+          (tree) => {
+            if (cancelled || !targetRef.current) return;
+            try {
+              const drawer = new SmilesDrawer.SvgDrawer(
+                { width: 320, height: 220, padding: 12 },
+                true,
+              );
+              drawer.draw(tree, targetRef.current, "dark");
+              setFormula(drawer.getMolecularFormula?.() ?? null);
+            } catch {
+              setFailed(true);
+            }
+          },
+          () => {
+            if (!cancelled) setFailed(true);
+          },
+        );
+      } catch {
+        if (!cancelled) setFailed(true);
+      }
+    };
+    void render();
     return () => {
       cancelled = true;
     };
@@ -89,7 +95,7 @@ export function MoleculePreview({ smiles }: { smiles: string }) {
         <title>2D chemical structure preview</title>
       </svg>
       <figcaption className="mt-1 flex flex-wrap gap-x-3 text-xs text-[var(--text-muted)]">
-        <span>Rendered locally with bundled smiles-drawer.</span>
+        <span>Rendered locally with bundled smiles-drawer (lazy-loaded).</span>
         {formula ? <span className="mono">Formula: {formula}</span> : null}
       </figcaption>
     </figure>
