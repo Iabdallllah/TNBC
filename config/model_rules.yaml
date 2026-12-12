@@ -24,3 +24,15 @@ canonical_decimal_places: 6
 potency_direction: "lower_is_stronger"
 censored_relevance: 0.0
 si_indeterminate_boundary: 1.0
+
+# Phase 3 model / evaluation
+random_seed: 42
+training_scope: "study_panel"
+group_kfold_splits: 5
+pca_components: 5
+morgan_radius: 2
+morgan_n_bits: 256
+catboost_iterations: 100
+catboost_depth: 4
+catboost_learning_rate: 0.05
+conformal_alpha: 0.1

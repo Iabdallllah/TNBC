@@ -1,9 +1,9 @@
 {
   "blind_mode": "ON",
   "counts": {
-    "cell_lines": 2,
+    "cell_lines": 6,
     "compounds": 6,
-    "ctrpv2_auc_panel_pairs": 6,
+    "ctrpv2_auc_panel_pairs": 13,
     "protocols": 7,
     "rest_protein_evidence": 0
   },

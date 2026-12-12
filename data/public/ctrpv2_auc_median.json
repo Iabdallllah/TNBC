@@ -16,6 +16,15 @@
       "n_auc_values": 1
     },
     {
+      "cell_line_id": "BT-549",
+      "compound_id": "SIMVASTATIN",
+      "ctrpv2_cpd_name": "simvastatin",
+      "ctrpv2_master_cpd_id": "27894",
+      "depmap_model_id": "ACH-000288",
+      "median_auc_raw": 12.842,
+      "n_auc_values": 1
+    },
+    {
       "cell_line_id": "MDA-MB-231",
       "compound_id": "SIMVASTATIN",
       "ctrpv2_cpd_name": "simvastatin",
@@ -34,12 +43,39 @@
       "n_auc_values": 1
     },
     {
+      "cell_line_id": "Hs 578T",
+      "compound_id": "RSL3",
+      "ctrpv2_cpd_name": "1S,3R-RSL-3",
+      "ctrpv2_master_cpd_id": "609060",
+      "depmap_model_id": "ACH-000148",
+      "median_auc_raw": 8.782,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "BT-549",
+      "compound_id": "RSL3",
+      "ctrpv2_cpd_name": "1S,3R-RSL-3",
+      "ctrpv2_master_cpd_id": "609060",
+      "depmap_model_id": "ACH-000288",
+      "median_auc_raw": 8.3762,
+      "n_auc_values": 1
+    },
+    {
       "cell_line_id": "MDA-MB-231",
       "compound_id": "RSL3",
       "ctrpv2_cpd_name": "1S,3R-RSL-3",
       "ctrpv2_master_cpd_id": "609060",
       "depmap_model_id": "ACH-000768",
       "median_auc_raw": 6.1813,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MDA-MB-468",
+      "compound_id": "RSL3",
+      "ctrpv2_cpd_name": "1S,3R-RSL-3",
+      "ctrpv2_master_cpd_id": "609060",
+      "depmap_model_id": "ACH-000849",
+      "median_auc_raw": 10.323,
       "n_auc_values": 1
     },
     {
@@ -52,12 +88,39 @@
       "n_auc_values": 1
     },
     {
+      "cell_line_id": "Hs 578T",
+      "compound_id": "ERASTIN",
+      "ctrpv2_cpd_name": "erastin",
+      "ctrpv2_master_cpd_id": "63578",
+      "depmap_model_id": "ACH-000148",
+      "median_auc_raw": 14.216,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "BT-549",
+      "compound_id": "ERASTIN",
+      "ctrpv2_cpd_name": "erastin",
+      "ctrpv2_master_cpd_id": "63578",
+      "depmap_model_id": "ACH-000288",
+      "median_auc_raw": 14.507,
+      "n_auc_values": 1
+    },
+    {
       "cell_line_id": "MDA-MB-231",
       "compound_id": "ERASTIN",
       "ctrpv2_cpd_name": "erastin",
       "ctrpv2_master_cpd_id": "63578",
       "depmap_model_id": "ACH-000768",
       "median_auc_raw": 11.277,
+      "n_auc_values": 1
+    },
+    {
+      "cell_line_id": "MDA-MB-468",
+      "compound_id": "ERASTIN",
+      "ctrpv2_cpd_name": "erastin",
+      "ctrpv2_master_cpd_id": "63578",
+      "depmap_model_id": "ACH-000849",
+      "median_auc_raw": 12.733,
       "n_auc_values": 1
     }
   ],

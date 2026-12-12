@@ -50,6 +50,12 @@ def test_auc_potency_order_and_relevance() -> None:
         assert value == pytest.approx(case["expected_relevance"][record.record_id])
 
 
+def test_native_ctrpv2_auc_scale_is_accepted() -> None:
+    case = load_golden()["potency_auc_native"]
+    items = records(case)
+    assert [record.record_id for record in sort_records(items)] == case["expected_order"]
+
+
 @pytest.mark.parametrize("case", load_golden()["ndcg_cases"], ids=lambda case: case["name"])
 def test_ndcg(case) -> None:
     assert ndcg_at_k(case["relevances"], k=case["k"]) == pytest.approx(case["expected"], abs=1e-9)

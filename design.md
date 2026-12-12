@@ -335,7 +335,7 @@ Anatomy: icon + short label + optional detail. Never color-only.
 ### 7.4 RangeComparisonPlot
 
 - Horizontal dot-and-whisker chart, one row per intervention.
-- X-axis: the selected metric only. IC50 uses a log scale; AUC uses a linear 0–1 scale.
+- X-axis: the selected metric only. IC50 uses a log scale; AUC uses CTRPv2's native continuous scale (`>= 0`, lower = stronger, no cross-fold normalization).
 - Marks: prediction (filled circle), uncertainty (whisker), baseline (dashed vertical line), wet-lab result (diamond), censored (arrow at max dose).
 - Toggle between metrics; never overlay AUC and IC50 on the same axis.
 - Legend uses shape + label, not color alone.

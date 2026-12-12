@@ -78,8 +78,8 @@ def validate_predictions(predictions: Sequence[dict[str, Any]]) -> None:
     for prediction in predictions:
         validate_document("prediction", prediction)
         if prediction["metric"] == "AUC" and isinstance(prediction["prediction_value"], (int, float)):
-            if not 0.0 <= float(prediction["prediction_value"]) <= 1.0:
-                raise SchemaValidationError("AUC prediction must be in [0, 1]")
+            if float(prediction["prediction_value"]) < 0.0:
+                raise SchemaValidationError("AUC prediction must be non-negative")
         if prediction["metric"] == "IC50" and isinstance(prediction["prediction_value"], (int, float)):
             if float(prediction["prediction_value"]) <= 0:
                 raise SchemaValidationError("IC50 prediction must be positive")

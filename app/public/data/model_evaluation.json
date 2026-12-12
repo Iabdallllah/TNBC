@@ -1,0 +1,193 @@
+{
+  "baseline_comparison": [
+    {
+      "mae": 1.4967407782946374,
+      "model": "catboost",
+      "ndcg": 0.9848489753675553,
+      "r2": 0.3369099157372685,
+      "spearman": 0.5484785158428883
+    },
+    {
+      "mae": 11.65105543368496,
+      "model": "ridge",
+      "ndcg": 0.9794548062268935,
+      "r2": -83.79158590219424,
+      "spearman": 0.3765690967884445
+    },
+    {
+      "mae": 1.213228492797222,
+      "model": "random_forest",
+      "ndcg": 0.9882854990344875,
+      "r2": 0.5279663716525935,
+      "spearman": 0.6844695772162109
+    },
+    {
+      "mae": 1.7710463276836157,
+      "model": "dummy_median",
+      "ndcg": 0.943209053415087,
+      "r2": -0.06887170408880205,
+      "spearman": -0.2033327288619467
+    }
+  ],
+  "blind_mode": "ON",
+  "conformal": {
+    "alpha": 0.1,
+    "empirical_coverage": 0.901386748844376,
+    "half_width": 3.213401008548736,
+    "mean_interval_width": 6.426802017097472,
+    "method": "out_of_fold_split_conformal",
+    "n": 1947
+  },
+  "cv": {
+    "folds": [
+      {
+        "fold": 1,
+        "pca_components": 3,
+        "test_cell_lines": [
+          "MDA-MB-468"
+        ],
+        "test_rows": 410,
+        "train_rows": 1537
+      },
+      {
+        "fold": 2,
+        "pca_components": 3,
+        "test_cell_lines": [
+          "BT-549"
+        ],
+        "test_rows": 403,
+        "train_rows": 1544
+      },
+      {
+        "fold": 3,
+        "pca_components": 3,
+        "test_cell_lines": [
+          "MCF7"
+        ],
+        "test_rows": 395,
+        "train_rows": 1552
+      },
+      {
+        "fold": 4,
+        "pca_components": 3,
+        "test_cell_lines": [
+          "MDA-MB-231"
+        ],
+        "test_rows": 393,
+        "train_rows": 1554
+      },
+      {
+        "fold": 5,
+        "pca_components": 3,
+        "test_cell_lines": [
+          "Hs 578T"
+        ],
+        "test_rows": 346,
+        "train_rows": 1601
+      }
+    ],
+    "group_key": "ModelID",
+    "n_splits": 5,
+    "strategy": "GroupKFold"
+  },
+  "dataset": {
+    "auc_normalized": false,
+    "auc_scale": "ctrpv2_native",
+    "ic50_merged": false,
+    "metric": "AUC",
+    "n_cell_lines_configured": 6,
+    "n_cell_lines_in_auc": 5,
+    "n_compounds": 474,
+    "n_groups": 5,
+    "n_rows": 1947
+  },
+  "generated_at_utc": "TBD",
+  "git_commit": "TBD",
+  "git_tag": "TBD",
+  "hidden_cell": "[HIDDEN — BLIND_MODE=ON]",
+  "model_card": {
+    "auc_scale": "ctrpv2_native",
+    "catboost_params": {
+      "depth": 4,
+      "iterations": 100,
+      "learning_rate": 0.05,
+      "loss_function": "RMSE",
+      "thread_count": 1
+    },
+    "cell_genes_used": 60649,
+    "drug_feature_bits": 256,
+    "libraries": {
+      "catboost": "1.2.10",
+      "numpy": "2.4.6",
+      "pandas": "3.1.2",
+      "rdkit": "2026.09.3",
+      "scikit_learn": "1.9.1",
+      "scipy": "1.17.1"
+    },
+    "morgan_radius": 2,
+    "seed": 42,
+    "target": "AUC"
+  },
+  "model_version": "v1.0-paper",
+  "models": {
+    "catboost": {
+      "mae": 1.4967407782946374,
+      "ndcg": 0.9848489753675553,
+      "r2": 0.3369099157372685,
+      "spearman": 0.5484785158428883
+    },
+    "dummy_median": {
+      "mae": 1.7710463276836157,
+      "ndcg": 0.943209053415087,
+      "r2": -0.06887170408880205,
+      "spearman": -0.2033327288619467
+    },
+    "random_forest": {
+      "mae": 1.213228492797222,
+      "ndcg": 0.9882854990344875,
+      "r2": 0.5279663716525935,
+      "spearman": 0.6844695772162109
+    },
+    "ridge": {
+      "mae": 11.65105543368496,
+      "ndcg": 0.9794548062268935,
+      "r2": -83.79158590219424,
+      "spearman": 0.3765690967884445
+    }
+  },
+  "notes": [
+    "AUC is kept on CTRPv2's native continuous scale; it is not normalized to [0, 1].",
+    "IC50 is not merged into this evaluation; it is a separate wet-lab calibration path.",
+    "The permutation test shuffles labels against fixed out-of-fold predictions without retraining.",
+    "Only aggregate metrics are public; model weights and row-level predictions stay private."
+  ],
+  "ood": {
+    "flagged": 16,
+    "fraction": 0.008217770929635337,
+    "threshold": 0.4,
+    "total": 1947
+  },
+  "permutation": {
+    "mean_permuted_r2": -0.12284476593801603,
+    "mean_permuted_spearman": -0.00018534575758613736,
+    "n_permutations": 50,
+    "observed_r2": 0.3369099157372685,
+    "observed_spearman": 0.5484785158428883,
+    "p_value": 0.0196078431372549,
+    "passes": true,
+    "percentile_95_spearman": 0.027808000239279974
+  },
+  "preprocessing": {
+    "cell": "StandardScaler->PCA",
+    "drug": "Morgan fingerprint passthrough",
+    "fit_scope": "training_fold_unique_cell_lines_only",
+    "pca_components_per_fold": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "schema_version": "1.0"
+}

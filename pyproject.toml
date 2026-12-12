@@ -7,6 +7,11 @@ dependencies = [
   "PyYAML",
   "jsonschema",
   "pyarrow",
+  "catboost",
+  "scikit-learn",
+  "rdkit",
+  "scipy",
+  "pandas",
 ]
 
 [project.optional-dependencies]

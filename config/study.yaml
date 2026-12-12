@@ -6,17 +6,32 @@ study:
   contact: "TBD"
   license: "CC-BY-4.0"
 
-# Core panel only. Additional TNBC/control lines remain TBD until the paper
-# team freezes the experimental design.
+# Full study panel. DepMap ModelID mapping is resolved by name in prepare_data.py.
 cell_lines:
   - cell_line_id: "MDA-MB-231"
     name: "MDA-MB-231"
+    panel_role: "TNBC"
+    subtype: "triple_negative_breast_cancer"
+  - cell_line_id: "BT-549"
+    name: "BT-549"
+    panel_role: "TNBC"
+    subtype: "triple_negative_breast_cancer"
+  - cell_line_id: "MDA-MB-468"
+    name: "MDA-MB-468"
+    panel_role: "TNBC"
+    subtype: "triple_negative_breast_cancer"
+  - cell_line_id: "Hs 578T"
+    name: "Hs 578T"
     panel_role: "TNBC"
     subtype: "triple_negative_breast_cancer"
   - cell_line_id: "MCF7"
     name: "MCF7"
     panel_role: "control"
     subtype: "hormone_receptor_positive_breast_cancer"
+  - cell_line_id: "MCF10A"
+    name: "MCF 10A"
+    panel_role: "control"
+    subtype: "non_tumorigenic_breast_epithelial"
 
 interventions:
   - compound_id: "RSL3"

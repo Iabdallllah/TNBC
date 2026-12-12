@@ -8,13 +8,13 @@
     },
     {
       "path": "config/model_rules.yaml",
-      "sha256": "11a4e7b24a358f75b962a343c25b75cb59e61cf68ca676c53eeac30077b6b817",
-      "size_bytes": 598
+      "sha256": "c9f95476ad5c2b28e736c3d3dd014857fb12fe407894018d0960d3d2c747c024",
+      "size_bytes": 843
     },
     {
       "path": "config/study.yaml",
-      "sha256": "3ea8fea12dfe7643b449c0bb7898c7b6c68c67e7598bf4794ab7f0100e9917bd",
-      "size_bytes": 3530
+      "sha256": "cd4cb087d5df90ecbcfdba9e4df76b121ff060ece553336e2e6e0eb65507761a",
+      "size_bytes": 3971
     }
   ],
   "generated_at_utc": "TBD",
@@ -60,8 +60,8 @@
     },
     {
       "artifact": "public/cell_lines.json",
-      "sha256": "eecf5b2a8c2528887d41e648d6ae20a595fb0a47843155ac8ad1ee4965e1cc28",
-      "size_bytes": 1268
+      "sha256": "eecd85b9fa9db4ff0d219a90aa71beb851d4368bf7b8ff39a1d4a0537919049c",
+      "size_bytes": 3640
     },
     {
       "artifact": "public/compounds.json",
@@ -75,8 +75,8 @@
     },
     {
       "artifact": "public/ctrpv2_auc_median.json",
-      "sha256": "31a0d010c41c1e37b53e8fdb5b566c2b647d0ec6bc4ac4aa0da1cc5e7afef5bc",
-      "size_bytes": 1771
+      "sha256": "9144475fda0ed8846d89203c97243c4c261765060a10e2272db3552706c8aea3",
+      "size_bytes": 3523
     },
     {
       "artifact": "public/rest_proteins.parquet",
@@ -85,8 +85,8 @@
     },
     {
       "artifact": "app/overview.json",
-      "sha256": "299856d2497a8d43f7c100dd4628bb715ab651039a56e889003212bd1c53bc2a",
-      "size_bytes": 960
+      "sha256": "842bde9ac1b569e1cad8bbff0e3a9efc2d86e09369b03fb9ef960bd2425274f4",
+      "size_bytes": 961
     },
     {
       "artifact": "app/predictions_manifest_view.json",

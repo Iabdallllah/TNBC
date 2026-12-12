@@ -2,7 +2,7 @@
 
 > **Status:** Approved implementation baseline for `v1.0-paper`
 > **Sources of truth:** Product Brief v0.1, MVP Scope v1.0-paper, and the 100-question decision log including final resolutions 1–15.
-> **Implementation status:** Active milestone: **Phase 2 — Static data pipeline** (authorised following Phase 1 completion). **`BLIND_MODE=ON` remains strictly enforced.** Deployment and any `BLIND_MODE=OFF` action remain unauthorised until the approved unblinding workflow.
+> **Implementation status:** **Phase 3 — Model and scientific evaluation is authorised; Phases 4–11 remain gated.** **`BLIND_MODE=ON` remains strictly enforced.** Deployment and any `BLIND_MODE=OFF` action remain unauthorised until the approved unblinding workflow.
 
 ---
 
@@ -1120,4 +1120,4 @@ Tolerance: `atol = 1e-5` for numeric comparisons. Bit-exact reproducibility is p
 
 ## 20. Approval
 
-This plan is approved for `v1.0-paper`. The active milestone is **Phase 2 — Static data pipeline** (authorised following Phase 1 completion). **`BLIND_MODE=ON` remains strictly enforced**; deployment and any `BLIND_MODE=OFF` action are unauthorised until the approved unblinding workflow. Later phases start only when the preceding phase's exit criteria are met. Any change to the approved scope, data model, blind protocol, potency direction, SI rule, or release gates requires a written decision record.
+This plan is approved for `v1.0-paper`. **Phase 3 — Model and scientific evaluation is authorised; Phases 4–11 remain gated.** **`BLIND_MODE=ON` remains strictly enforced**; deployment and any `BLIND_MODE=OFF` action are unauthorised until the approved unblinding workflow. Later phases start only when the preceding phase's exit criteria are met. Any change to the approved scope, data model, blind protocol, potency direction, SI rule, or release gates requires a written decision record.

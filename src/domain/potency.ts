@@ -20,8 +20,8 @@ function assertRecord(record: PotencyRecord): void {
     throw new PotencyError("uncensored records require a finite value");
   }
   if (record.metric === "IC50" && record.value <= 0) throw new PotencyError("IC50 must be positive");
-  if (record.metric === "AUC" && (record.value < 0 || record.value > 1)) {
-    throw new PotencyError("AUC must be in [0, 1]");
+  if (record.metric === "AUC" && record.value < 0) {
+    throw new PotencyError("AUC must be non-negative");
   }
 }
 

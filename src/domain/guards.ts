@@ -89,8 +89,8 @@ export function validatePrediction(value: unknown): asserts value is Prediction 
   timestamp(stringField(source, "sealed_at_utc"), "sealed_at_utc");
   sha256(stringField(source, "commitment_sha256"), "commitment_sha256");
   enumField(source, "status", ["sealed", "revealed", "superseded"] as const);
-  if (metric === "AUC" && typeof predictionValue === "number" && (predictionValue < 0 || predictionValue > 1)) {
-    throw new Error("AUC prediction must be in [0, 1]");
+  if (metric === "AUC" && typeof predictionValue === "number" && predictionValue < 0) {
+    throw new Error("AUC prediction must be non-negative");
   }
   if (metric === "IC50" && typeof predictionValue === "number" && predictionValue <= 0) {
     throw new Error("IC50 prediction must be positive");

@@ -68,6 +68,15 @@ test("AUC potency order and relevance", () => {
   });
 });
 
+test("native CTRPv2 AUC scale is accepted", () => {
+  const caseData = golden.potency_auc_native;
+  const items = caseData.records as PotencyRecord[];
+  assert.deepEqual(
+    sortRecords(items).map((record) => record.record_id),
+    caseData.expected_order,
+  );
+});
+
 for (const testCase of golden.ndcg_cases) {
   test(`NDCG ${testCase.name}`, () => {
     assert.ok(Math.abs(ndcgAtK(testCase.relevances, testCase.k) - testCase.expected) < 1e-9);

@@ -18,6 +18,57 @@
       "subtype": "triple_negative_breast_cancer"
     },
     {
+      "cell_line_id": "BT-549",
+      "depmap_model_id": "ACH-000288",
+      "expression_profile": {
+        "found_in_expression": true,
+        "model_condition_id": "MC-000288-UzBM",
+        "profile_id": "PR-zAYKaf",
+        "sequencing_id": "CDS-xYQZdZ"
+      },
+      "expression_snapshot_hash": "sha256:2def095737a104a6e15d6f50f34921f8297af35a2281884aca0f469b5c205c71",
+      "name": "BT-549",
+      "oncotree_code": "BRCNOS",
+      "oncotree_primary_disease": "Invasive Breast Carcinoma",
+      "panel_role": "TNBC",
+      "status": "resolved",
+      "subtype": "triple_negative_breast_cancer"
+    },
+    {
+      "cell_line_id": "MDA-MB-468",
+      "depmap_model_id": "ACH-000849",
+      "expression_profile": {
+        "found_in_expression": true,
+        "model_condition_id": "MC-000849-Wlea",
+        "profile_id": "PR-WRsCFG",
+        "sequencing_id": "CDS-qFEgZD"
+      },
+      "expression_snapshot_hash": "sha256:10b34dfcfbe8ff8afec343e4227beba3fe62c6d99b90eec6ecb9c65b4ff77a26",
+      "name": "MDA-MB-468",
+      "oncotree_code": "BRCA",
+      "oncotree_primary_disease": "Invasive Breast Carcinoma",
+      "panel_role": "TNBC",
+      "status": "resolved",
+      "subtype": "triple_negative_breast_cancer"
+    },
+    {
+      "cell_line_id": "Hs 578T",
+      "depmap_model_id": "ACH-000148",
+      "expression_profile": {
+        "found_in_expression": true,
+        "model_condition_id": "MC-000148-Vaxi",
+        "profile_id": "PR-O8xhef",
+        "sequencing_id": "CDS-Htp24l"
+      },
+      "expression_snapshot_hash": "sha256:6ff11c954dc0a09ddc206a81ed342c51daecb8420f48580abad12eaa25f894f2",
+      "name": "Hs 578T",
+      "oncotree_code": "BRCNOS",
+      "oncotree_primary_disease": "Invasive Breast Carcinoma",
+      "panel_role": "TNBC",
+      "status": "resolved",
+      "subtype": "triple_negative_breast_cancer"
+    },
+    {
       "cell_line_id": "MCF7",
       "depmap_model_id": "ACH-000019",
       "expression_profile": {
@@ -33,6 +84,23 @@
       "panel_role": "control",
       "status": "resolved",
       "subtype": "hormone_receptor_positive_breast_cancer"
+    },
+    {
+      "cell_line_id": "MCF10A",
+      "depmap_model_id": "ACH-001357",
+      "expression_profile": {
+        "found_in_expression": false,
+        "model_condition_id": null,
+        "profile_id": null,
+        "sequencing_id": null
+      },
+      "expression_snapshot_hash": null,
+      "name": "MCF 10A",
+      "oncotree_code": null,
+      "oncotree_primary_disease": "Non-Cancerous",
+      "panel_role": "control",
+      "status": "missing_profile",
+      "subtype": "non_tumorigenic_breast_epithelial"
     }
   ]
 }

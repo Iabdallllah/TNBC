@@ -13,7 +13,7 @@
 | Language | English / LTR in the product and contracts. |
 | Timestamps | ISO-8601 UTC, ending in `Z` (e.g. `2026-12-11T14:05:00Z`). |
 | Concentration | `µM` (micromolar). Column names end in `_uM`. An optional `unit` field, when present, must be exactly `µM`. |
-| AUC | CTRPv2 computational dose-response summary, expected in `[0, 1]`. Lower AUC = stronger potency. |
+| AUC | CTRPv2 computational dose-response summary on its native continuous integration scale (`AUC >= 0`, not normalized to `[0, 1]`). Lower AUC = stronger potency. |
 | IC50 | Wet-lab MTT half-maximal inhibitory concentration in `µM`. Lower IC50 = stronger potency. |
 | Viability | Percent of DMSO control; DMSO control = `100`. |
 | Molecular weight | Daltons (`Da`). |

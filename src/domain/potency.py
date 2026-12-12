@@ -44,8 +44,8 @@ class PotencyRecord:
             raise PotencyError("uncensored records require a finite value")
         if self.metric == "IC50" and self.value <= 0:
             raise PotencyError("IC50 must be positive")
-        if self.metric == "AUC" and not (0.0 <= self.value <= 1.0):
-            raise PotencyError("AUC must be in [0, 1]")
+        if self.metric == "AUC" and self.value < 0:
+            raise PotencyError("AUC must be non-negative")
 
     def potency_score(self) -> float:
         """Continuous score used by NDCG: -AUC or pIC50."""
