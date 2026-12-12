@@ -15,7 +15,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "httpx"]
+api = ["fastapi", "uvicorn"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

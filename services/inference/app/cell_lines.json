@@ -1,0 +1,41 @@
+{
+  "cell_lines": [
+    {
+      "cell_line_id": "BT-549",
+      "depmap_model_id": "ACH-000288",
+      "has_expression": true,
+      "panel_role": "TNBC"
+    },
+    {
+      "cell_line_id": "Hs 578T",
+      "depmap_model_id": "ACH-000148",
+      "has_expression": true,
+      "panel_role": "TNBC"
+    },
+    {
+      "cell_line_id": "MCF10A",
+      "depmap_model_id": "ACH-001357",
+      "has_expression": false,
+      "panel_role": "control"
+    },
+    {
+      "cell_line_id": "MCF7",
+      "depmap_model_id": "ACH-000019",
+      "has_expression": true,
+      "panel_role": "control"
+    },
+    {
+      "cell_line_id": "MDA-MB-231",
+      "depmap_model_id": "ACH-000768",
+      "has_expression": true,
+      "panel_role": "TNBC"
+    },
+    {
+      "cell_line_id": "MDA-MB-468",
+      "depmap_model_id": "ACH-000849",
+      "has_expression": true,
+      "panel_role": "TNBC"
+    }
+  ],
+  "source": "data/public/cell_lines.json"
+}
