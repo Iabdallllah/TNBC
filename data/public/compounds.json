@@ -27,15 +27,15 @@
       "status": "resolved"
     },
     {
-      "chembl_id": null,
+      "chembl_id": "CHEMBL421",
       "compound_id": "SULFASALAZINE",
       "ctrpv2_broad_cpd_id": null,
       "ctrpv2_cpd_name": null,
       "ctrpv2_master_cpd_id": null,
       "name": "Sulfasalazine",
-      "pubchem_cid": null,
+      "pubchem_cid": "5339",
       "role": "ferroptosis_inducer",
-      "smiles": null,
+      "smiles": "O=C(O)c1cc(N=Nc2ccc(S(=O)(=O)Nc3ccccn3)cc2)ccc1O",
       "source": "study_defined",
       "status": "not_in_ctrpv2"
     },

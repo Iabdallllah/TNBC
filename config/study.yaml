@@ -55,6 +55,9 @@ interventions:
     name: "Sulfasalazine"
     role: "ferroptosis_inducer"
     ctrpv2_name_candidates: ["sulfasalazine"]
+    smiles: "O=C(O)c1cc(N=Nc2ccc(S(=O)(=O)Nc3ccccn3)cc2)ccc1O"
+    pubchem_cid: "5339"
+    chembl_id: "CHEMBL421"
   - compound_id: "SIMVASTATIN"
     name: "Simvastatin"
     role: "statin_sensitizer"
