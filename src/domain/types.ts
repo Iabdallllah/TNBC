@@ -97,6 +97,7 @@ export interface SealedManifest {
   canonicalization: "json-sorted-keys-utf8-compact-numbers-6dp";
   git_commit_at_seal: string;
   paper_study_id: string;
+  prediction_count: number;
 }
 
 export type CanonicalInput =

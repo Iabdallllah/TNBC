@@ -600,54 +600,41 @@ def assert_no_sealed_numeric_values(payload: Any, path: str = "$") -> None:
             assert_no_sealed_numeric_values(value, f"{path}[{index}]")
 
 
-def hide_prediction(prediction: dict[str, Any]) -> dict[str, Any]:
-    hidden = dict(prediction)
-    hidden["prediction_value"] = HIDDEN_CELL
-    hidden["uncertainty_low"] = None
-    hidden["uncertainty_high"] = None
-    validate_document("prediction", hidden)
-    view = {
-        "prediction": hidden,
-        "uncertainty_display": HIDDEN_CELL,
-        "wetlab_result_display": HIDDEN_CELL,
-    }
-    assert_no_sealed_numeric_values(view)
-    return view
-
-
 def build_predictions_manifest_view(
     public_dir: Path,
     blind_mode: str,
 ) -> dict[str, Any]:
+    if blind_mode != "ON":
+        raise PipelineError("BLIND_MODE=OFF is not authorised in Phase 2/4")
     manifest_path = public_dir / "sealed_manifest.json"
-    predictions_path = public_dir / "predictions.json"
     manifest = None
-    predictions: list[dict[str, Any]] = []
     if manifest_path.exists():
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         validate_document("sealed_manifest", manifest)
-    if predictions_path.exists():
-        predictions = json.loads(predictions_path.read_text(encoding="utf-8"))
-        if not isinstance(predictions, list):
-            raise PipelineError("predictions.json must contain a list")
 
-    if blind_mode == "ON":
-        views = [hide_prediction(prediction) for prediction in predictions]
-        note = (
-            "No sealed manifest is registered yet."
-            if manifest is None
-            else "Sealed values are hidden during BLIND_MODE=ON."
-        )
-    else:  # pragma: no cover - Phase 2 refuses OFF
-        raise PipelineError("BLIND_MODE=OFF is not authorised in Phase 2")
-
+    count = int(manifest.get("prediction_count", 0)) if manifest else 0
     payload = {
         "schema_version": "1.0",
         "blind_mode": "ON",
         "hidden_cell": HIDDEN_CELL,
         "manifest": manifest,
-        "predictions": views,
-        "note": note,
+        "sealed_prediction_count": count,
+        "seal_timestamp_utc": manifest.get("created_at_utc") if manifest else None,
+        "columns": ["Prediction", "Uncertainty", "Wet-lab result"],
+        "predictions": [
+            {
+                "row_index": index + 1,
+                "prediction_value": HIDDEN_CELL,
+                "uncertainty_display": HIDDEN_CELL,
+                "wetlab_result_display": HIDDEN_CELL,
+            }
+            for index in range(count)
+        ],
+        "note": (
+            "No sealed manifest is registered yet."
+            if manifest is None
+            else "Sealed values are hidden during BLIND_MODE=ON."
+        ),
     }
     assert_no_sealed_numeric_values(payload)
     return payload
@@ -660,7 +647,9 @@ def build_overview(
     protocols: Sequence[dict[str, Any]],
     rest_rows: Sequence[dict[str, Any]],
     auc_payload: dict[str, Any],
+    sealed_view: dict[str, Any],
 ) -> dict[str, Any]:
+    manifest = sealed_view.get("manifest") or {}
     payload = {
         "schema_version": "1.0",
         "blind_mode": "ON",
@@ -684,6 +673,13 @@ def build_overview(
             "ctrpv2": "received",
             "wetlab": "template_only",
             "rest_proteins": "received" if rest_rows else "not_fetched",
+        },
+        "sealed": {
+            "prediction_count": sealed_view.get("sealed_prediction_count", 0),
+            "seal_timestamp_utc": sealed_view.get("seal_timestamp_utc"),
+            "commitment_present": bool(manifest),
+            "predictions_sha256": manifest.get("predictions_sha256"),
+            "weights_sha256": manifest.get("weights_sha256"),
         },
         "potency_rule": {
             "direction": "lower_is_stronger",
@@ -854,8 +850,16 @@ def run_pipeline(
     write_json(public_dir / "ctrpv2_auc_median.json", auc_payload)
     write_rest_proteins_parquet(rest_rows, public_dir / "rest_proteins.parquet")
 
-    overview = build_overview(study_metadata, cell_lines, compounds, protocols, rest_rows, auc_payload)
     predictions_view = build_predictions_manifest_view(public_dir, blind_mode)
+    overview = build_overview(
+        study_metadata,
+        cell_lines,
+        compounds,
+        protocols,
+        rest_rows,
+        auc_payload,
+        predictions_view,
+    )
     statin_protocols = build_statin_protocols(protocols)
     rest_view = build_rest_proteins_view(rest_rows, rest_conflicts)
 
@@ -894,6 +898,18 @@ def run_pipeline(
                     }
                 )
 
+    sealed_manifest = predictions_view.get("manifest")
+    sealed_info = None
+    if sealed_manifest:
+        sealed_info = {
+            "artifact": "public/sealed_manifest.json",
+            "sha256": sha256_file(public_dir / "sealed_manifest.json"),
+            "created_at_utc": sealed_manifest["created_at_utc"],
+            "prediction_count": sealed_manifest["prediction_count"],
+            "predictions_sha256": sealed_manifest["predictions_sha256"],
+            "weights_sha256": sealed_manifest["weights_sha256"],
+        }
+
     provenance = {
         "schema_version": "1.0",
         "pipeline_version": PIPELINE_VERSION,
@@ -901,6 +917,7 @@ def run_pipeline(
         "generated_at_utc": "TBD",
         "git_commit": site_config.get("provenance", {}).get("git_commit", "TBD"),
         "git_tag": site_config.get("provenance", {}).get("git_tag", "TBD"),
+        "sealed_manifest": sealed_info,
         "input_files": [source_record(path, root).__dict__ for path in input_files],
         "config_files": [
             source_record(config_dir / name, root).__dict__

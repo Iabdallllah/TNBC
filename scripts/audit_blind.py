@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Fail if a public artifact contains a sealed numeric value or a forbidden file."""
+"""Fail if public artefacts contain sealed values, weights, or secret patterns."""
 
 from __future__ import annotations
 
-import json
+import argparse
 import subprocess
 import sys
 from pathlib import Path
@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.data.pipeline import PipelineError, assert_no_sealed_numeric_values  # noqa: E402
+from src.blind.audit import audit_public_tree  # noqa: E402
 
 
-def tracked_forbidden_files() -> list[str]:
+def tracked_files() -> list[str]:
     try:
         result = subprocess.run(
             ["git", "ls-files"],
@@ -26,42 +26,50 @@ def tracked_forbidden_files() -> list[str]:
         )
     except (OSError, subprocess.CalledProcessError):
         return []
-    forbidden = []
-    for name in result.stdout.splitlines():
-        if name.startswith("private_sealed/") or name.endswith(".cbm"):
-            forbidden.append(name)
-    return forbidden
+    return result.stdout.splitlines()
 
 
-def main() -> int:
-    app_data = ROOT / "app" / "public" / "data"
-    if not app_data.exists():
-        print(f"audit_blind: FAIL: missing {app_data}", file=sys.stderr)
-        return 1
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--public-dir",
+        type=Path,
+        action="append",
+        default=None,
+        help="public directory to scan; repeatable (defaults to app/public/data, data/public, app/dist)",
+    )
+    parser.add_argument(
+        "--private-dir",
+        type=Path,
+        default=ROOT / "private_sealed",
+        help="private canary source; its contents are never printed",
+    )
+    parser.add_argument(
+        "--skip-tracked",
+        action="store_true",
+        help="ignore git ls-files (used by temporary-tree tests)",
+    )
+    return parser
 
-    failures: list[str] = []
-    json_files = sorted(app_data.glob("*.json"))
-    for path in json_files:
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            failures.append(f"{path.name}: invalid JSON: {exc}")
-            continue
-        try:
-            assert_no_sealed_numeric_values(payload)
-        except PipelineError as exc:
-            failures.append(f"{path.name}: {exc}")
 
-    for name in tracked_forbidden_files():
-        failures.append(f"tracked forbidden artifact: {name}")
-
-    if failures:
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    public_dirs = args.public_dir or [
+        ROOT / "app" / "public" / "data",
+        ROOT / "data" / "public",
+        ROOT / "app" / "dist",
+    ]
+    findings = audit_public_tree(
+        public_dirs=public_dirs,
+        private_dir=args.private_dir,
+        tracked_files=[] if args.skip_tracked else tracked_files(),
+    )
+    if findings:
         print("audit_blind: FAIL")
-        for failure in failures:
-            print(f" - {failure}")
+        for finding in findings:
+            print(f" - {finding}")
         return 1
-
-    print(f"audit_blind: PASS ({len(json_files)} JSON files checked)")
+    print("audit_blind: PASS")
     return 0
 
 

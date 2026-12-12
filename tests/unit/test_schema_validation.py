@@ -31,6 +31,7 @@ SCHEMA_NAMES = [
     "cell_line",
     "compound",
     "protocol",
+    "model_evaluation",
 ]
 
 
@@ -81,6 +82,11 @@ def test_negative_wetlab_summary_is_rejected(case: str, expected_fragment: str) 
     negatives = load_json(FIXTURES / "domain" / "negative_cases.json")
     with pytest.raises(SchemaValidationError, match=expected_fragment):
         validate_wetlab_summary_rows([negatives[case]])
+
+
+def test_real_model_evaluation_matches_schema() -> None:
+    payload = load_json(ROOT / "data" / "public" / "model_evaluation.json")
+    validate_document("model_evaluation", payload)
 
 
 def test_hidden_prediction_accepts_null_uncertainty() -> None:

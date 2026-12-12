@@ -14,7 +14,8 @@
     "weights_sha256",
     "canonicalization",
     "git_commit_at_seal",
-    "paper_study_id"
+    "paper_study_id",
+    "prediction_count"
   ],
   "properties": {
     "schema_version": { "const": "1.0" },
@@ -42,6 +43,7 @@
       "type": "string",
       "pattern": "^[a-f0-9]{7,40}$"
     },
-    "paper_study_id": { "type": "string", "minLength": 1 }
+    "paper_study_id": { "type": "string", "minLength": 1 },
+    "prediction_count": { "type": "integer", "minimum": 0 }
   }
 }

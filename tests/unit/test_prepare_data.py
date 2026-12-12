@@ -25,9 +25,6 @@ def run(tmp_path: Path, *, with_prediction: bool = False):
     public_dir.mkdir(parents=True)
     if with_prediction:
         documents = read_json(VALID_DOCUMENTS)
-        (public_dir / "predictions.json").write_text(
-            json.dumps([documents["prediction"]]), encoding="utf-8"
-        )
         (public_dir / "sealed_manifest.json").write_text(
             json.dumps(documents["sealed_manifest"]), encoding="utf-8"
         )
@@ -104,14 +101,17 @@ def test_blind_mode_hides_every_sealed_numeric_cell(tmp_path: Path) -> None:
     payload = read_json(app_dir / "predictions_manifest_view.json")
     assert payload["blind_mode"] == "ON"
     assert payload["hidden_cell"] == HIDDEN_CELL
+    assert payload["sealed_prediction_count"] == 1
+    assert payload["seal_timestamp_utc"] == "2026-12-11T00:00:00Z"
     assert len(payload["predictions"]) == 1
     view = payload["predictions"][0]
-    assert view["prediction"]["prediction_value"] == HIDDEN_CELL
-    assert view["prediction"]["uncertainty_low"] is None
-    assert view["prediction"]["uncertainty_high"] is None
+    assert view["prediction_value"] == HIDDEN_CELL
     assert view["uncertainty_display"] == HIDDEN_CELL
     assert view["wetlab_result_display"] == HIDDEN_CELL
     assert_no_sealed_numeric_values(payload)
+    provenance = read_json(app_dir / "provenance.json")
+    assert provenance["sealed_manifest"]["prediction_count"] == 1
+    assert provenance["sealed_manifest"]["created_at_utc"] == "2026-12-11T00:00:00Z"
 
 
 def test_public_metadata_and_provenance_are_blind_safe(tmp_path: Path) -> None:

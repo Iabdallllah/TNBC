@@ -13,8 +13,8 @@
     },
     {
       "path": "config/study.yaml",
-      "sha256": "cd4cb087d5df90ecbcfdba9e4df76b121ff060ece553336e2e6e0eb65507761a",
-      "size_bytes": 3971
+      "sha256": "83184ea2a1264e42fac1b04fc234c3299fb6485b6b25e1087147f892dfcf5510",
+      "size_bytes": 4315
     }
   ],
   "generated_at_utc": "TBD",
@@ -85,13 +85,13 @@
     },
     {
       "artifact": "app/overview.json",
-      "sha256": "842bde9ac1b569e1cad8bbff0e3a9efc2d86e09369b03fb9ef960bd2425274f4",
-      "size_bytes": 961
+      "sha256": "ed2fd36576b7d2c5d1f2c9e28e4aece0b0c5e005850fb488b7e50aa6149700dc",
+      "size_bytes": 1273
     },
     {
       "artifact": "app/predictions_manifest_view.json",
-      "sha256": "ee04a280b9b27ac8991b56a241e78ec104cbbbeb570782acae3427178215ced1",
-      "size_bytes": 191
+      "sha256": "efd8babbb25f2fd8e6ac2c509b496dac091320d3391ba12cf7d692a28f3b3275",
+      "size_bytes": 4134
     },
     {
       "artifact": "app/statin_protocols.json",
@@ -111,6 +111,7 @@
     "compound.schema.json",
     "inference_request.schema.json",
     "inference_response.schema.json",
+    "model_evaluation.schema.json",
     "prediction.schema.json",
     "protocol.schema.json",
     "rest_protein_evidence.schema.json",
@@ -119,5 +120,13 @@
     "study_metadata.schema.json",
     "wetlab_measurement.schema.json",
     "wetlab_summary.schema.json"
-  ]
+  ],
+  "sealed_manifest": {
+    "artifact": "public/sealed_manifest.json",
+    "created_at_utc": "2026-12-12T14:58:17Z",
+    "prediction_count": 15,
+    "predictions_sha256": "2e56a1439ae400af2cb3f12cdd285036ff72f267659d3515395cbded653b5b98",
+    "sha256": "e1478ae7cf11944e801bec7b5800bdaf1955a441d00b85715416cd648840f1a8",
+    "weights_sha256": "c708841736fed9a71a7649a32e6904283d539eb29b93e10d2708dd237b84d87c"
+  }
 }

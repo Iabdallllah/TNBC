@@ -59,7 +59,15 @@
       "type": "array",
       "items": { "type": "string" },
       "uniqueItems": true
-    }
+    },
+    "cell_line_name": { "type": ["string", "null"] },
+    "compound_name": { "type": ["string", "null"] },
+    "panel_status": {
+      "enum": ["study_panel_cancer", "out_of_panel_non_tumorigenic_control", null]
+    },
+    "exploratory": { "type": "boolean" },
+    "conformal_alpha": { "type": ["number", "null"] },
+    "conformal_half_width": { "type": ["number", "null"] }
   },
   "allOf": [
     {

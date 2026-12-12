@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tnbc.local/schemas/model_evaluation.schema.json",
+  "title": "Aggregate model evaluation",
+  "description": "Aggregate-only Phase 3 evaluation. Row-level predictions, nonces, weights, and sealed values are prohibited.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "blind_mode",
+    "hidden_cell",
+    "model_version",
+    "generated_at_utc",
+    "git_commit",
+    "git_tag",
+    "dataset",
+    "cv",
+    "preprocessing",
+    "pan_ctrpv2",
+    "study_panel",
+    "baseline_comparison",
+    "ood",
+    "model_card",
+    "notes"
+  ],
+  "not": {
+    "anyOf": [
+      { "required": ["predictions"] },
+      { "required": ["nonce"] },
+      { "required": ["prediction_value"] },
+      { "required": ["uncertainty_low"] },
+      { "required": ["uncertainty_high"] }
+    ]
+  },
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "blind_mode": { "const": "ON" },
+    "hidden_cell": { "const": "[HIDDEN — BLIND_MODE=ON]" },
+    "model_version": { "type": "string", "minLength": 1 },
+    "generated_at_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$|^TBD$"
+    },
+    "git_commit": { "type": "string" },
+    "git_tag": { "type": "string" },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_rows",
+        "n_ctrpv2_groups",
+        "n_expression_cell_lines",
+        "n_study_panel_cell_lines_configured",
+        "n_study_panel_cell_lines_in_auc",
+        "n_compounds",
+        "metric",
+        "auc_scale",
+        "auc_normalized",
+        "ic50_merged",
+        "excluded_cell_lines"
+      ],
+      "properties": {
+        "n_rows": { "type": "integer", "minimum": 1 },
+        "n_ctrpv2_groups": { "type": "integer", "minimum": 2 },
+        "n_expression_cell_lines": { "type": "integer", "minimum": 2 },
+        "n_study_panel_cell_lines_configured": { "type": "integer", "minimum": 1 },
+        "n_study_panel_cell_lines_in_auc": { "type": "integer", "minimum": 1 },
+        "n_compounds": { "type": "integer", "minimum": 1 },
+        "metric": { "const": "AUC" },
+        "auc_scale": { "const": "ctrpv2_native" },
+        "auc_normalized": { "const": false },
+        "ic50_merged": { "const": false },
+        "excluded_cell_lines": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/excludedCellLine" }
+        }
+      }
+    },
+    "cv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "group_key", "n_splits", "folds"],
+      "properties": {
+        "strategy": { "const": "GroupKFold" },
+        "group_key": { "const": "ModelID" },
+        "n_splits": { "type": "integer", "minimum": 2 },
+        "folds": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/fold" }
+        }
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell", "drug", "fit_scope", "pca_components_per_fold"],
+      "properties": {
+        "cell": { "const": "StandardScaler->PCA" },
+        "drug": { "const": "Morgan fingerprint passthrough" },
+        "fit_scope": { "const": "training_fold_unique_cell_lines_only" },
+        "pca_components_per_fold": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "pan_ctrpv2": { "$ref": "#/$defs/evaluationBlock" },
+    "study_panel": { "$ref": "#/$defs/studyPanelBlock" },
+    "baseline_comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pan_ctrpv2", "study_panel"],
+      "properties": {
+        "pan_ctrpv2": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/baselineEntry" }
+        },
+        "study_panel": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/baselineEntry" }
+        }
+      }
+    },
+    "ood": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "threshold", "flagged", "total", "fraction"],
+      "properties": {
+        "scope": { "const": "study_panel_only" },
+        "threshold": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "flagged": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 1 },
+        "fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "model_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "auc_scale",
+        "seed",
+        "catboost_params",
+        "cell_genes_used",
+        "n_ctrpv2_model_ids",
+        "n_study_panel_cell_lines",
+        "pca_components_final",
+        "drug_feature_bits",
+        "morgan_radius",
+        "libraries"
+      ],
+      "properties": {
+        "target": { "const": "AUC" },
+        "auc_scale": { "const": "ctrpv2_native" },
+        "seed": { "type": "integer" },
+        "catboost_params": { "$ref": "#/$defs/catboostParams" },
+        "cell_genes_used": { "type": "integer", "minimum": 1 },
+        "n_ctrpv2_model_ids": { "type": "integer", "minimum": 2 },
+        "n_study_panel_cell_lines": { "type": "integer", "minimum": 1 },
+        "pca_components_final": { "type": "integer", "minimum": 1 },
+        "drug_feature_bits": { "type": "integer", "minimum": 1 },
+        "morgan_radius": { "type": "integer", "minimum": 1 },
+        "libraries": { "$ref": "#/$defs/libraries" }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "metricValues": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mae", "ndcg", "r2", "spearman"],
+      "properties": {
+        "mae": { "type": "number" },
+        "ndcg": { "type": "number", "minimum": 0, "maximum": 1 },
+        "r2": { "type": "number" },
+        "spearman": { "type": "number", "minimum": -1, "maximum": 1 }
+      }
+    },
+    "modelMetrics": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/metricValues" }
+    },
+    "conformal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "alpha",
+        "n",
+        "half_width",
+        "empirical_coverage",
+        "mean_interval_width"
+      ],
+      "properties": {
+        "method": { "const": "out_of_fold_split_conformal" },
+        "alpha": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "n": { "type": "integer", "minimum": 1 },
+        "half_width": { "type": "number", "minimum": 0 },
+        "empirical_coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mean_interval_width": { "type": "number", "minimum": 0 }
+      }
+    },
+    "permutation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n_permutations",
+        "observed_spearman",
+        "observed_r2",
+        "mean_permuted_spearman",
+        "mean_permuted_r2",
+        "percentile_95_spearman",
+        "p_value",
+        "passes"
+      ],
+      "properties": {
+        "n_permutations": { "type": "integer", "minimum": 1 },
+        "observed_spearman": { "type": "number", "minimum": -1, "maximum": 1 },
+        "observed_r2": { "type": "number" },
+        "mean_permuted_spearman": { "type": "number", "minimum": -1, "maximum": 1 },
+        "mean_permuted_r2": { "type": "number" },
+        "percentile_95_spearman": { "type": "number", "minimum": -1, "maximum": 1 },
+        "p_value": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "passes": { "type": "boolean" }
+      }
+    },
+    "evaluationBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "metrics", "conformal", "permutation"],
+      "properties": {
+        "scope": { "type": "string", "minLength": 1 },
+        "metrics": { "$ref": "#/$defs/modelMetrics" },
+        "conformal": { "$ref": "#/$defs/conformal" },
+        "permutation": { "$ref": "#/$defs/permutation" }
+      }
+    },
+    "studyPanelBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "cell_line_ids", "n_rows", "metrics", "conformal", "permutation"],
+      "properties": {
+        "scope": { "type": "string", "minLength": 1 },
+        "cell_line_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "n_rows": { "type": "integer", "minimum": 1 },
+        "metrics": { "$ref": "#/$defs/modelMetrics" },
+        "conformal": { "$ref": "#/$defs/conformal" },
+        "permutation": { "$ref": "#/$defs/permutation" }
+      }
+    },
+    "baselineEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "mae", "ndcg", "r2", "spearman"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "mae": { "type": "number" },
+        "ndcg": { "type": "number", "minimum": 0, "maximum": 1 },
+        "r2": { "type": "number" },
+        "spearman": { "type": "number", "minimum": -1, "maximum": 1 }
+      }
+    },
+    "fold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fold",
+        "train_rows",
+        "test_rows",
+        "test_groups",
+        "test_study_panel_cell_lines",
+        "pca_components"
+      ],
+      "properties": {
+        "fold": { "type": "integer", "minimum": 1 },
+        "train_rows": { "type": "integer", "minimum": 1 },
+        "test_rows": { "type": "integer", "minimum": 1 },
+        "test_groups": { "type": "integer", "minimum": 1 },
+        "test_study_panel_cell_lines": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pca_components": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "excludedCellLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell_line_id", "reason", "allowed_uses"],
+      "properties": {
+        "cell_line_id": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "allowed_uses": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "catboostParams": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iterations",
+        "depth",
+        "learning_rate",
+        "loss_function",
+        "thread_count"
+      ],
+      "properties": {
+        "iterations": { "type": "integer", "minimum": 1 },
+        "depth": { "type": "integer", "minimum": 1 },
+        "learning_rate": { "type": "number", "exclusiveMinimum": 0 },
+        "loss_function": { "const": "RMSE" },
+        "thread_count": { "type": "integer" }
+      }
+    },
+    "libraries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catboost", "scikit_learn", "rdkit", "numpy", "pandas", "scipy"],
+      "properties": {
+        "catboost": { "type": "string" },
+        "scikit_learn": { "type": "string" },
+        "rdkit": { "type": "string" },
+        "numpy": { "type": "string" },
+        "pandas": { "type": "string" },
+        "scipy": { "type": "string" }
+      }
+    }
+  }
+}

@@ -182,6 +182,10 @@ export function validateSealedManifest(value: unknown): asserts value is SealedM
   const commit = stringField(source, "git_commit_at_seal");
   if (!/^[a-f0-9]{7,40}$/.test(commit)) throw new Error("git_commit_at_seal is invalid");
   stringField(source, "paper_study_id");
+  const count = source.prediction_count;
+  if (typeof count !== "number" || !Number.isInteger(count) || count < 0) {
+    throw new Error("prediction_count must be a non-negative integer");
+  }
 }
 
 export function formatHiddenCell(blindMode: boolean, value: unknown): unknown {

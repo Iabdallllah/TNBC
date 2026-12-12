@@ -1,0 +1,1 @@
+"""Sealed commit-reveal protocol."""

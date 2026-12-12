@@ -128,6 +128,76 @@ def extract_expression_panel(
     )
 
 
+def extract_expression_rows_for_genes(
+    expression_csv: Path,
+    *,
+    model_order: Sequence[str],
+    selected_conditions: Mapping[str, set[str]],
+    gene_names: Sequence[str],
+) -> ExpressionPanel:
+    """Extract panel rows using an existing gene mask from the trained bundle."""
+    wanted = list(model_order)
+    wanted_set = set(wanted)
+    collected: dict[str, np.ndarray] = {}
+
+    with expression_csv.open("r", encoding="utf-8", errors="replace", newline="") as handle:
+        reader = csv.reader(handle)
+        try:
+            header = next(reader)
+        except StopIteration as exc:
+            raise FeatureError(f"empty expression matrix: {expression_csv}") from exc
+
+        by_name = {name: index for index, name in enumerate(header)}
+        if "ModelID" not in by_name:
+            raise FeatureError("expression matrix has no ModelID column")
+        missing = [name for name in gene_names if name not in by_name]
+        if missing:
+            raise FeatureError(
+                f"expression matrix is missing {len(missing)} genes required by the frozen model bundle"
+            )
+        gene_indices = [by_name[name] for name in gene_names]
+        model_index = by_name["ModelID"]
+        condition_index = by_name.get("ModelConditionID")
+
+        for row in reader:
+            if model_index >= len(row):
+                continue
+            model_id = row[model_index]
+            if model_id not in wanted_set or model_id in collected:
+                continue
+            condition = row[condition_index] if condition_index is not None and condition_index < len(row) else ""
+            allowed = selected_conditions.get(model_id, set())
+            if allowed and condition not in allowed:
+                continue
+            values = np.empty(len(gene_indices), dtype=np.float32)
+            for position, index in enumerate(gene_indices):
+                text = row[index] if index < len(row) else ""
+                try:
+                    values[position] = float(text)
+                except (TypeError, ValueError):
+                    values[position] = float("nan")
+            collected[model_id] = values
+            if len(collected) == len(wanted):
+                break
+
+    model_ids = [model_id for model_id in wanted if model_id in collected]
+    missing_models = [model_id for model_id in wanted if model_id not in collected]
+    if not model_ids:
+        raise FeatureError("no requested cell line was found in the expression matrix")
+    matrix = np.vstack([collected[model_id] for model_id in model_ids]).astype(np.float32)
+    if np.isnan(matrix).any():
+        bad = int(np.isnan(matrix).sum())
+        raise FeatureError(
+            f"panel expression contains {bad} missing values; no imputation rule is approved"
+        )
+    return ExpressionPanel(
+        model_ids=model_ids,
+        gene_names=list(gene_names),
+        matrix=matrix,
+        missing_model_ids=missing_models,
+    )
+
+
 def load_auc_frame(
     *,
     raw_root: Path,

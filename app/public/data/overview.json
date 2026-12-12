@@ -26,6 +26,13 @@
     "rank_1": "lowest IC50 (µM) or lowest AUC"
   },
   "schema_version": "1.0",
+  "sealed": {
+    "commitment_present": true,
+    "prediction_count": 15,
+    "predictions_sha256": "2e56a1439ae400af2cb3f12cdd285036ff72f267659d3515395cbded653b5b98",
+    "seal_timestamp_utc": "2026-12-12T14:58:17Z",
+    "weights_sha256": "c708841736fed9a71a7649a32e6904283d539eb29b93e10d2708dd237b84d87c"
+  },
   "study": {
     "study_id": "TNBC-FERROPTOSIS-STATIN-v1",
     "title": "TBD",

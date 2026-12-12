@@ -8,7 +8,8 @@
     "weights_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
     "canonicalization": "json-sorted-keys-utf8-compact-numbers-6dp",
     "git_commit_at_seal": "abc1234",
-    "paper_study_id": "TNBC-FERROPTOSIS-STATIN-v1"
+    "paper_study_id": "TNBC-FERROPTOSIS-STATIN-v1",
+    "prediction_count": 1
   },
   "prediction": {
     "prediction_id": "PRED-001",
