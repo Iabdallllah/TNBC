@@ -1,11 +1,18 @@
-import type { StatinPayload } from "../types";
+import type { StatinPayload, WetlabValidation } from "../types";
 import { CalloutBanner } from "../components/CalloutBanner";
 import { FormulaSandbox } from "../components/FormulaSandbox";
 import { MetricCard } from "../components/MetricCard";
 import { StatinTimeline } from "../components/StatinTimeline";
 import { StatusBadge } from "../components/StatusBadge";
+import { WetlabPanel } from "../components/WetlabPanel";
 
-export function StatinCombinations({ payload }: { payload: StatinPayload }) {
+export function StatinCombinations({
+  payload,
+  wetlab,
+}: {
+  payload: StatinPayload;
+  wetlab: WetlabValidation;
+}) {
   const combinations = payload.protocols.filter(
     (protocol) => protocol.type === "simultaneous_combo",
   );
@@ -71,6 +78,10 @@ export function StatinCombinations({ payload }: { payload: StatinPayload }) {
       </section>
 
       <FormulaSandbox />
+
+      <section className="border-t border-[var(--border-subtle)] pt-4">
+        <WetlabPanel wetlab={wetlab} title="Wet-lab DRI / SI analytics" compact />
+      </section>
 
       <section className="border-t border-[var(--border-subtle)] pt-4">
         <h2 className="section-title text-lg">Rescue control panel</h2>

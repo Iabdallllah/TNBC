@@ -235,6 +235,84 @@ export interface ProvenanceData {
   schemas: string[];
 }
 
+export interface WetlabAssay {
+  assay_id: string;
+  compound_id: string;
+  cell_line_id: string;
+  protocol_id: string;
+  ic50_uM: number | string | null;
+  max_dose_uM: number | string | null;
+  is_censored: boolean;
+  censoring_direction: string | null;
+  n_replicates: number | null;
+  viability_mean: number | string | null;
+  viability_sd: number | string | null;
+  rescue_control_status: string;
+  assay_date: string | null;
+  cv_pct: number | string | null;
+  high_variance_warning: boolean;
+  is_pending: boolean;
+}
+
+export interface WetlabDri {
+  compound_id: string;
+  cell_line_id: string;
+  alone_assay_id: string;
+  statin_assay_id: string;
+  ic50_shift_uM: number | string | null;
+  ic50_shift_fold: number | string | null;
+  dri_kind: string;
+  dri_value: number | null;
+  dri_display: string;
+  dri_reason: string;
+}
+
+export interface WetlabSi {
+  compound_id: string;
+  protocol_id: string;
+  control_assay_id: string;
+  tnbc_assay_id: string;
+  control_cell_line_id: string;
+  tnbc_cell_line_id: string;
+  si_kind: string;
+  si_value: number | null;
+  si_display: string;
+  si_reason: string;
+}
+
+export interface WetlabRevision {
+  revision_id: string;
+  assay_id: string;
+  field: string;
+  old_value: string;
+  new_value: string;
+  reason: string;
+  author: string;
+  timestamp_utc: string | null;
+  git_commit: string;
+}
+
+export interface WetlabValidation {
+  schema_version: string;
+  blind_mode: BlindMode;
+  hidden_cell: string;
+  status: string;
+  counts: Record<string, number>;
+  assays: WetlabAssay[];
+  dri: WetlabDri[];
+  si: WetlabSi[];
+  revisions_by_assay: Record<string, WetlabRevision[]>;
+  warnings: Array<{
+    severity: string;
+    code: string;
+    message: string;
+    assay_id: string | null;
+    row: number | null;
+    field: string | null;
+  }>;
+  notes: string[];
+}
+
 export interface StaticData {
   overview: OverviewData;
   predictions: PredictionsManifestView;
@@ -243,4 +321,5 @@ export interface StaticData {
   modelEvaluation: ModelEvaluation;
   provenance: ProvenanceData;
   compounds: { compounds: CompoundRecord[] };
+  wetlab: WetlabValidation;
 }

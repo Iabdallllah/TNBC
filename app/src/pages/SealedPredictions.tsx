@@ -1,4 +1,4 @@
-import type { PredictionsManifestView, ProvenanceData } from "../types";
+import type { PredictionsManifestView, ProvenanceData, WetlabValidation } from "../types";
 import { HIDDEN_CELL } from "../blind";
 import { CalloutBanner } from "../components/CalloutBanner";
 import { CommitRevealDiagram } from "../components/CommitRevealDiagram";
@@ -6,13 +6,16 @@ import { PotencyTable, type PotencyRow } from "../components/PotencyTable";
 import { RangeComparisonPlot } from "../components/RangeComparisonPlot";
 import { SealedVault } from "../components/SealedVault";
 import { StatusBadge } from "../components/StatusBadge";
+import { WetlabPanel } from "../components/WetlabPanel";
 
 export function SealedPredictions({
   view,
   provenance,
+  wetlab,
 }: {
   view: PredictionsManifestView;
   provenance: ProvenanceData;
+  wetlab: WetlabValidation;
 }) {
   const hiddenRows: PotencyRow[] = view.predictions.map((row) => ({
     id: `sealed-${row.row_index}`,
@@ -75,6 +78,10 @@ export function SealedPredictions({
               No MTT summary rows are available. The two-file schema is ready in{" "}
               <span className="mono">data/wetlab/</span>.
             </CalloutBanner>
+          </section>
+
+          <section className="border-t border-[var(--border-subtle)] pt-4">
+            <WetlabPanel wetlab={wetlab} title="Wet-lab validation & revision trail" />
           </section>
 
           <section className="border-t border-[var(--border-subtle)] pt-4">

@@ -29,9 +29,15 @@ function AppShell({ data, location }: { data: StaticData; location: Location }) 
   let content;
 
   if (tab === "predictions") {
-    content = <SealedPredictions view={data.predictions} provenance={data.provenance} />;
+    content = (
+      <SealedPredictions
+        view={data.predictions}
+        provenance={data.provenance}
+        wetlab={data.wetlab}
+      />
+    );
   } else if (tab === "statin") {
-    content = <StatinCombinations payload={data.statin} />;
+    content = <StatinCombinations payload={data.statin} wetlab={data.wetlab} />;
   } else if (tab === "proteins") {
     content = <RestProteins payload={data.restProteins} />;
   } else if (tab === "explorer") {

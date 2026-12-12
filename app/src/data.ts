@@ -8,6 +8,7 @@ const DATA_FILES = {
   modelEvaluation: "/data/model_evaluation.json",
   provenance: "/data/provenance.json",
   compounds: "/data/compounds.json",
+  wetlab: "/data/wetlab_validation.json",
 } as const;
 
 export async function loadStaticData(): Promise<StaticData> {

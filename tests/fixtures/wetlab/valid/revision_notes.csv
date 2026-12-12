@@ -1,0 +1,3 @@
+revision_id,assay_id,field,old_value,new_value,reason,author,timestamp_utc,git_commit
+REV-001,EXP-001,ic50_uM,12.0,10.0,curve refit after outlier removal,WL,2026-12-15T09:00:00Z,abc1234
+REV-002,EXP-010,viability_sd,8.0,9.0,plate reader recalculation,WL,2026-12-15T09:05:00Z,abc1234

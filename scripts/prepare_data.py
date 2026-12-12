@@ -21,6 +21,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--public-dir", type=Path, default=ROOT / "data" / "public")
     parser.add_argument("--app-data-dir", type=Path, default=ROOT / "app" / "public" / "data")
     parser.add_argument("--config-dir", type=Path, default=ROOT / "config")
+    parser.add_argument("--wetlab-dir", type=Path, default=ROOT / "data" / "wetlab")
     parser.add_argument(
         "--rest-proteins-mode",
         choices=("offline", "live"),
@@ -47,6 +48,7 @@ def main(argv: list[str] | None = None) -> int:
             config_dir=args.config_dir,
             rest_proteins_mode=args.rest_proteins_mode,
             rest_proteins_seed=args.rest_proteins_seed,
+            wetlab_dir=args.wetlab_dir,
         )
     except PipelineError as exc:
         print(f"prepare_data: ERROR: {exc}", file=sys.stderr)

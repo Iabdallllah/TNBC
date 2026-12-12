@@ -1,5 +1,6 @@
 {
   "blind_mode": "ON",
+  "dri": [],
   "hidden_cell": "[HIDDEN — BLIND_MODE=ON]",
   "metrics": {
     "bliss": null,
@@ -73,6 +74,7 @@
     }
   ],
   "schema_version": "1.0",
+  "si": [],
   "timeline_template": {
     "steps": [
       {
@@ -92,5 +94,15 @@
         "time": "readout"
       }
     ]
-  }
+  },
+  "wetlab_counts": {
+    "assays": 0,
+    "dri_pairs": 0,
+    "high_variance": 0,
+    "pending_batches": 0,
+    "rescue_failed": 0,
+    "revisions": 0,
+    "si_pairs": 0
+  },
+  "wetlab_status": "pending"
 }

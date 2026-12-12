@@ -1,0 +1,23 @@
+{
+  "assays": [],
+  "blind_mode": "ON",
+  "counts": {
+    "assays": 0,
+    "dri_pairs": 0,
+    "high_variance": 0,
+    "pending_batches": 0,
+    "rescue_failed": 0,
+    "revisions": 0,
+    "si_pairs": 0
+  },
+  "dri": [],
+  "hidden_cell": "[HIDDEN — BLIND_MODE=ON]",
+  "notes": [
+    "Z'-factor is not required and is not used as a validation gate for manual MTT."
+  ],
+  "revisions_by_assay": {},
+  "schema_version": "1.0",
+  "si": [],
+  "status": "pending",
+  "warnings": []
+}

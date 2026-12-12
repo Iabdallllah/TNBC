@@ -140,7 +140,7 @@ def test_public_metadata_and_provenance_are_blind_safe(tmp_path: Path) -> None:
     assert provenance["blind_mode"] == "ON"
     assert provenance["pipeline_version"] == "phase2-0.1.0"
     assert len(provenance["input_files"]) == 6
-    assert len(provenance["outputs"]) == 11
+    assert len(provenance["outputs"]) == 12
     assert summary["rest_protein_conflicts"] == 1
     for path in app_dir.glob("*.json"):
         assert_no_sealed_numeric_values(read_json(path))

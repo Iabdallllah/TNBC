@@ -22,6 +22,7 @@ import subprocess
 import yaml
 
 from src.domain.schemas import HIDDEN_CELL, validate_document
+from src.wetlab.validator import build_wetlab_analytics, validate_wetlab
 
 PIPELINE_VERSION = "phase2-0.1.0"
 
@@ -786,7 +787,10 @@ def build_overview(
     return payload
 
 
-def build_statin_protocols(protocols: Sequence[dict[str, Any]]) -> dict[str, Any]:
+def build_statin_protocols(
+    protocols: Sequence[dict[str, Any]],
+    wetlab: dict[str, Any],
+) -> dict[str, Any]:
     statin_protocols = [
         protocol
         for protocol in protocols
@@ -798,6 +802,10 @@ def build_statin_protocols(protocols: Sequence[dict[str, Any]]) -> dict[str, Any
         "blind_mode": "ON",
         "hidden_cell": HIDDEN_CELL,
         "protocols": statin_protocols,
+        "wetlab_status": wetlab["status"],
+        "wetlab_counts": wetlab["counts"],
+        "dri": wetlab["dri"],
+        "si": wetlab["si"],
         "timeline_template": {
             "steps": [
                 {
@@ -879,6 +887,7 @@ def run_pipeline(
     config_dir: Path,
     rest_proteins_mode: str = "offline",
     rest_proteins_seed: Path | None = None,
+    wetlab_dir: Path | None = None,
 ) -> dict[str, Any]:
     site_config = read_yaml(config_dir / "site.yaml")
     blind_mode = os.environ.get("BLIND_MODE", str(site_config.get("blind_mode", "ON"))).upper()
@@ -946,6 +955,15 @@ def run_pipeline(
     write_json(public_dir / "ctrpv2_auc_median.json", auc_payload)
     write_rest_proteins_parquet(rest_rows, public_dir / "rest_proteins.parquet")
 
+    wetlab_report = validate_wetlab(
+        wetlab_dir or (root / "data" / "wetlab"),
+        public_dir=public_dir,
+    )
+    if wetlab_report.hard_errors:
+        codes = ", ".join(sorted({issue.code for issue in wetlab_report.hard_errors}))
+        raise PipelineError(f"wet-lab validation failed: {codes}")
+    wetlab_analytics = build_wetlab_analytics(wetlab_report, blind_mode=blind_mode)
+
     predictions_view = build_predictions_manifest_view(public_dir, blind_mode)
     overview = build_overview(
         study_metadata,
@@ -956,7 +974,7 @@ def run_pipeline(
         auc_payload,
         predictions_view,
     )
-    statin_protocols = build_statin_protocols(protocols)
+    statin_protocols = build_statin_protocols(protocols, wetlab_analytics)
     rest_view = build_rest_proteins_view(rest_rows, rest_conflicts)
 
     write_json(app_data_dir / "overview.json", overview)
@@ -964,6 +982,7 @@ def run_pipeline(
     write_json(app_data_dir / "statin_protocols.json", statin_protocols)
     write_json(app_data_dir / "rest_proteins.json", rest_view)
     write_json(app_data_dir / "compounds.json", {"compounds": compounds})
+    write_json(app_data_dir / "wetlab_validation.json", wetlab_analytics)
 
     public_outputs = [
         "study_metadata.json",
@@ -979,6 +998,7 @@ def run_pipeline(
         "statin_protocols.json",
         "rest_proteins.json",
         "compounds.json",
+        "wetlab_validation.json",
     ]
     outputs: list[dict[str, Any]] = []
     for prefix, directory, names in (
@@ -1037,6 +1057,9 @@ def run_pipeline(
         "rest_protein_conflicts": len(rest_conflicts),
         "auc_total_pairs": auc_payload["total_pairs_aggregated"],
         "auc_panel_pairs": len(auc_payload["panel"]),
+        "wetlab_assays": wetlab_analytics["counts"]["assays"],
+        "wetlab_pending_batches": wetlab_analytics["counts"]["pending_batches"],
+        "wetlab_warnings": len(wetlab_analytics["warnings"]),
         "public_dir": public_dir.as_posix(),
         "app_data_dir": app_data_dir.as_posix(),
     }
