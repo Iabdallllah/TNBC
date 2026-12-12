@@ -3,8 +3,8 @@
   "config_files": [
     {
       "path": "config/site.yaml",
-      "sha256": "d38cf72fc4869b17ea33dcdf4dc0b8cbca02597865e6df1411f8b851a3d83439",
-      "size_bytes": 1039
+      "sha256": "265cf2ed30abef181e49bf498bdb6db6183d76dd5f95901b49e1be8a2b8cd20c",
+      "size_bytes": 1036
     },
     {
       "path": "config/model_rules.yaml",
@@ -52,6 +52,7 @@
       "size_bytes": 47353
     }
   ],
+  "leakage_audit_status": "PASS",
   "outputs": [
     {
       "artifact": "public/study_metadata.json",

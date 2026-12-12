@@ -917,6 +917,9 @@ def run_pipeline(
         "generated_at_utc": "TBD",
         "git_commit": site_config.get("provenance", {}).get("git_commit", "TBD"),
         "git_tag": site_config.get("provenance", {}).get("git_tag", "TBD"),
+        "leakage_audit_status": site_config.get("provenance", {}).get(
+            "leakage_audit_status", "PENDING"
+        ),
         "sealed_manifest": sealed_info,
         "input_files": [source_record(path, root).__dict__ for path in input_files],
         "config_files": [

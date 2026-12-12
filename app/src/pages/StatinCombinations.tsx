@@ -1,0 +1,134 @@
+import type { StatinPayload } from "../types";
+import { CalloutBanner } from "../components/CalloutBanner";
+import { MetricCard } from "../components/MetricCard";
+import { StatinTimeline } from "../components/StatinTimeline";
+import { StatusBadge } from "../components/StatusBadge";
+
+export function StatinCombinations({ payload }: { payload: StatinPayload }) {
+  const combinations = payload.protocols.filter(
+    (protocol) => protocol.type === "simultaneous_combo",
+  );
+  const statinProtocol = payload.protocols.find(
+    (protocol) => protocol.type === "sequential_statin_pretreatment",
+  );
+  const rescueProtocols = payload.protocols.filter(
+    (protocol) => protocol.type === "rescue_control",
+  );
+
+  return (
+    <div className="space-y-5">
+      <section>
+        <p className="section-kicker">Tab 2</p>
+        <h1 className="m-0 text-2xl font-semibold">Statin Pre-treatment &amp; Combinations</h1>
+        <p className="mt-1 max-w-3xl text-sm text-[var(--text-secondary)]">
+          Sequential sensitizer protocol, ratio metrics, rescue controls, and combination
+          arithmetic. Numeric effect cells remain pending until wet-lab data arrives.
+        </p>
+      </section>
+
+      <section className="card card-pad space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="section-title text-lg">Sequential pre-treatment timeline</h2>
+          <StatusBadge status="pending" detail="statin timing TBD" />
+        </div>
+        <StatinTimeline steps={payload.timeline_template.steps} />
+        {statinProtocol ? (
+          <p className="m-0 text-xs text-[var(--text-muted)]">
+            Protocol <span className="mono">{statinProtocol.protocol_id}</span> ·{" "}
+            {statinProtocol.name} · statin{" "}
+            <span className="mono">{statinProtocol.statin_id ?? "TBD"}</span> · pre-treatment
+            hours{" "}
+            <span className="mono">
+              {statinProtocol.statin_pretreatment_hours ?? "TBD"}
+            </span>
+          </p>
+        ) : null}
+      </section>
+
+      <section>
+        <h2 className="section-title text-lg">Effect metrics</h2>
+        <div className="metric-grid">
+          <MetricCard
+            label="IC50 Shift"
+            value={null}
+            direction="IC50 with statin vs IC50 alone; fold change shown when both are observed."
+          />
+          <MetricCard
+            label="DRI"
+            value={null}
+            direction="DRI > 1 indicates sensitization."
+          />
+          <MetricCard
+            label="Bliss"
+            value={null}
+            direction="Observed effect minus expected additive effect; exploratory."
+          />
+          <MetricCard
+            label="SI"
+            value={null}
+            direction="SI > 1 indicates selectivity toward TNBC; censored values render as bounds."
+          />
+        </div>
+      </section>
+
+      <section className="card card-pad">
+        <h2 className="section-title text-lg">Rescue control panel</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {rescueProtocols.length === 0 ? (
+            <p className="m-0 text-sm text-[var(--text-muted)]">No rescue protocols registered.</p>
+          ) : (
+            rescueProtocols.map((protocol) => (
+              <article key={protocol.protocol_id} className="metric-card">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="m-0 text-sm font-semibold">
+                    {protocol.rescue_agent_ids.join(", ")}
+                  </h3>
+                  <StatusBadge status="pending" />
+                </div>
+                <p className="m-0 mt-2 text-xs text-[var(--text-muted)]">
+                  {protocol.name} · {protocol.readout}
+                </p>
+              </article>
+            ))
+          )}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="section-title text-lg">Combination matrix</h2>
+        <div className="table-wrap">
+          <table className="data-table">
+            <caption>Defined combinations. No effect values are fabricated.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Protocol</th>
+                <th scope="col">Components</th>
+                <th scope="col">Readout</th>
+                <th scope="col">Effect</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {combinations.map((protocol) => (
+                <tr key={protocol.protocol_id}>
+                  <th scope="row">{protocol.name}</th>
+                  <td className="mono">{protocol.component_ids.join(" + ")}</td>
+                  <td>{protocol.readout}</td>
+                  <td>Protocol defined; wet-lab result pending.</td>
+                  <td>
+                    <StatusBadge status="pending" />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <CalloutBanner tone="warning" title="No clinical interpretation">
+        Combination and statin effects are exploratory preclinical hypotheses. Do not
+        interpret them as treatment recommendations.
+      </CalloutBanner>
+    </div>
+  );
+}

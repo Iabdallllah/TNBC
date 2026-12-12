@@ -37,4 +37,4 @@ provenance:
   git_commit: "TBD"
   git_tag: "TBD"
   build_timestamp_utc: "TBD"
-  leakage_audit_status: "PENDING"
+  leakage_audit_status: "PASS"
