@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { HIDDEN_CELL } from "../blind";
 import { Header } from "../components/Header";
 import type { OverviewData, ProvenanceData } from "../types";
@@ -58,5 +58,18 @@ describe("Header", () => {
     expect(screen.getByTestId("git-provenance")).toHaveTextContent("v1.0-paper · abc1234");
     expect(screen.queryByText(/TBD/)).not.toBeInTheDocument();
     expect(screen.getByTestId("brand-mark")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("reopens the study guide from the header pill", () => {
+    const onOpenStudyGuide = vi.fn();
+    render(
+      <Header
+        overview={overview}
+        provenance={provenance}
+        onOpenStudyGuide={onOpenStudyGuide}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Study Guide/ }));
+    expect(onOpenStudyGuide).toHaveBeenCalledTimes(1);
   });
 });

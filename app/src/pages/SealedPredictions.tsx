@@ -1,12 +1,21 @@
+import { useState } from "react";
 import type { PredictionsManifestView, ProvenanceData, WetlabValidation } from "../types";
 import { HIDDEN_CELL } from "../blind";
+import { cellLineProfile, compoundMechanism } from "../context";
 import { CalloutBanner } from "../components/CalloutBanner";
 import { CommitRevealDiagram } from "../components/CommitRevealDiagram";
 import { PotencyTable, type PotencyRow } from "../components/PotencyTable";
 import { RangeComparisonPlot } from "../components/RangeComparisonPlot";
 import { SealedVault } from "../components/SealedVault";
+import { MetricExplainer } from "../components/MetricExplainer";
 import { StatusBadge } from "../components/StatusBadge";
 import { WetlabPanel } from "../components/WetlabPanel";
+import {
+  PREDICTION_FILTERS,
+  countPredictionRows,
+  filterPredictionRows,
+  type PredictionFilter,
+} from "../predictionFilters";
 
 function asNumber(value: number | string | null | undefined): number | null {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
@@ -29,8 +38,11 @@ export function SealedPredictions({
   wetlab: WetlabValidation;
 }) {
   const blind = view.blind_mode === "ON";
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<PredictionFilter>("all");
+  const filteredPredictions = filterPredictionRows(view.predictions, query, filter);
 
-  const aucRows: PotencyRow[] = view.predictions.map((row) => ({
+  const aucRows: PotencyRow[] = filteredPredictions.map((row) => ({
     id: `prediction-${row.row_index}`,
     compound: row.compound_name,
     cellLine: row.cell_line_name,
@@ -43,6 +55,10 @@ export function SealedPredictions({
     isCensored: false,
     maxDose: null,
     hidden: blind,
+    tags: [
+      compoundMechanism(row.compound_name),
+      cellLineProfile(row.cell_line_name).subtype,
+    ],
     wetLabResult: blind ? null : row.wetlab_result == null ? "Pending" : String(row.wetlab_result),
     provenance: blind
       ? `Split: ${row.split_status}. Sealed values are absent from the public bundle.`
@@ -142,6 +158,53 @@ export function SealedPredictions({
                 detail={blind ? "values hidden" : "QA preview"}
               />
             </div>
+
+            <div className="filter-bar">
+              <label className="min-w-56 flex-1 text-xs">
+                <span className="text-[var(--text-muted)]">Search compound or cell line</span>
+                <input
+                  className="mt-1 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="RSL3, MDA-MB-231, Simvastatin…"
+                />
+              </label>
+              <div className="flex flex-wrap gap-1" role="group" aria-label="Prediction filters">
+                {PREDICTION_FILTERS.map((entry) => (
+                  <button
+                    key={entry.id}
+                    type="button"
+                    className={`filter-chip ${filter === entry.id ? "is-active" : ""}`}
+                    aria-pressed={filter === entry.id}
+                    onClick={() => setFilter(entry.id)}
+                  >
+                    {entry.label} ({countPredictionRows(view.predictions, entry.id)})
+                  </button>
+                ))}
+              </div>
+              <p className="m-0 w-full text-xs text-[var(--text-muted)]">
+                Showing {filteredPredictions.length} of {view.predictions.length} pairs.
+              </p>
+            </div>
+
+            <div className="grid gap-1 md:grid-cols-3">
+              <MetricExplainer term="AUC (CTRPv2)" short="lower = stronger potency">
+                Area under the dose-response viability curve (unitless). Lower AUC = stronger
+                cell killing, so <span className="mono">Rank #1</span> is the most potent. It is
+                kept separate from <span className="mono">IC50 (µM)</span> because unitless AUC
+                cannot be converted to molar concentration without the curve slope.
+              </MetricExplainer>
+              <MetricExplainer term="IC50 (µM)" short="lower = stronger potency">
+                Concentration required to reduce cell viability by 50% in wet-lab MTT assays.
+                Lower <span className="mono">IC50</span> = stronger potency.
+              </MetricExplainer>
+              <MetricExplainer term="QC status badges" short="censored / variance / rescue">
+                <strong>Censored (&gt; max dose)</strong>: IC50 is above the highest tested dose.{" "}
+                <strong>High variance</strong>: CV &gt; 20%. <strong>Rescue failed</strong>: DFO
+                or NAC did not reverse the effect, so the mechanism is unconfirmed.
+              </MetricExplainer>
+            </div>
+
             <PotencyTable
               rows={aucRows}
               caption={blind ? "Sealed AUC predictions" : "Revealed AUC predictions (QA preview)"}

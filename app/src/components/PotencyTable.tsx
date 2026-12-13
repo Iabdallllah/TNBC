@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HIDDEN_CELL, siTone } from "../blind";
 import { downloadText, formatNumber, toCsv, toJson } from "../format";
+import { Icon } from "./Icons";
 import { StatusBadge } from "./StatusBadge";
 
 export interface PotencyRow {
@@ -19,8 +20,21 @@ export interface PotencyRow {
   siKind?: "point" | "lower_bound" | "upper_bound" | "indeterminate" | null;
   wetLabResult?: string | null;
   hidden?: boolean;
+  tags?: string[];
   provenance?: string;
   revisionNotes?: string[];
+}
+
+function HiddenCell({ label }: { label: string }) {
+  return (
+    <span className="inline-flex flex-col items-start gap-0.5">
+      <span className="sealed-badge">
+        <Icon name="lock" />
+        {label}
+      </span>
+      <span className="hidden-cell">{HIDDEN_CELL}</span>
+    </span>
+  );
 }
 
 export function sortPotencyRows(rows: PotencyRow[]): PotencyRow[] {
@@ -174,31 +188,44 @@ export function PotencyTable({
                   style={{ animationDelay: `${Math.min(index * 12, 240)}ms` }}
                 >
                   <td className="numeric tabular">{ranks[row.id]}</td>
-                  <td>{row.compound}</td>
+                  <td>
+                    <div>{row.compound}</div>
+                    {row.tags?.length ? (
+                      <div className="mt-1 flex flex-wrap gap-1">
+                        {row.tags.map((tag) => (
+                          <span key={tag} className="context-pill">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </td>
                   <td>{row.cellLine}</td>
                   <td className="mono text-xs">{row.protocol}</td>
                   <td>{row.metric}</td>
                   <td className="numeric tabular">
-                    {row.hidden ? (
-                      <span className="hidden-cell">{HIDDEN_CELL}</span>
-                    ) : (
-                      potencyValue(row)
-                    )}
+                    {row.hidden ? <HiddenCell label="Sealed · Unlocks post-MTT" /> : potencyValue(row)}
                     {row.isCensored ? (
                       <span className="ml-2 inline-block">
                         <StatusBadge status="censored" />
                       </span>
                     ) : null}
                   </td>
-                  <td className="numeric tabular">{uncertaintyValue(row)}</td>
                   <td className="numeric tabular">
-                    {row.hidden ? HIDDEN_CELL : formatNumber(row.baseline)}
+                    {row.hidden ? <HiddenCell label="Sealed" /> : uncertaintyValue(row)}
                   </td>
-                  <td className={`numeric tabular ${siTone(row.siKind)}`}>{siValue(row)}</td>
+                  <td className="numeric tabular">
+                    {row.hidden ? <HiddenCell label="Sealed" /> : formatNumber(row.baseline)}
+                  </td>
+                  <td className={`numeric tabular ${siTone(row.siKind)}`}>
+                    {row.hidden ? <HiddenCell label="Sealed" /> : siValue(row)}
+                  </td>
                   <td>
-                    {row.hidden
-                      ? HIDDEN_CELL
-                      : row.wetLabResult ?? <StatusBadge status="pending" />}
+                    {row.hidden ? (
+                      <HiddenCell label="Sealed" />
+                    ) : (
+                      row.wetLabResult ?? <StatusBadge status="pending" />
+                    )}
                   </td>
                   <td>
                     <details className="row-details">
@@ -233,19 +260,34 @@ export function PotencyTable({
                 <p className="m-0 text-xs text-[var(--text-muted)]">
                   {row.cellLine} · {row.protocol} · {row.metric}
                 </p>
+                {row.tags?.length ? (
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {row.tags.map((tag) => (
+                      <span key={tag} className="context-pill">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
               <span className="mono text-xs text-[var(--text-muted)]">{ranks[row.id]}</span>
             </div>
             <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
               <dt className="muted">Value</dt>
-              <dd className="m-0 numeric">{potencyValue(row)}</dd>
+              <dd className="m-0 numeric">
+                {row.hidden ? <HiddenCell label="Sealed" /> : potencyValue(row)}
+              </dd>
               <dt className="muted">Uncertainty</dt>
-              <dd className="m-0 numeric">{uncertaintyValue(row)}</dd>
+              <dd className="m-0 numeric">
+                {row.hidden ? <HiddenCell label="Sealed" /> : uncertaintyValue(row)}
+              </dd>
               <dt className="muted">SI</dt>
-              <dd className={`m-0 numeric ${siTone(row.siKind)}`}>{siValue(row)}</dd>
+              <dd className={`m-0 numeric ${siTone(row.siKind)}`}>
+                {row.hidden ? <HiddenCell label="Sealed" /> : siValue(row)}
+              </dd>
               <dt className="muted">Wet-lab</dt>
               <dd className="m-0">
-                {row.hidden ? HIDDEN_CELL : row.wetLabResult ?? "Pending"}
+                {row.hidden ? <HiddenCell label="Sealed" /> : row.wetLabResult ?? "Pending"}
               </dd>
             </dl>
           </article>

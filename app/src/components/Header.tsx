@@ -12,10 +12,12 @@ export function Header({
   overview,
   provenance,
   integrityMismatch = false,
+  onOpenStudyGuide,
 }: {
   overview: OverviewData;
   provenance: ProvenanceData;
   integrityMismatch?: boolean;
+  onOpenStudyGuide?: () => void;
 }) {
   const [copied, setCopied] = useState(false);
   const leakage = provenance.leakage_audit_status ?? "PENDING";
@@ -86,6 +88,13 @@ export function Header({
         </div>
 
         <div className="chip-row">
+          {onOpenStudyGuide ? (
+            <button type="button" className="chip" onClick={onOpenStudyGuide}>
+              <Icon name="info" />
+              Study Guide
+            </button>
+          ) : null}
+
           <span className={`chip ${leakageClass}`}>
             <Icon name={leakage === "PASS" ? "check" : leakage === "FAIL" ? "x" : "clock"} />
             Leakage Audit: {leakage}

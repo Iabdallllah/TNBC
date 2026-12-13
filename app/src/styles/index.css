@@ -746,3 +746,164 @@ a {
     break-inside: avoid;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Human-centered scientific workbench                                */
+/* ------------------------------------------------------------------ */
+
+.orientation-card {
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--oi-sky);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  padding: 18px;
+}
+
+.study-progress {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.study-step {
+  border-top: 2px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.study-step--done {
+  border-top-color: var(--oi-green);
+}
+
+.study-step--active {
+  border-top-color: var(--oi-orange);
+}
+
+.study-step--gated {
+  border-top-color: var(--oi-purple);
+}
+
+.orientation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+}
+
+.metric-explainer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 6px;
+  font-size: 12px;
+}
+
+.metric-explainer summary {
+  cursor: pointer;
+  line-height: 18px;
+}
+
+.metric-explainer summary::-webkit-details-marker {
+  display: none;
+}
+
+.context-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--bg-elevated) 60%, transparent);
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.sealed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border: 1px solid var(--oi-purple);
+  border-radius: 999px;
+  color: var(--oi-purple);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sealed-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  padding: 10px;
+}
+
+.filter-chip {
+  padding: 3px 9px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 18px;
+  transition:
+    border-color var(--motion-fast) var(--ease-workbench),
+    color var(--motion-fast) var(--ease-workbench),
+    background var(--motion-fast) var(--ease-workbench);
+}
+
+.filter-chip:hover,
+.filter-chip.is-active {
+  border-color: var(--oi-sky);
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--oi-sky) 10%, transparent);
+}
+
+.cell-profile-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  padding: 12px;
+}
+
+.stage-gated {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--oi-purple) 6%, var(--bg-surface));
+  padding: 14px;
+}
+
+.workbench-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .study-progress,
+  .orientation-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .orientation-card,
+  .filter-bar,
+  .cell-profile-card,
+  .stage-gated {
+    border: 1px solid #777 !important;
+    background: #fff !important;
+  }
+}

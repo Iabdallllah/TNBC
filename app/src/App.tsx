@@ -7,7 +7,9 @@ import { Header } from "./components/Header";
 import { Icon } from "./components/Icons";
 import { IntegrityMismatch } from "./components/IntegrityMismatch";
 import { Tabs } from "./components/Tabs";
+import { StudyGuideBanner } from "./components/StudyGuideBanner";
 import { CalloutBanner } from "./components/CalloutBanner";
+import { dismissStudyGuide, isStudyGuideDismissed, reopenStudyGuide } from "./studyGuide";
 import { Overview } from "./pages/Overview";
 import { SealedPredictions } from "./pages/SealedPredictions";
 import { StatinCombinations } from "./pages/StatinCombinations";
@@ -26,6 +28,15 @@ type Location = LocationState & { navigate: (search: string) => void };
 
 function AppShell({ data, location }: { data: StaticData; location: Location }) {
   const { tab, page, notice, navigate } = location;
+  const [guideOpen, setGuideOpen] = useState(() => !isStudyGuideDismissed());
+  const openGuide = () => {
+    reopenStudyGuide();
+    setGuideOpen(true);
+  };
+  const closeGuide = () => {
+    dismissStudyGuide();
+    setGuideOpen(false);
+  };
   let content;
 
   if (tab === "predictions") {
@@ -75,9 +86,14 @@ function AppShell({ data, location }: { data: StaticData; location: Location }) 
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <Header overview={data.overview} provenance={data.provenance} />
+      <Header
+        overview={data.overview}
+        provenance={data.provenance}
+        onOpenStudyGuide={openGuide}
+      />
       <Tabs activeTab={tab} onNavigate={navigate} />
       <main id="main-content" className="app-main">
+        <StudyGuideBanner open={guideOpen} onDismiss={closeGuide} />
         {notice ? (
           <div className="mb-4">
             <CalloutBanner tone="warning" title="Navigation notice">

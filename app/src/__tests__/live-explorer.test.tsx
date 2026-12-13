@@ -31,11 +31,14 @@ describe("LiveExplorer", () => {
     expect(validateSmilesInput("C".repeat(501))).toMatch(/500/);
   });
 
-  it("keeps execution locked during blind mode but allows local preview input", () => {
+  it("keeps execution locked during blind mode but allows the open 2D explorer", () => {
     render(<LiveExplorer blindMode compounds={COMPOUNDS} />);
-    expect(screen.getByText(/Live Explorer is locked/)).toBeInTheDocument();
+    expect(screen.getByText(/Live potency scoring unlocks/)).toBeInTheDocument();
     expect(screen.getByLabelText("SMILES")).toBeEnabled();
-    expect(screen.getByRole("button", { name: "Run inference" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Run CatBoost Potency Inference" }),
+    ).toBeDisabled();
+    expect(screen.getByRole("img", { name: /2D/ })).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });
 

@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import type { CompoundRecord } from "../types";
+import { cellLineProfile, compoundMechanism } from "../context";
+import { copyText } from "../format";
 import { CalloutBanner } from "./CalloutBanner";
 import { MoleculePreview } from "./MoleculePreview";
 import { StatusBadge } from "./StatusBadge";
@@ -62,12 +64,23 @@ export function LiveExplorer({
   const [state, setState] = useState<InferenceState>("idle");
   const [result, setResult] = useState<InferenceResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const validation = useMemo(() => validateSmilesInput(smiles), [smiles]);
   const disabled = blindMode || validation !== null || state === "loading";
+  const activeCompound = compounds.find((compound) => compound.smiles === smiles);
+  const mechanism = activeCompound ? compoundMechanism(activeCompound.compound_id) : "Custom molecule";
+  const profile = cellLineProfile(cellLine);
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const updateSmiles = (value: string) => {
+    setSmiles(value);
+    setCopied(false);
+    setResult(null);
+    setError(null);
+    setState("idle");
+  };
+
+  const runInference = async () => {
     if (disabled) return;
     setState("loading");
     setResult(null);
@@ -92,85 +105,176 @@ export function LiveExplorer({
     }
   };
 
+  const copySmiles = async () => {
+    if (!smiles) return;
+    try {
+      await copyText(smiles);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <section aria-labelledby="live-explorer-heading" className="space-y-4">
+    <section aria-labelledby="live-explorer-heading" className="space-y-5">
       <div>
         <h2 id="live-explorer-heading" className="section-title">
           Live Explorer
         </h2>
         <p className="m-0 text-sm text-[var(--text-secondary)]">
-          Exploratory single-agent inference. The service is only available after
-          unblinding and never returns sealed predictions or wet-lab values.
+          An open chemistry and cell-line workbench, plus a gated CatBoost potency service.
         </p>
       </div>
 
-      {blindMode ? (
-        <CalloutBanner tone="sealed" title="Live Explorer is locked during BLIND_MODE=ON">
-          The inference service is private and disabled. No SMILES is sent and no cached
-          prediction is displayed. Static tables and sealed metadata remain available.
-        </CalloutBanner>
-      ) : null}
+      <section className="workbench-section" aria-labelledby="open-chemistry-title">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="open-chemistry-title" className="m-0 text-base font-semibold">
+            Open Chemistry &amp; Cell-Line Explorer
+          </h3>
+          <StatusBadge status="info" detail="always available" />
+        </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-        <form className="card card-pad space-y-3" onSubmit={submit}>
-          <label className="block text-sm">
-            <span className="font-medium">SMILES</span>
-            <textarea
-              className="mt-1 min-h-24 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5 font-mono text-sm"
-              value={smiles}
-              maxLength={500}
-              onChange={(event) => setSmiles(event.target.value)}
-              aria-describedby="smiles-help smiles-error"
-              placeholder="e.g. CC(=O)OC1=CC=CC=C1C(=O)O"
-            />
-          </label>
-          <p id="smiles-help" className="m-0 text-xs text-[var(--text-muted)]">
-            Standard SMILES, ≤ 500 characters. Heavy atoms ≤ 100 and MW ≤ 1500 Da are
-            enforced by the service.
-          </p>
-          {smiles && validation ? (
-            <p id="smiles-error" className="m-0 text-xs text-[var(--oi-orange)]" role="alert">
-              {validation}
+        <div className="mt-3 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs text-[var(--text-muted)]">Study compounds:</span>
+              {compounds
+                .filter((compound) => compound.smiles)
+                .map((compound) => (
+                  <button
+                    key={compound.compound_id}
+                    type="button"
+                    className="chip"
+                    title={`${compound.name} · ${compoundMechanism(compound.compound_id)}`}
+                    onClick={() => updateSmiles(compound.smiles as string)}
+                  >
+                    {compound.name}
+                  </button>
+                ))}
+            </div>
+            <p className="m-0 text-xs text-[var(--text-muted)]">
+              Atorvastatin is not in the current sealed registry; paste its SMILES below to inspect it.
             </p>
-          ) : (
-            <p id="smiles-error" className="sr-only">
-              No validation error.
+
+            <label className="block text-sm">
+              <span className="font-medium">SMILES</span>
+              <textarea
+                className="mt-1 min-h-24 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5 font-mono text-sm"
+                value={smiles}
+                maxLength={500}
+                onChange={(event) => updateSmiles(event.target.value)}
+                aria-describedby="smiles-help smiles-error"
+                placeholder="e.g. CC(=O)OC1=CC=CC=C1C(=O)O"
+              />
+            </label>
+            <p id="smiles-help" className="m-0 text-xs text-[var(--text-muted)]">
+              Standard SMILES, ≤ 500 characters. Heavy atoms ≤ 100 and MW ≤ 1500 Da are
+              enforced by the service.
             </p>
-          )}
+            {smiles && validation ? (
+              <p id="smiles-error" className="m-0 text-xs text-[var(--oi-orange)]" role="alert">
+                {validation}
+              </p>
+            ) : (
+              <p id="smiles-error" className="sr-only">
+                No validation error.
+              </p>
+            )}
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[var(--text-muted)]">Sample compounds:</span>
-            {compounds
-              .filter((compound) => compound.smiles)
-              .slice(0, 8)
-              .map((compound) => (
-                <button
-                  key={compound.compound_id}
-                  type="button"
-                  className="chip"
-                  onClick={() => setSmiles(compound.smiles as string)}
-                >
-                  {compound.name}
-                </button>
-              ))}
-          </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="context-pill">{mechanism}</span>
+              <button type="button" className="chip" onClick={copySmiles} disabled={!smiles}>
+                {copied ? "Copied ✓" : "Copy SMILES"}
+              </button>
+              <span className="text-xs text-[var(--text-muted)]">
+                Server-side RDKit canonicalizes at inference.
+              </span>
+            </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-sm">
               <span className="font-medium">Cell line</span>
               <select
                 className="mt-1 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5"
                 value={cellLine}
-                onChange={(event) => setCellLine(event.target.value)}
+                onChange={(event) => {
+                  setCellLine(event.target.value);
+                  setResult(null);
+                  setError(null);
+                  setState("idle");
+                }}
               >
                 {CELL_LINES.map((line) => (
                   <option key={line} value={line}>
-                    {line === "MCF10A" ? "MCF10A (out-of-panel control)" : line}
+                    {line === "MCF10A" ? "MCF10A (normal-cell control)" : line}
                   </option>
                 ))}
               </select>
             </label>
-            <label className="block text-sm">
+
+            <article className="cell-profile-card">
+              <h4 className="m-0 text-sm font-semibold">{cellLine}</h4>
+              <p className="m-0 mt-1 text-sm text-[var(--text-secondary)]">{profile.subtype}</p>
+              <dl className="mt-2 grid gap-1 text-xs">
+                <div>
+                  <dt className="text-[var(--text-muted)]">Study role</dt>
+                  <dd className="m-0">{profile.role}</dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--text-muted)]">Selectivity context</dt>
+                  <dd className="m-0">{profile.siRole}</dd>
+                </div>
+              </dl>
+              {cellLine === "MCF10A" ? (
+                <p className="m-0 mt-2 text-xs text-[var(--oi-orange)]">
+                  No DepMap RNA profile in the supplied data; excluded from CTRPv2 CV.
+                </p>
+              ) : null}
+            </article>
+          </div>
+
+          <div className="space-y-3">
+            <MoleculePreview smiles={smiles} />
+          </div>
+        </div>
+
+        <CalloutBanner tone="info" title="Scope: potency inference, not docking">
+          This workbench runs ligand-based CTRPv2 AUC potency inference from 2D Morgan
+          fingerprints plus cell-line context. It does <strong>not</strong> perform 3D
+          protein–ligand molecular docking or binding free-energy (ΔG) prediction.
+        </CalloutBanner>
+      </section>
+
+      <section className="workbench-section" aria-labelledby="gated-inference-title">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="gated-inference-title" className="m-0 text-base font-semibold">
+            Sealed CatBoost Potency Inference
+          </h3>
+          <StatusBadge
+            status={blindMode ? "sealed" : "info"}
+            detail={blindMode ? "gated" : "QA preview"}
+          />
+        </div>
+
+        {blindMode ? (
+          <div className="stage-gated mt-3">
+            <p className="m-0 font-medium">Run CatBoost Potency Inference</p>
+            <p className="m-0 mt-1 text-sm text-[var(--text-secondary)]">
+              Live potency scoring unlocks automatically once wet-lab MTT sheets are submitted
+              (<span className="mono">BLIND_MODE=OFF</span>). No SMILES is sent and no cached
+              prediction is displayed.
+            </p>
+            <button
+              type="button"
+              className="chip mt-3 px-4 py-2"
+              disabled
+              aria-disabled="true"
+            >
+              Run CatBoost Potency Inference
+            </button>
+          </div>
+        ) : (
+          <div className="mt-3 space-y-3">
+            <label className="block max-w-xs text-sm">
               <span className="font-medium">Model version</span>
               <select
                 className="mt-1 w-full rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5"
@@ -180,94 +284,73 @@ export function LiveExplorer({
                 <option value="v1.0-paper">v1.0-paper</option>
               </select>
             </label>
+            <button
+              type="button"
+              className="chip justify-center px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={disabled}
+              onClick={runInference}
+            >
+              Run CatBoost Potency Inference
+            </button>
           </div>
+        )}
 
-          <button
-            type="submit"
-            className="chip justify-center px-4 py-2 disabled:cursor-not-allowed disabled:opacity-50"
-            disabled={disabled}
-          >
-            Run inference
-          </button>
-        </form>
-
-        <div className="space-y-3 border-t border-[var(--border-subtle)] pt-3 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
-          <h3 className="m-0 text-sm font-semibold">2D Structure &amp; Physicochemical Inspector</h3>
-          <MoleculePreview smiles={smiles} />
-          <dl className="grid grid-cols-2 gap-2 text-xs">
-            <div>
-              <dt className="text-[var(--text-muted)]">SMILES length</dt>
-              <dd className="mono m-0 tabular">{smiles.length}</dd>
-            </div>
-            <div>
-              <dt className="text-[var(--text-muted)]">Renderer</dt>
-              <dd className="m-0">bundled smiles-drawer</dd>
-            </div>
-            <div className="col-span-2">
-              <dt className="text-[var(--text-muted)]">Full physicochemical descriptors</dt>
-              <dd className="m-0 text-[var(--text-secondary)]">
-                Computed server-side by RDKit when inference is available.
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-
-      <div aria-live="polite">
-        {state === "loading" ? (
-          <CalloutBanner tone="pending" title="Waking up or contacting the inference service">
-            A cold start may take 20–30 seconds. No cached or fabricated prediction is shown.
-          </CalloutBanner>
-        ) : null}
-        {state === "error" && error ? (
-          <CalloutBanner tone="error" title="Inference unavailable">
-            {error}
-          </CalloutBanner>
-        ) : null}
-        {state === "success" && result ? (
-          <div className="space-y-3">
-            {result.ood_flag ? (
-              <CalloutBanner tone="warning" title="OOD / Unseen SMILES">
-                Outside the validated chemistry space; treat this prediction as exploratory.
-              </CalloutBanner>
-            ) : null}
-            <div className="card card-pad">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="m-0 text-base font-semibold">Inference result</h3>
-                <StatusBadge
-                  status={result.ood_flag ? "ood" : "info"}
-                  detail={result.split_status}
-                />
+        <div aria-live="polite" className="mt-3 space-y-3">
+          {state === "loading" ? (
+            <CalloutBanner tone="pending" title="Waking up or contacting the inference service">
+              A cold start may take 20–30 seconds. No cached or fabricated prediction is shown.
+            </CalloutBanner>
+          ) : null}
+          {state === "error" && error ? (
+            <CalloutBanner tone="error" title="Inference unavailable">
+              {error}
+            </CalloutBanner>
+          ) : null}
+          {state === "success" && result ? (
+            <div className="space-y-3">
+              {result.ood_flag ? (
+                <CalloutBanner tone="warning" title="OOD / Unseen SMILES">
+                  Outside the validated chemistry space; treat this prediction as exploratory.
+                </CalloutBanner>
+              ) : null}
+              <div className="card card-pad">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="m-0 text-base font-semibold">Inference result</h4>
+                  <StatusBadge
+                    status={result.ood_flag ? "ood" : "info"}
+                    detail={result.split_status}
+                  />
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+                  <div>
+                    <dt className="muted text-xs">Prediction ({result.prediction_metric})</dt>
+                    <dd className="mono m-0 tabular">{result.prediction.toPrecision(4)}</dd>
+                  </div>
+                  <div>
+                    <dt className="muted text-xs">Uncertainty</dt>
+                    <dd className="mono m-0 tabular">
+                      [{result.uncertainty_interval[0].toPrecision(4)},{" "}
+                      {result.uncertainty_interval[1].toPrecision(4)}]
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="muted text-xs">Baseline</dt>
+                    <dd className="mono m-0 tabular">{result.baseline_value.toPrecision(4)}</dd>
+                  </div>
+                  <div>
+                    <dt className="muted text-xs">Model</dt>
+                    <dd className="mono m-0">{result.model_version}</dd>
+                  </div>
+                  <div className="col-span-2">
+                    <dt className="muted text-xs">Feature hash</dt>
+                    <dd className="mono m-0 break-all text-xs">{result.feature_hash}</dd>
+                  </div>
+                </dl>
               </div>
-              <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
-                <div>
-                  <dt className="muted text-xs">Prediction ({result.prediction_metric})</dt>
-                  <dd className="mono m-0">{result.prediction.toPrecision(4)}</dd>
-                </div>
-                <div>
-                  <dt className="muted text-xs">Uncertainty</dt>
-                  <dd className="mono m-0">
-                    [{result.uncertainty_interval[0].toPrecision(4)},{" "}
-                    {result.uncertainty_interval[1].toPrecision(4)}]
-                  </dd>
-                </div>
-                <div>
-                  <dt className="muted text-xs">Baseline</dt>
-                  <dd className="mono m-0">{result.baseline_value.toPrecision(4)}</dd>
-                </div>
-                <div>
-                  <dt className="muted text-xs">Model</dt>
-                  <dd className="mono m-0">{result.model_version}</dd>
-                </div>
-                <div className="col-span-2">
-                  <dt className="muted text-xs">Feature hash</dt>
-                  <dd className="mono m-0 break-all text-xs">{result.feature_hash}</dd>
-                </div>
-              </dl>
             </div>
-          </div>
-        ) : null}
-      </div>
+          ) : null}
+        </div>
+      </section>
     </section>
   );
 }
