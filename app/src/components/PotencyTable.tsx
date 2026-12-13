@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { HIDDEN_CELL, siTone } from "../blind";
 import { downloadText, formatNumber, toCsv, toJson } from "../format";
-import { Icon } from "./Icons";
+import { RolePill, SubtypePill } from "./Pills";
+import { SealedBadge } from "./SealedBadge";
 import { StatusBadge } from "./StatusBadge";
 
 export interface PotencyRow {
@@ -20,22 +21,13 @@ export interface PotencyRow {
   siKind?: "point" | "lower_bound" | "upper_bound" | "indeterminate" | null;
   wetLabResult?: string | null;
   hidden?: boolean;
-  tags?: string[];
+  roleLabel?: string;
+  subtypeLabel?: string;
   provenance?: string;
   revisionNotes?: string[];
 }
 
-function HiddenCell({ label }: { label: string }) {
-  return (
-    <span className="inline-flex flex-col items-start gap-0.5">
-      <span className="sealed-badge">
-        <Icon name="lock" />
-        {label}
-      </span>
-      <span className="hidden-cell">{HIDDEN_CELL}</span>
-    </span>
-  );
-}
+
 
 export function sortPotencyRows(rows: PotencyRow[]): PotencyRow[] {
   const allHidden = rows.every((row) => row.hidden);
@@ -110,10 +102,12 @@ export function PotencyTable({
   rows,
   caption,
   onExport,
+  emptyMessage = "No rows available.",
 }: {
   rows: PotencyRow[];
   caption: string;
   onExport?: (format: "csv" | "json") => void;
+  emptyMessage?: string;
 }) {
   const [showFullTable, setShowFullTable] = useState(false);
   const sorted = sortPotencyRows(rows);
@@ -146,16 +140,33 @@ export function PotencyTable({
           </p>
         </div>
         <div className="export-controls flex gap-2">
-          <button type="button" className="chip" onClick={() => handleExport("csv")}>
+          <button
+            type="button"
+            className="chip"
+            onClick={() => handleExport("csv")}
+            disabled={allHidden}
+            title={allHidden ? "Sealed values are not exportable" : undefined}
+          >
             Export CSV
           </button>
-          <button type="button" className="chip" onClick={() => handleExport("json")}>
+          <button
+            type="button"
+            className="chip"
+            onClick={() => handleExport("json")}
+            disabled={allHidden}
+            title={allHidden ? "Sealed values are not exportable" : undefined}
+          >
             Export JSON
           </button>
         </div>
       </div>
 
-      <div className={`table-wrap ${showFullTable ? "block" : "hidden"} sm:block`}>
+      <div
+        className={`table-wrap ${showFullTable ? "block" : "hidden"} sm:block`}
+        role="region"
+        aria-label={`${caption} table, scrollable`}
+        tabIndex={0}
+      >
         <table className="data-table">
           <caption>{caption}</caption>
           <thead>
@@ -177,7 +188,7 @@ export function PotencyTable({
             {sorted.length === 0 ? (
               <tr>
                 <td colSpan={11} className="text-[var(--text-muted)]">
-                  No rows available.
+                  {emptyMessage}
                 </td>
               </tr>
             ) : (
@@ -187,24 +198,29 @@ export function PotencyTable({
                   className={`row-reveal ${row.isCensored ? "censored" : ""}`}
                   style={{ animationDelay: `${Math.min(index * 12, 240)}ms` }}
                 >
-                  <td className="numeric tabular">{ranks[row.id]}</td>
+                  <td className="numeric tabular">
+                    {row.hidden ? <SealedBadge /> : ranks[row.id]}
+                  </td>
                   <td>
                     <div>{row.compound}</div>
-                    {row.tags?.length ? (
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        {row.tags.map((tag) => (
-                          <span key={tag} className="context-pill">
-                            {tag}
-                          </span>
-                        ))}
+                    {row.roleLabel ? (
+                      <div className="mt-1">
+                        <RolePill role={row.roleLabel} />
                       </div>
                     ) : null}
                   </td>
-                  <td>{row.cellLine}</td>
+                  <td>
+                    <div>{row.cellLine}</div>
+                    {row.subtypeLabel ? (
+                      <div className="mt-1">
+                        <SubtypePill subtype={row.subtypeLabel} />
+                      </div>
+                    ) : null}
+                  </td>
                   <td className="mono text-xs">{row.protocol}</td>
                   <td>{row.metric}</td>
                   <td className="numeric tabular">
-                    {row.hidden ? <HiddenCell label="Sealed · Unlocks post-MTT" /> : potencyValue(row)}
+                    {row.hidden ? <SealedBadge variant="full" /> : potencyValue(row)}
                     {row.isCensored ? (
                       <span className="ml-2 inline-block">
                         <StatusBadge status="censored" />
@@ -212,17 +228,17 @@ export function PotencyTable({
                     ) : null}
                   </td>
                   <td className="numeric tabular">
-                    {row.hidden ? <HiddenCell label="Sealed" /> : uncertaintyValue(row)}
+                    {row.hidden ? <SealedBadge /> : uncertaintyValue(row)}
                   </td>
                   <td className="numeric tabular">
-                    {row.hidden ? <HiddenCell label="Sealed" /> : formatNumber(row.baseline)}
+                    {row.hidden ? <SealedBadge /> : formatNumber(row.baseline)}
                   </td>
                   <td className={`numeric tabular ${siTone(row.siKind)}`}>
-                    {row.hidden ? <HiddenCell label="Sealed" /> : siValue(row)}
+                    {row.hidden ? <SealedBadge /> : siValue(row)}
                   </td>
                   <td>
                     {row.hidden ? (
-                      <HiddenCell label="Sealed" />
+                      <SealedBadge />
                     ) : (
                       row.wetLabResult ?? <StatusBadge status="pending" />
                     )}
@@ -260,34 +276,29 @@ export function PotencyTable({
                 <p className="m-0 text-xs text-[var(--text-muted)]">
                   {row.cellLine} · {row.protocol} · {row.metric}
                 </p>
-                {row.tags?.length ? (
-                  <div className="mt-1 flex flex-wrap gap-1">
-                    {row.tags.map((tag) => (
-                      <span key={tag} className="context-pill">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {row.roleLabel ? <RolePill role={row.roleLabel} /> : null}
+                  {row.subtypeLabel ? <SubtypePill subtype={row.subtypeLabel} /> : null}
+                </div>
               </div>
               <span className="mono text-xs text-[var(--text-muted)]">{ranks[row.id]}</span>
             </div>
             <dl className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
               <dt className="muted">Value</dt>
               <dd className="m-0 numeric">
-                {row.hidden ? <HiddenCell label="Sealed" /> : potencyValue(row)}
+                {row.hidden ? <SealedBadge /> : potencyValue(row)}
               </dd>
               <dt className="muted">Uncertainty</dt>
               <dd className="m-0 numeric">
-                {row.hidden ? <HiddenCell label="Sealed" /> : uncertaintyValue(row)}
+                {row.hidden ? <SealedBadge /> : uncertaintyValue(row)}
               </dd>
               <dt className="muted">SI</dt>
               <dd className={`m-0 numeric ${siTone(row.siKind)}`}>
-                {row.hidden ? <HiddenCell label="Sealed" /> : siValue(row)}
+                {row.hidden ? <SealedBadge /> : siValue(row)}
               </dd>
               <dt className="muted">Wet-lab</dt>
               <dd className="m-0">
-                {row.hidden ? <HiddenCell label="Sealed" /> : row.wetLabResult ?? "Pending"}
+                {row.hidden ? <SealedBadge /> : row.wetLabResult ?? "Pending"}
               </dd>
             </dl>
           </article>

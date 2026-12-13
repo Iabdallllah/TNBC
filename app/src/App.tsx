@@ -28,13 +28,16 @@ type Location = LocationState & { navigate: (search: string) => void };
 
 function AppShell({ data, location }: { data: StaticData; location: Location }) {
   const { tab, page, notice, navigate } = location;
-  const [guideOpen, setGuideOpen] = useState(() => !isStudyGuideDismissed());
+  const blindMode = data.overview.blind_mode;
+  const [guideOpen, setGuideOpen] = useState(
+    () => !isStudyGuideDismissed(blindMode),
+  );
   const openGuide = () => {
-    reopenStudyGuide();
+    reopenStudyGuide(blindMode);
     setGuideOpen(true);
   };
   const closeGuide = () => {
-    dismissStudyGuide();
+    dismissStudyGuide(blindMode);
     setGuideOpen(false);
   };
   let content;
@@ -56,6 +59,8 @@ function AppShell({ data, location }: { data: StaticData; location: Location }) 
       <LiveExplorerPage
         blindMode={data.overview.blind_mode === "ON"}
         compounds={data.compounds.compounds}
+        manifest={data.predictions.manifest}
+        provenance={data.provenance}
       />
     );
   } else if (page === "methods") {
@@ -90,10 +95,19 @@ function AppShell({ data, location }: { data: StaticData; location: Location }) 
         overview={data.overview}
         provenance={data.provenance}
         onOpenStudyGuide={openGuide}
+        studyGuideOpen={guideOpen}
       />
+      {page !== "404" ? (
+        <div className="mx-auto w-full max-w-[1440px] px-5 pt-3">
+          <StudyGuideBanner
+            open={guideOpen}
+            onDismiss={closeGuide}
+            blindMode={blindMode}
+          />
+        </div>
+      ) : null}
       <Tabs activeTab={tab} onNavigate={navigate} />
       <main id="main-content" className="app-main">
-        <StudyGuideBanner open={guideOpen} onDismiss={closeGuide} />
         {notice ? (
           <div className="mb-4">
             <CalloutBanner tone="warning" title="Navigation notice">

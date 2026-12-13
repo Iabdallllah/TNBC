@@ -77,22 +77,9 @@ export function StatinCombinations({
           />
         </div>
         <div className="mt-2 grid gap-1 md:grid-cols-3">
-          <MetricExplainer term="DRI" short="dose reduction index">
-            Fold-reduction in ferroptosis-drug IC50 after statin pre-treatment:
-            <span className="mono"> IC50_alone / IC50_with_statin</span>. DRI &gt; 1 indicates
-            statin sensitization.
-          </MetricExplainer>
-          <MetricExplainer term="SI" short="selectivity index">
-            Ratio of normal-cell IC50 (MCF10A) to TNBC-cell IC50:
-            <span className="mono"> IC50_MCF10A / IC50_TNBC</span>. SI &gt; 1 indicates
-            preferential toxicity toward TNBC over normal breast cells. Censored values render
-            as <span className="mono">SI ≥ X</span>, <span className="mono">SI ≤ X</span>, or{" "}
-            <span className="mono">SI Indeterminate</span>.
-          </MetricExplainer>
-          <MetricExplainer term="Bliss" short="combination reference">
-            Expected additive inhibition effect <span className="mono">E_A + E_B − E_A·E_B</span>.
-            The delta is exploratory and is not a clinical claim.
-          </MetricExplainer>
+          <MetricExplainer term="DRI" short="dose reduction index" />
+          <MetricExplainer term="SI" short="selectivity index" />
+          <MetricExplainer term="Bliss" short="combination reference" />
         </div>
       </section>
 

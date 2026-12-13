@@ -907,3 +907,133 @@ a {
     background: #fff !important;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Stage A editorial craft and responsive contracts                    */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --measure: 68ch;
+  --header-h: 112px;
+  --tap: 32px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --header-h: 150px;
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --tap: 44px;
+  }
+}
+
+.prose-measure {
+  max-width: var(--measure);
+}
+
+.table-wrap[role="region"] {
+  max-height: calc(100dvh - var(--header-h) - 16px);
+  overscroll-behavior: auto;
+}
+
+.table-wrap[role="region"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+
+.data-table th:first-child,
+.data-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+}
+
+.data-table thead th:first-child {
+  z-index: 3;
+  background: var(--bg-elevated);
+}
+
+.filter-chip,
+.tab,
+.sealed-badge {
+  min-height: var(--tap);
+}
+
+@media (pointer: coarse) {
+  .chip,
+  .filter-chip,
+  .sealed-badge {
+    min-height: 44px;
+  }
+}
+
+.orientation-card.is-dismissed {
+  display: none;
+}
+
+.metric-guide summary {
+  list-style: none;
+}
+
+.metric-guide summary::-webkit-details-marker {
+  display: none;
+}
+
+.sealed-why summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.sealed-why summary::-webkit-details-marker {
+  display: none;
+}
+
+@media print {
+  .orientation-card.is-dismissed {
+    display: block !important;
+  }
+
+  .orientation-collapsed {
+    display: none !important;
+  }
+
+  .orientation-expanded {
+    display: block !important;
+  }
+
+  .metric-guide > summary,
+  .metric-explainer > summary {
+    display: none !important;
+  }
+
+  .metric-guide dl,
+  .metric-explainer > p {
+    display: grid !important;
+  }
+
+  .table-wrap[role="region"] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .data-table th:first-child,
+  .data-table td:first-child {
+    position: static !important;
+  }
+}
+
+.orientation-collapsed {
+  display: none;
+}
+
+.orientation-card.is-collapsed .orientation-collapsed {
+  display: block;
+}
+
+.orientation-card.is-collapsed .orientation-expanded {
+  display: none;
+}

@@ -1,54 +1,67 @@
 export const COMPOUND_MECHANISM: Record<string, string> = {
-  RSL3: "GPX4 inhibitor",
-  Erastin: "System xc− inhibitor",
-  Sulfasalazine: "System xc− inhibitor",
-  Simvastatin: "HMG-CoA reductase inhibitor",
-  Atorvastatin: "HMG-CoA reductase inhibitor",
-  DFO: "Iron chelator",
-  NAC: "Antioxidant / glutathione precursor",
+  RSL3: "GPX4 Ferroptosis Inducer",
+  Erastin: "System xc− Inhibitor",
+  Sulfasalazine: "System xc− Inhibitor",
+  Simvastatin: "HMG-CoA Reductase Inhibitor",
+  Atorvastatin: "HMG-CoA Reductase Inhibitor",
+  DFO: "Iron Chelator",
+  NAC: "Antioxidant / Glutathione Precursor",
 };
 
 export interface CellLineProfile {
   subtype: string;
   role: string;
   siRole: string;
+  description: string;
 }
 
 export const CELL_LINE_PROFILE: Record<string, CellLineProfile> = {
   "MDA-MB-231": {
     subtype: "Mesenchymal TNBC",
-    role: "TNBC sensitivity model",
+    role: "TNBC test line",
     siRole: "TNBC IC50 (SI denominator)",
+    description:
+      "Triple-negative breast cancer line with a mesenchymal-like phenotype.",
   },
   "BT-549": {
-    subtype: "Mesenchymal-like TNBC",
-    role: "TNBC sensitivity model",
+    subtype: "Mesenchymal TNBC",
+    role: "TNBC test line",
     siRole: "TNBC IC50 (SI denominator)",
-  },
-  "MDA-MB-468": {
-    subtype: "Basal-like TNBC",
-    role: "TNBC sensitivity model",
-    siRole: "TNBC IC50 (SI denominator)",
+    description:
+      "Triple-negative breast cancer line with a mesenchymal-like phenotype.",
   },
   "Hs 578T": {
     subtype: "Mesenchymal TNBC",
-    role: "TNBC sensitivity model",
+    role: "TNBC test line",
     siRole: "TNBC IC50 (SI denominator)",
+    description:
+      "Triple-negative breast cancer line with a mesenchymal-like phenotype.",
+  },
+  "MDA-MB-468": {
+    subtype: "Basal-like TNBC",
+    role: "TNBC test line",
+    siRole: "TNBC IC50 (SI denominator)",
+    description:
+      "Triple-negative breast cancer line with a basal-like phenotype.",
   },
   MCF7: {
-    subtype: "Luminal A control",
-    role: "Non-TNBC breast cancer control",
-    siRole: "Control IC50 (context, not the normal-cell denominator)",
+    subtype: "Luminal A Control",
+    role: "Non-TNBC control",
+    siRole: "Control IC50 (context, not the normal-tissue reference)",
+    description:
+      "Hormone-receptor-positive luminal A breast cancer line used as a non-TNBC control.",
   },
   MCF10A: {
-    subtype: "Non-tumorigenic normal breast epithelium",
-    role: "Normal-cell control",
-    siRole: "Normal-cell IC50 (SI numerator: IC50_MCF10A / IC50_TNBC)",
+    subtype: "Non-tumorigenic Breast Epithelium",
+    role: "Normal-tissue reference for SI",
+    siRole: "Normal-tissue IC50 (SI numerator: IC50_MCF10A / IC50_TNBC)",
+    description:
+      "Non-tumorigenic breast epithelial line. Its IC50 is the reference in SI = IC50_MCF10A ÷ IC50_TNBC.",
   },
 };
 
 export function compoundMechanism(compoundId: string): string {
-  return COMPOUND_MECHANISM[compoundId] ?? "Study compound";
+  return COMPOUND_MECHANISM[compoundId] ?? "Mechanism not annotated";
 }
 
 export function cellLineProfile(cellLineId: string): CellLineProfile {
@@ -57,6 +70,7 @@ export function cellLineProfile(cellLineId: string): CellLineProfile {
       subtype: "Study cell line",
       role: "Research panel",
       siRole: "Context-dependent",
+      description: "Study cell line.",
     }
   );
 }

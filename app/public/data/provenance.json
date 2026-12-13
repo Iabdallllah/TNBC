@@ -21,8 +21,8 @@
     "pre_unblinding_concept": "10.5281/zenodo.25157326",
     "pre_unblinding_version": "10.5281/zenodo.25157327"
   },
-  "generated_at_utc": "2026-12-13T15:43:58Z",
-  "git_commit": "4ee6aa4",
+  "generated_at_utc": "2026-12-13T17:16:24Z",
+  "git_commit": "ba99bdb",
   "git_tag": "v1.0-paper",
   "input_files": [
     {

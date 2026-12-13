@@ -1,13 +1,41 @@
-export const STUDY_GUIDE_KEY = "tnbc.studyGuideDismissed";
+export const STUDY_GUIDE_PREFIX = "tnbc.studyGuide.dismissed.v1";
 
-export function isStudyGuideDismissed(storage: Storage = window.localStorage): boolean {
-  return storage.getItem(STUDY_GUIDE_KEY) === "1";
+export function studyGuideKey(blindMode: string): string {
+  return `${STUDY_GUIDE_PREFIX}.${blindMode}`;
 }
 
-export function dismissStudyGuide(storage: Storage = window.localStorage): void {
-  storage.setItem(STUDY_GUIDE_KEY, "1");
+function storageOrDefault(storage?: Storage | null): Storage | null {
+  if (storage) return storage;
+  try {
+    return typeof window !== "undefined" ? window.localStorage : null;
+  } catch {
+    return null;
+  }
 }
 
-export function reopenStudyGuide(storage: Storage = window.localStorage): void {
-  storage.removeItem(STUDY_GUIDE_KEY);
+export function isStudyGuideDismissed(
+  blindMode: string,
+  storage?: Storage | null,
+): boolean {
+  try {
+    return storageOrDefault(storage)?.getItem(studyGuideKey(blindMode)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function dismissStudyGuide(blindMode: string, storage?: Storage | null): void {
+  try {
+    storageOrDefault(storage)?.setItem(studyGuideKey(blindMode), "1");
+  } catch {
+    // Storage can be unavailable in private mode; the banner still works.
+  }
+}
+
+export function reopenStudyGuide(blindMode: string, storage?: Storage | null): void {
+  try {
+    storageOrDefault(storage)?.removeItem(studyGuideKey(blindMode));
+  } catch {
+    // Storage can be unavailable in private mode; the banner still works.
+  }
 }

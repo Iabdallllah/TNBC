@@ -17,7 +17,13 @@ export type BadgeStatus =
   | "info"
   | "reported"
   | "not-listed"
-  | "contradicts";
+  | "contradicts"
+  | "awaiting-extract"
+  | "done"
+  | "active"
+  | "gated"
+  | "unverified"
+  | "revealed";
 
 interface BadgeConfig {
   label: string;
@@ -128,6 +134,42 @@ export const BADGE_CONFIG: Record<BadgeStatus, BadgeConfig> = {
     icon: "warning",
     color: "var(--oi-vermillion)",
     srText: "This source contradicts another source",
+  },
+  "awaiting-extract": {
+    label: "Awaiting extract",
+    icon: "clock",
+    color: "var(--oi-gray)",
+    srText: "Source extract not yet curated",
+  },
+  done: {
+    label: "Done",
+    icon: "check",
+    color: "var(--oi-green)",
+    srText: "Study step complete",
+  },
+  active: {
+    label: "Active",
+    icon: "dot",
+    color: "var(--oi-sky)",
+    srText: "Study step in progress",
+  },
+  gated: {
+    label: "Gated",
+    icon: "lock",
+    color: "var(--oi-purple)",
+    srText: "Study step not yet unlocked",
+  },
+  unverified: {
+    label: "Unverified",
+    icon: "warning",
+    color: "var(--oi-vermillion)",
+    srText: "State could not be verified against the manifest",
+  },
+  revealed: {
+    label: "Revealed",
+    icon: "unlock",
+    color: "var(--oi-green)",
+    srText: "Revealed after verified commitment",
   },
 };
 

@@ -1,114 +1,204 @@
+import { useState } from "react";
+import { hrefForPage } from "../navigation";
 import { Icon } from "./Icons";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge, type BadgeStatus } from "./StatusBadge";
+
+interface StepState {
+  status: BadgeStatus;
+  label: string;
+}
+
+function stepStates(
+  step: number,
+  blindMode: string,
+  integrityMismatch: boolean,
+): StepState[] {
+  if (integrityMismatch) return [{ status: "unverified", label: "Unverified" }];
+  if (blindMode === "OFF") {
+    return step === 3
+      ? [
+          { status: "done", label: "Done" },
+          { status: "revealed", label: "Revealed" },
+        ]
+      : [{ status: "done", label: "Done" }];
+  }
+  if (step === 1) return [{ status: "done", label: "Done" }];
+  if (step === 2) return [{ status: "active", label: "Active" }];
+  return [{ status: "gated", label: "Gated" }];
+}
 
 const STEPS = [
   {
-    title: "Model Frozen & Committed",
-    status: "Done",
-    badge: "pass" as const,
-    body: (
-      <>
-        CatBoost potency predictions were sealed with SHA-256 and archived on Zenodo
-        (DOI <span className="mono">10.5281/zenodo.25157327</span>) before wet-lab testing.
-      </>
-    ),
+    title: "Model Frozen & Sealed on Zenodo",
+    detail:
+      "Model weights and predictions were committed with SHA-256 and archived: Zenodo v1, DOI 10.5281/zenodo.25157327.",
   },
   {
     title: "Wet-Lab MTT Validation",
-    status: "Active",
-    badge: "pending" as const,
-    body: (
-      <>
-        The biology team is measuring experimental <span className="mono">IC50 (µM)</span>,
-        statin sensitization (<span className="mono">DRI</span>), and normal-cell selectivity
-        (<span className="mono">SI</span>).
-      </>
-    ),
+    detail:
+      "The wet-lab team measures cell viability (MTT) for the sealed compound and cell-line pairs. Results stay sealed until the batch is complete and approved.",
   },
   {
     title: "Cryptographic Reveal",
-    status: "Gated",
-    badge: "sealed" as const,
-    body: (
-      <>
-        Public unblinding (<span className="mono">BLIND_MODE=OFF</span>) happens only after MTT
-        delivery and the approved release workflow.
-      </>
-    ),
+    detail:
+      "After supervisor approval the commitment is verified, BLIND_MODE switches to OFF, and prediction values appear beside the wet-lab results.",
   },
+];
+
+const OPEN_NOW = [
+  "Draw any compound in 2D and see its mechanism of action (Live Explorer, Section A)",
+  "Profiles of the six study cell lines and their roles",
+  "Statin pre-treatment protocol, rescue controls, and metric definitions",
+  "Methods, commit-reveal explanation, Zenodo archive, and downloads",
+];
+
+const UNLOCKS_LATER = [
+  "Predicted potency values and uncertainty intervals",
+  "Rank order of compound–cell-line pairs",
+  "Prediction-versus-wet-lab comparison plot",
+  "Live CatBoost potency inference",
 ];
 
 export function StudyGuideBanner({
   open,
   onDismiss,
+  blindMode = "ON",
+  integrityMismatch = false,
 }: {
   open: boolean;
   onDismiss: () => void;
+  blindMode?: string;
+  integrityMismatch?: boolean;
 }) {
-  if (!open) return null;
+  const [collapsed, setCollapsed] = useState(false);
+
+  const collapsedLine = integrityMismatch
+    ? "Study Guide · Integrity unverified"
+    : blindMode === "OFF"
+      ? "Study Guide · Reveal complete · Predictions unblinded"
+      : "Study Guide · Step 2 of 3: Wet-lab MTT validation active · Predictions sealed";
 
   return (
     <section
-      className="orientation-card mb-5"
+      id="study-guide"
+      className={`orientation-card mb-5 ${open ? "" : "is-dismissed"} ${collapsed ? "is-collapsed" : ""}`}
+      data-open={open ? "true" : "false"}
+      role="region"
       aria-labelledby="study-guide-title"
-      data-testid="study-guide-banner"
+      aria-hidden={open ? undefined : true}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="section-kicker">Orientation</p>
           <h2 id="study-guide-title" className="m-0 text-lg font-semibold">
-            How to Read This Research Companion
+            Study Guide
           </h2>
-          <p className="m-0 mt-1 max-w-3xl text-sm text-[var(--text-secondary)]">
-            This is a read-only preclinical research tool, not a clinical decision system. Lower{" "}
-            <span className="mono">AUC</span> and lower <span className="mono">IC50 (µM)</span>{" "}
-            both mean stronger potency.
+          <p className="m-0 mt-1 max-w-[var(--measure)] text-sm text-[var(--text-secondary)]">
+            A frozen AI model predicted drug potency in triple-negative breast cancer (TNBC)
+            cell lines. Those predictions were sealed publicly before the lab results existed,
+            so they cannot be adjusted after the results are seen.
           </p>
         </div>
-        <button type="button" className="chip" onClick={onDismiss} aria-label="Dismiss study guide">
-          <Icon name="x" />
-          Dismiss
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            className="chip"
+            aria-expanded={!collapsed}
+            aria-controls="study-guide-expanded"
+            onClick={() => setCollapsed((value) => !value)}
+          >
+            <Icon name="chevron" />
+            {collapsed ? "Expand" : "Collapse"}
+          </button>
+          <button
+            type="button"
+            className="chip"
+            onClick={onDismiss}
+            aria-label="Dismiss Study Guide"
+          >
+            <Icon name="x" />
+            Dismiss
+          </button>
+        </div>
       </div>
 
-      <ol className="study-progress mt-4">
-        {STEPS.map((step, index) => (
-          <li key={step.title} className={`study-step study-step--${step.status.toLowerCase()}`}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="mono text-xs text-[var(--text-muted)]">Step {index + 1}</span>
-              <StatusBadge status={step.badge} detail={step.status} />
-            </div>
-            <h3 className="m-0 mt-1 text-sm font-semibold">{step.title}</h3>
-            <p className="m-0 mt-1 text-xs text-[var(--text-secondary)]">{step.body}</p>
-          </li>
-        ))}
-      </ol>
+      <button
+        type="button"
+        className="orientation-collapsed mt-2 w-full text-left text-sm text-[var(--text-secondary)]"
+        onClick={() => setCollapsed(false)}
+      >
+        {collapsedLine} <span aria-hidden="true">⌄</span>
+      </button>
+      <div id="study-guide-expanded" className="orientation-expanded">
+          <ol className="study-progress mt-4">
+            {STEPS.map((step, index) => {
+              const states = stepStates(index + 1, blindMode, integrityMismatch);
+              return (
+                <li
+                  key={step.title}
+                  className={`study-step study-step--${states[0].label.toLowerCase()}`}
+                >
+                  <div className="flex flex-wrap items-center gap-1">
+                    {states.map((state) => (
+                      <StatusBadge
+                        key={state.status}
+                        status={state.status}
+                        detail={state.label}
+                      />
+                    ))}
+                  </div>
+                  <h3 className="m-0 mt-1 text-sm font-semibold">
+                    Step {index + 1} · {step.title}
+                  </h3>
+                  <p className="m-0 mt-1 text-xs text-[var(--text-secondary)]">
+                    {step.detail}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
 
-      <div className="orientation-grid mt-4">
-        <article>
-          <h3 className="m-0 text-sm font-semibold text-[var(--oi-green)]">Open right now</h3>
-          <ul className="m-0 mt-1 list-disc pl-5 text-sm text-[var(--text-secondary)]">
-            <li>Public protocol, compound, and cell-line metadata.</li>
-            <li>2D SMILES structure viewer and cell-line reference cards.</li>
-            <li>Statin schematic and the illustrative DRI/SI formula sandbox.</li>
-            <li>Model evaluation, provenance, reviewer guide, and citations.</li>
-          </ul>
-        </article>
-        <article>
-          <h3 className="m-0 text-sm font-semibold text-[var(--oi-orange)]">Unlocks later</h3>
-          <ul className="m-0 mt-1 list-disc pl-5 text-sm text-[var(--text-secondary)]">
-            <li>Numeric potency predictions and uncertainty intervals.</li>
-            <li>Wet-lab IC50, DRI, and censored SI values.</li>
-            <li>CatBoost live inference in the browser.</li>
-            <li>Final unblinded Zenodo release.</li>
-          </ul>
-        </article>
+          <div className="orientation-grid mt-4">
+            <article>
+              <h3 className="m-0 text-sm font-semibold text-[var(--oi-green)]">
+                What&apos;s open now
+              </h3>
+              <ul className="m-0 mt-1 list-disc pl-5 text-sm text-[var(--text-secondary)]">
+                {OPEN_NOW.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+            <article>
+              <h3 className="m-0 text-sm font-semibold text-[var(--oi-orange)]">
+                What unlocks after MTT validation and reveal
+              </h3>
+              <ul className="m-0 mt-1 list-disc pl-5 text-sm text-[var(--text-secondary)]">
+                {UNLOCKS_LATER.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          </div>
+
+          <p className="m-0 mt-3 max-w-[var(--measure)] text-xs text-[var(--text-muted)]">
+            Sealing prevents confirmation bias: predictions were committed (SHA-256) before any
+            assay result existed, so they cannot be quietly changed to match the lab data. The
+            reveal is verifiable against that commitment.
+          </p>
+
+          <p className="m-0 mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            <a href={hrefForPage("methods")}>Methods &amp; provenance</a>
+            <a href={hrefForPage("reviewer")}>Reviewer guide</a>
+            <a
+              href="https://doi.org/10.5281/zenodo.25157327"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pre-unblinding archive (Zenodo v1)
+            </a>
+          </p>
       </div>
-
-      <p className="m-0 mt-3 text-xs text-[var(--text-muted)]">
-        Why sealed? <span className="mono">BLIND_MODE=ON</span> prevents HARKing and
-        confirmation bias by committing predictions before the wet-lab results are known.
-      </p>
     </section>
   );
 }

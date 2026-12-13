@@ -39,6 +39,17 @@ describe("prediction filters", () => {
     expect(countPredictionRows(ROWS, "controls")).toBe(2);
   });
 
+  it("never indexes sealed fields", () => {
+    const canary = {
+      ...ROWS[0],
+      prediction_value: "987.654321",
+      uncertainty_low: "111.222333",
+      baseline_value: "444.555666",
+    };
+    expect(filterPredictionRows([canary], "987654321", "all")).toHaveLength(0);
+    expect(filterPredictionRows([canary], "111222333", "all")).toHaveLength(0);
+  });
+
   it("filters by chip and instant search", () => {
     expect(filterPredictionRows(ROWS, "", "tnbc").map((entry) => entry.row_index)).toEqual([
       1, 3,
@@ -46,6 +57,9 @@ describe("prediction filters", () => {
     expect(
       filterPredictionRows(ROWS, "mcf7", "all").map((entry) => entry.row_index),
     ).toEqual([2]);
+    expect(
+      filterPredictionRows(ROWS, "mda231", "all").map((entry) => entry.row_index),
+    ).toEqual([1]);
     expect(filterPredictionRows(ROWS, "rsl3", "rsl3")).toHaveLength(2);
     expect(filterPredictionRows(ROWS, "no-match", "all")).toHaveLength(0);
   });

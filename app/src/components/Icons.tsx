@@ -18,7 +18,8 @@ export type IconName =
   | "download"
   | "search"
   | "chevron"
-  | "external";
+  | "external"
+  | "dot";
 
 const paths: Record<IconName, ReactNode> = {
   lock: (
@@ -108,6 +109,12 @@ const paths: Record<IconName, ReactNode> = {
       <path d="M6 3H3v10h10v-3" />
       <path d="M9 3h4v4" />
       <path d="M13 3 7 9" />
+    </>
+  ),
+  dot: (
+    <>
+      <circle cx="8" cy="8" r="5.5" opacity="0.35" />
+      <circle cx="8" cy="8" r="2.5" />
     </>
   ),
 };

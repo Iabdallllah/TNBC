@@ -1,7 +1,22 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { LiveExplorer, validateSmilesInput } from "../components/LiveExplorer";
-import type { CompoundRecord } from "../types";
+import type { CompoundRecord, ProvenanceData } from "../types";
+
+const PROVENANCE: ProvenanceData = {
+  schema_version: "1.0",
+  pipeline_version: "test",
+  blind_mode: "ON",
+  generated_at_utc: "2026-12-13T00:00:00Z",
+  git_commit: "abc1234",
+  git_tag: "v1.0-paper",
+  leakage_audit_status: "PASS",
+  sealed_manifest: null,
+  input_files: [],
+  config_files: [],
+  outputs: [],
+  schemas: [],
+};
 
 const COMPOUNDS: CompoundRecord[] = [
   {
@@ -32,19 +47,33 @@ describe("LiveExplorer", () => {
   });
 
   it("keeps execution locked during blind mode but allows the open 2D explorer", () => {
-    render(<LiveExplorer blindMode compounds={COMPOUNDS} />);
-    expect(screen.getByText(/Live potency scoring unlocks/)).toBeInTheDocument();
+    render(
+      <LiveExplorer
+        blindMode
+        compounds={COMPOUNDS}
+        manifest={null}
+        provenance={PROVENANCE}
+      />,
+    );
+    expect(screen.getByText(/Unlocks when/)).toBeInTheDocument();
     expect(screen.getByLabelText("SMILES")).toBeEnabled();
     expect(
       screen.getByRole("button", { name: "Run CatBoost Potency Inference" }),
-    ).toBeDisabled();
+    ).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("img", { name: /2D/ })).toBeInTheDocument();
     expect(fetch).not.toHaveBeenCalled();
   });
 
   it("populates SMILES from a sample compound chip", () => {
-    render(<LiveExplorer blindMode compounds={COMPOUNDS} />);
-    fireEvent.click(screen.getByRole("button", { name: "RSL3" }));
+    render(
+      <LiveExplorer
+        blindMode
+        compounds={COMPOUNDS}
+        manifest={null}
+        provenance={PROVENANCE}
+      />,
+    );
+    fireEvent.click(screen.getByRole("radio", { name: "RSL3" }));
     expect(screen.getByLabelText("SMILES")).toHaveValue(COMPOUNDS[0].smiles);
   });
 });
