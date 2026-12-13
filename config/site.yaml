@@ -9,6 +9,10 @@ links:
   issues: "https://github.com/Iabdallllah/TNBC/issues"
   mirror: "https://iabdallllah.github.io/TNBC/"
 
+dois:
+  pre_unblinding_version: "10.5281/zenodo.25157327"
+  pre_unblinding_concept: "10.5281/zenodo.25157326"
+
 tabs:
   predictions: "Sealed Predictions & Validation"
   statin: "Statin Pre-treatment & Combinations"

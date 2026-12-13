@@ -93,6 +93,10 @@ cookies.
 2. **Final unblinded DOI:** full source, training code and seeds, curated data, revealed
    predictions, model weights, Dockerfile, and reproduction instructions.
 
+**Pre-unblinding release recorded:** version DOI
+[10.5281/zenodo.25157327](https://doi.org/10.5281/zenodo.25157327) · concept DOI
+[10.5281/zenodo.25157326](https://doi.org/10.5281/zenodo.25157326).
+
 See [docs/ZENODO_ARCHIVAL.md](docs/ZENODO_ARCHIVAL.md).
 
 ---

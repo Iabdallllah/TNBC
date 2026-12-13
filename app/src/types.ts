@@ -221,6 +221,10 @@ export interface ProvenanceData {
   git_commit: string;
   git_tag: string;
   leakage_audit_status?: "PASS" | "FAIL" | "PENDING";
+  dois?: {
+    pre_unblinding_version?: string | null;
+    pre_unblinding_concept?: string | null;
+  };
   sealed_manifest: {
     artifact: string;
     sha256: string;

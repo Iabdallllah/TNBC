@@ -12,6 +12,12 @@ license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 url: "https://github.com/Iabdallllah/TNBC"
 repository-code: "https://github.com/Iabdallllah/TNBC"
+doi: "10.5281/zenodo.25157327"
+abstract: >-
+  Pre-unblinding release of the TNBC ferroptosis-statin research companion.
+  Version v1 DOI: 10.5281/zenodo.25157327.
+  Concept DOI for all versions: 10.5281/zenodo.25157326.
+  Research Use Only.
 keywords:
   - TNBC
   - Ferroptosis
@@ -41,3 +47,4 @@ references:
         given-names: "Abdallah Ahmed"
     publisher: "Zenodo"
     year: 2026
+    doi: "10.5281/zenodo.25157327"

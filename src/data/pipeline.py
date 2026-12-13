@@ -1038,6 +1038,14 @@ def run_pipeline(
         "leakage_audit_status": resolved_provenance.get(
             "leakage_audit_status", "PENDING"
         ),
+        "dois": {
+            "pre_unblinding_version": site_config.get("dois", {}).get(
+                "pre_unblinding_version"
+            ),
+            "pre_unblinding_concept": site_config.get("dois", {}).get(
+                "pre_unblinding_concept"
+            ),
+        },
         "sealed_manifest": sealed_info,
         "input_files": [source_record(path, root).__dict__ for path in input_files],
         "config_files": [

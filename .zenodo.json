@@ -27,7 +27,12 @@
       "identifier": "https://github.com/Iabdallllah/TNBC",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25157326",
+      "relation": "isVersionOf",
+      "scheme": "doi"
     }
   ],
-  "notes": "Code: MIT (LICENSE). Curated data and figures: CC-BY-4.0 (DATA_LICENSE). Research Use Only."
+  "notes": "Code: MIT (LICENSE). Curated data and figures: CC-BY-4.0 (DATA_LICENSE). Research Use Only. Pre-unblinding version DOI: 10.5281/zenodo.25157327. Concept DOI: 10.5281/zenodo.25157326."
 }

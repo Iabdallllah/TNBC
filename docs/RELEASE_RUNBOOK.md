@@ -119,7 +119,12 @@ npm --prefix app run build
 
 Never overwrite a published Zenodo record. Use versioning.
 
-**Stop here.** Stage B is blocked until wet-lab MTT delivery and the pre-unblinding DOI are complete.
+**Recorded pre-unblinding DOIs:**
+
+- Version v1: `10.5281/zenodo.25157327` — https://doi.org/10.5281/zenodo.25157327
+- Concept DOI (all versions): `10.5281/zenodo.25157326` — https://doi.org/10.5281/zenodo.25157326
+
+**Stop here.** Stage B is blocked until wet-lab MTT delivery. The pre-unblinding DOI is already recorded.
 
 ---
 

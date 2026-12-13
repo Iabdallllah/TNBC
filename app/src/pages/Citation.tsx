@@ -59,7 +59,8 @@ const DATASET = `@dataset{tnbc_companion_dataset,
   author    = {Khalifa, Abdallah Ahmed},
   publisher = {Zenodo},
   year      = {2026},
-  doi       = {TBD},
+  doi       = {10.5281/zenodo.25157327},
+  note      = {Concept DOI: 10.5281/zenodo.25157326},
   license   = {CC-BY-4.0}
 }`;
 

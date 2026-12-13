@@ -3,8 +3,8 @@
   "config_files": [
     {
       "path": "config/site.yaml",
-      "sha256": "fdda4ee254ea4cd8665e461f62168b057ee1676c5f5afc8d949f65f050bb2e63",
-      "size_bytes": 1045
+      "sha256": "5a734f256b2ae0168630d28d8e820659c502ce00f695758edddca7dfda9373ea",
+      "size_bytes": 1156
     },
     {
       "path": "config/model_rules.yaml",
@@ -17,8 +17,12 @@
       "size_bytes": 4429
     }
   ],
-  "generated_at_utc": "2026-12-12T18:58:06Z",
-  "git_commit": "0274bfc",
+  "dois": {
+    "pre_unblinding_concept": "10.5281/zenodo.25157326",
+    "pre_unblinding_version": "10.5281/zenodo.25157327"
+  },
+  "generated_at_utc": "2026-12-12T19:16:38Z",
+  "git_commit": "9a4a8fb",
   "git_tag": "v1.0-paper",
   "input_files": [
     {
