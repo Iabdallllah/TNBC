@@ -4,6 +4,19 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+if [ -n "${PYTHON_BIN:-}" ]; then
+  PYTHON="$PYTHON_BIN"
+elif [ -x ".venv/bin/python" ]; then
+  PYTHON=".venv/bin/python"
+elif command -v python3 >/dev/null 2>&1; then
+  PYTHON="$(command -v python3)"
+elif command -v python >/dev/null 2>&1; then
+  PYTHON="$(command -v python)"
+else
+  echo "No Python interpreter found. Set PYTHON_BIN." >&2
+  exit 127
+fi
+
 MODE="blind"
 DRY_RUN=0
 for arg in "$@"; do
@@ -39,18 +52,18 @@ if [ "$MODE" = "blind" ]; then
   echo "== BLIND CLEAN BUILD (BLIND_MODE=ON) =="
   test -f app/package-lock.json
   test -f services/inference/requirements.lock
-  test -d .venv
   echo "+ pinned dependency lockfiles present"
+  echo "+ python interpreter: $PYTHON"
 
-  run .venv/bin/python scripts/validate_wetlab.py
-  run .venv/bin/python scripts/prepare_data.py --rest-proteins-mode offline
+  run "$PYTHON" scripts/validate_wetlab.py
+  run "$PYTHON" scripts/prepare_data.py --rest-proteins-mode offline
   run npm --prefix app run build
-  run .venv/bin/python scripts/audit_blind.py
+  run "$PYTHON" scripts/audit_blind.py
 
   echo "+ determinism: hash public outputs, rebuild, compare"
   if [ "$DRY_RUN" -eq 0 ]; then
     hash_public_outputs > /tmp/tnbc_reproduce_before.sha
-    .venv/bin/python scripts/prepare_data.py --rest-proteins-mode offline >/dev/null
+    "$PYTHON" scripts/prepare_data.py --rest-proteins-mode offline >/dev/null
     hash_public_outputs > /tmp/tnbc_reproduce_after.sha
     diff -u /tmp/tnbc_reproduce_before.sha /tmp/tnbc_reproduce_after.sha
     echo "determinism: PASS"
@@ -75,9 +88,9 @@ fi
 if [ "$DRY_RUN" -eq 0 ]; then
   cp data/public/model_evaluation.json /tmp/tnbc_model_eval_before.json
 fi
-run .venv/bin/python scripts/train_evaluate.py
-run .venv/bin/python -m pytest
-run .venv/bin/python scripts/verify_commitment.py \
+run "$PYTHON" scripts/train_evaluate.py
+run "$PYTHON" -m pytest
+run "$PYTHON" scripts/verify_commitment.py \
   --manifest data/public/sealed_manifest.json \
   --unblinded-dir data/unblinded \
   --weights-path private_sealed/model.cbm
@@ -85,7 +98,7 @@ run npm --prefix app run build
 
 echo "+ numeric parity check (atol=1e-5)"
 if [ "$DRY_RUN" -eq 0 ]; then
-  .venv/bin/python - <<'PY'
+  "$PYTHON" - <<'PY'
 import json
 import math
 

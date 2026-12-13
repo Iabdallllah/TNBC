@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -18,6 +19,56 @@ def load_readiness_module():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def write_synthetic_predictions(path: Path) -> None:
+    compounds = json.loads(
+        (ROOT / "data" / "public" / "compounds.json").read_text(encoding="utf-8")
+    )["compounds"]
+    cell_lines = json.loads(
+        (ROOT / "data" / "public" / "cell_lines.json").read_text(encoding="utf-8")
+    )["cell_lines"]
+    active_compounds = sorted(
+        [row for row in compounds if row.get("smiles")],
+        key=lambda row: row["compound_id"],
+    )
+    resolved_lines = sorted(
+        [row for row in cell_lines if row.get("status") == "resolved"],
+        key=lambda row: row["cell_line_id"],
+    )
+    rows = []
+    index = 0
+    for compound in active_compounds:
+        for cell in resolved_lines:
+            index += 1
+            prediction = 10.0 + index / 10.0
+            rows.append(
+                {
+                    "prediction_id": f"SP-{compound['compound_id']}-{cell['cell_line_id']}",
+                    "entity_id": compound["compound_id"],
+                    "cell_line_id": cell["cell_line_id"],
+                    "protocol_id": "PROT-SINGLE",
+                    "model_version": "v1.0-paper",
+                    "feature_snapshot_hash": "sha256:" + "a" * 64,
+                    "metric": "AUC",
+                    "prediction_value": prediction,
+                    "uncertainty_low": prediction - 1.0,
+                    "uncertainty_high": prediction + 1.0,
+                    "baseline_value": 12.0,
+                    "split_status": "prospective",
+                    "sealed_at_utc": "2026-12-12T00:00:00Z",
+                    "commitment_sha256": "b" * 64,
+                    "status": "sealed",
+                    "cell_line_name": cell["name"],
+                    "compound_name": compound["name"],
+                    "panel_status": "study_panel_cancer",
+                    "exploratory": False,
+                    "conformal_alpha": 0.1,
+                    "conformal_half_width": 1.0,
+                }
+            )
+    assert len(rows) == 20
+    path.write_text(json.dumps(rows, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def tracked_status() -> str:
@@ -70,6 +121,12 @@ def test_readiness_verifier_reports_blockers(
 def test_preview_unblinded_writes_only_outside_repo_and_keeps_audit(tmp_path: Path) -> None:
     before = tracked_status()
     output = tmp_path / "preview"
+    predictions_args: list[str] = []
+    force_synthetic = os.environ.get("TNBC_FORCE_SYNTHETIC_PREDICTIONS") == "1"
+    if force_synthetic or not (ROOT / "private_sealed" / "predictions.json").exists():
+        synthetic = tmp_path / "predictions.json"
+        write_synthetic_predictions(synthetic)
+        predictions_args = ["--predictions", str(synthetic)]
     result = subprocess.run(
         [
             sys.executable,
@@ -77,6 +134,7 @@ def test_preview_unblinded_writes_only_outside_repo_and_keeps_audit(tmp_path: Pa
             "--output-dir",
             str(output),
             "--skip-site",
+            *predictions_args,
         ],
         cwd=ROOT,
         capture_output=True,

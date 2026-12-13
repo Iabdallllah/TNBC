@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import json
 import logging
 from pathlib import Path
 from typing import Any, Sequence
 
+import joblib
+import numpy as np
 import pytest
+from catboost import CatBoostRegressor
 from fastapi.testclient import TestClient
 
 from services.inference.app.config import Settings
@@ -127,6 +131,10 @@ def test_blind_mode_refuses_before_using_valid_weights() -> None:
     assert predictor.calls == 0
 
 
+@pytest.mark.skipif(
+    not MODEL_PATH.exists(),
+    reason="Real sealed weights are local-only and excluded from public CI",
+)
 def test_valid_inference_off_with_real_model_and_response_schema() -> None:
     app = create_app(
         Settings(
@@ -149,6 +157,69 @@ def test_valid_inference_off_with_real_model_and_response_schema() -> None:
     low, high = body["uncertainty_interval"]
     assert low <= body["prediction"] <= high
     assert body["disclaimer"] == DISCLAIMER
+
+
+def test_synthetic_inference_off_response_schema(tmp_path: Path) -> None:
+    rng = np.random.default_rng(42)
+    features = rng.normal(size=(40, 258))
+    target = features[:, 0] * 1.5 + features[:, 1] * 0.5
+    model = CatBoostRegressor(
+        iterations=10,
+        depth=2,
+        random_seed=42,
+        verbose=False,
+        allow_writing_files=False,
+        thread_count=1,
+    )
+    model.fit(features, target)
+
+    model_path = tmp_path / "model.cbm"
+    bundle_path = tmp_path / "model_bundle.joblib"
+    assets_path = tmp_path / "inference_assets.json"
+    model.save_model(str(model_path))
+    joblib.dump(
+        {
+            "cell_preprocessor": None,
+            "cell_model_ids": ["ACH-SYNTHETIC"],
+            "drug_feature_names": [f"morgan_bit_{index}" for index in range(256)],
+        },
+        bundle_path,
+    )
+    assets_path.write_text(
+        json.dumps(
+            {
+                "cell_features": {"MDA-MB-231": [0.1, 0.2]},
+                "drug_baselines": {"RSL3": 12.0},
+                "global_mean_auc": 12.0,
+                "conformal_half_width": 1.0,
+                "feature_hash": "sha256:" + "b" * 64,
+                "model_version": "v1.0-paper",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    app = create_app(
+        Settings(
+            blind_mode="OFF",
+            model_path=model_path,
+            model_bundle_path=bundle_path,
+            inference_assets_path=assets_path,
+            rate_limit_per_minute=100,
+        )
+    )
+    client = TestClient(app)
+    response = client.post(
+        "/api/v1/infer",
+        json=payload(smiles="CCO", cell_line_id="MDA-MB-231", drug_id="RSL3"),
+    )
+    assert response.status_code == 200, response.text
+    body = response.json()
+    validate_document("inference_response", body)
+    low, high = body["uncertainty_interval"]
+    assert low <= body["prediction"] <= high
+    assert body["disclaimer"] == DISCLAIMER
+    assert body["model_version"] == "v1.0-paper"
 
 
 def test_unknown_model_version_is_404() -> None:
