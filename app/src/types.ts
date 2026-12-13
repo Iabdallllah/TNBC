@@ -14,7 +14,7 @@ export interface OverviewData {
   hidden_cell: string;
   disclaimer: string;
   study: StudySummary;
-  links: { repository: string; issues: string; mirror: string };
+  links: { primary?: string; repository: string; issues: string; mirror: string };
   counts: Record<string, number>;
   data_status: Record<string, string>;
   sealed: {

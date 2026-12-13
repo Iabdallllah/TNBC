@@ -423,6 +423,7 @@ def build_study_metadata(
         "blind_mode": site_config["blind_mode"],
         "disclaimer": site_config["disclaimer"],
         "links": {
+            "primary": site_config["links"].get("primary", "TBD"),
             "repository": site_config["links"]["repository"],
             "issues": site_config["links"]["issues"],
             "mirror": site_config["links"]["mirror"],

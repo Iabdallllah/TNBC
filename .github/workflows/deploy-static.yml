@@ -66,19 +66,28 @@ jobs:
           cache-dependency-path: app/package-lock.json
       - name: Install frontend dependencies
         run: npm --prefix app ci
-      - name: Deploy immutable production alias
+      - name: Deploy production
         id: deploy
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-          PRODUCTION_ALIAS: ${{ vars.VERCEL_PRODUCTION_ALIAS }}
         run: |
           npx vercel pull --yes --environment=production --token="$DEPLOY_TOKEN"
           npx vercel build --prod --token="$DEPLOY_TOKEN"
           deployment_url=$(npx vercel deploy --prebuilt --prod --token="$DEPLOY_TOKEN")
           echo "deployment_url=$deployment_url" >> "$GITHUB_OUTPUT"
-          npx vercel alias set "$deployment_url" "$PRODUCTION_ALIAS" --token="$DEPLOY_TOKEN"
+      - name: Alias v1.0-paper
+        if: ${{ vars.V1_PAPER_ALIAS != '' }}
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          V1_PAPER_ALIAS: ${{ vars.V1_PAPER_ALIAS }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment_url }}
+        run: |
+          alias="${V1_PAPER_ALIAS#https://}"
+          alias="${alias#http://}"
+          alias="${alias%/}"
+          npx vercel alias set "$DEPLOYMENT_URL" "$alias" --token="$DEPLOY_TOKEN"
 
   pages-mirror:
     if: github.event_name == 'workflow_dispatch' && inputs.sync_pages_mirror

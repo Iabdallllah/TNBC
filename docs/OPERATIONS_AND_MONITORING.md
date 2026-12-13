@@ -25,7 +25,7 @@ The workflow's `environment: production-unblind` is necessary but not sufficient
 
 ### `production` and `preview`
 
-Used only by `deploy-static.yml`. They do not authorise unblinding. Keep `DEPLOY_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` in GitHub Secrets. Store the production alias in a repository variable (`VERCEL_PRODUCTION_ALIAS`).
+Used only by `deploy-static.yml`. They do not authorise unblinding. Keep `DEPLOY_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID` in GitHub Secrets. Store the optional production alias in a repository variable (`V1_PAPER_ALIAS`). The alias step is skipped when it is empty.
 
 ---
 

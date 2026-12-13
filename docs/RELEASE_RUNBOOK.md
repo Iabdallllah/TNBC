@@ -44,8 +44,8 @@ Repository settings:
   - `VERCEL_ORG_ID`
   - `VERCEL_PROJECT_ID`
 - Repository variables:
-  - `PRIMARY_SITE_URL`
-  - `VERCEL_PRODUCTION_ALIAS`
+  - `PRIMARY_SITE_URL=https://tnbc-ai.vercel.app`
+  - `V1_PAPER_ALIAS` (optional; if set, strip any `https://` prefix before the alias step)
   - `BLIND_MODE=ON`
   - `INFERENCE_HEALTH_URL` only when Stage B is approved
 - Do not commit any secret value. Do not paste tokens into issues, chat, or workflow files.
@@ -83,7 +83,7 @@ Do not deploy if any gate fails.
 Post-deploy checks:
 
 ```bash
-curl -fsS https://<vercel-project>.vercel.app/ >/dev/null
+curl -fsS https://tnbc-ai.vercel.app/ >/dev/null
 curl -fsS https://iabdallllah.github.io/TNBC/ >/dev/null
 .venv/bin/python scripts/audit_blind.py
 ```

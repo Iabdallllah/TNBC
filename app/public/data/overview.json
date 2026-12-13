@@ -18,6 +18,7 @@
   "links": {
     "issues": "https://github.com/Iabdallllah/TNBC/issues",
     "mirror": "https://iabdallllah.github.io/TNBC/",
+    "primary": "https://tnbc-ai.vercel.app",
     "repository": "https://github.com/Iabdallllah/TNBC"
   },
   "potency_rule": {

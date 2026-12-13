@@ -5,6 +5,7 @@ blind_mode: "ON"
 disclaimer: "Research Use Only — Computational hypothesis tool; not validated for clinical or diagnostic decisions."
 
 links:
+  primary: "https://tnbc-ai.vercel.app"
   repository: "https://github.com/Iabdallllah/TNBC"
   issues: "https://github.com/Iabdallllah/TNBC/issues"
   mirror: "https://iabdallllah.github.io/TNBC/"

@@ -78,8 +78,7 @@ cookies.
 
 ### Hosting
 
-- **Primary:** the immutable `v1.0-paper` Vercel alias. Exact hostname is `TBD` until the Vercel
-  project is created.
+- **Primary:** https://tnbc-ai.vercel.app (immutable `v1.0-paper` Vercel alias).
 - **Cold-standby mirror:** https://iabdallllah.github.io/TNBC/
 - **Inference:** Hugging Face Spaces free CPU, private/stopped with no weights until the approved
   unblinding. Model artefacts are mounted at runtime only.

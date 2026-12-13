@@ -33,6 +33,7 @@
       "additionalProperties": false,
       "required": ["repository", "issues", "mirror"],
       "properties": {
+        "primary": { "type": "string", "minLength": 1 },
         "repository": { "type": "string", "minLength": 1 },
         "issues": { "type": "string", "minLength": 1 },
         "mirror": { "type": "string", "minLength": 1 }

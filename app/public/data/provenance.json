@@ -3,8 +3,8 @@
   "config_files": [
     {
       "path": "config/site.yaml",
-      "sha256": "5a734f256b2ae0168630d28d8e820659c502ce00f695758edddca7dfda9373ea",
-      "size_bytes": 1156
+      "sha256": "acd6c73cb0c4acbf97c21e5a840aaeb43bac8fe9e43c4248da0ea075538bb119",
+      "size_bytes": 1196
     },
     {
       "path": "config/model_rules.yaml",
@@ -21,8 +21,8 @@
     "pre_unblinding_concept": "10.5281/zenodo.25157326",
     "pre_unblinding_version": "10.5281/zenodo.25157327"
   },
-  "generated_at_utc": "2026-12-12T19:16:38Z",
-  "git_commit": "9a4a8fb",
+  "generated_at_utc": "2026-12-13T15:34:03Z",
+  "git_commit": "fd5cd75",
   "git_tag": "v1.0-paper",
   "input_files": [
     {
@@ -60,8 +60,8 @@
   "outputs": [
     {
       "artifact": "public/study_metadata.json",
-      "sha256": "551f4a2e073c7399b215ef315c0a034debb7ffcc357e31f0583f5370e78be6da",
-      "size_bytes": 594
+      "sha256": "1f4720a1d34bb9eee7e6d39f17d73bdfd063f55421350d4021f70b0b82c3cc55",
+      "size_bytes": 639
     },
     {
       "artifact": "public/cell_lines.json",
@@ -90,8 +90,8 @@
     },
     {
       "artifact": "app/overview.json",
-      "sha256": "6cd9710191ff553f3d1f047eee8ad6093aa30e33bfaf92fae9ad3071a5adf9ba",
-      "size_bytes": 1273
+      "sha256": "1910bbe43313d14e402e4e3f89ba98ee5b552895eeabe5038733d328288616c4",
+      "size_bytes": 1318
     },
     {
       "artifact": "app/predictions_manifest_view.json",
